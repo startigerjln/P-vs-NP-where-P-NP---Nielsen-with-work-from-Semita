@@ -100,7 +100,7 @@ theorem compactness_gives_collapse
     (C : CompactClosure L E)
     (cover : CoversClosure L E C) :
     UniformCollapse L := by
-  letI : TopologicalSpace E.Space := E.topology
+  let _ : TopologicalSpace E.Space := E.topology
   obtain ⟨S, hS⟩ := C.is_compact.elim_finite_subcover
     (fun k => E.Stage k) E.stages_open cover.stages_cover
   refine ⟨S.sup id, fun φ => ?_⟩
@@ -127,9 +127,9 @@ theorem conditional_P_eq_NP
 -- §7. CONCRETE S³ COMPACTNESS & BOUNDARY OBSTRUCTION IN MATHLIB
 -- ═══════════════════════════════════════════════════════════
 
-abbrev S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
+noncomputable abbrev S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
-theorem s3_is_compact : IsCompact S3 :=
+noncomputable theorem s3_is_compact : IsCompact S3 :=
   isCompact_sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 theorem boundary_escape_of_no_collapse
