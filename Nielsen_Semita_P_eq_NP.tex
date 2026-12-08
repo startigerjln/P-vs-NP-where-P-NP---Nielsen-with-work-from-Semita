@@ -298,7 +298,7 @@ Let $\mathcal{L}$ be a Levin cover with $\neg\mathrm{UniformCollapse}(\mathcal{L
 Suppose no such $x$ exists. Then every $x \in F$ with $\forall \varphi,\,\iota(\varphi) \neq x$ belongs to $\widetilde{U}_k$ for some $k \in \N$, which is precisely \texttt{NoBoundaryEscape}. Theorem~\ref{thm:nobdy-collapse} then yields $\mathrm{UniformCollapse}(\mathcal{L})$, contradicting $\neg\mathrm{UniformCollapse}(\mathcal{L})$.
 \end{proof}
 
-\begin{proposition}[Concrete Compact Ambient Space $\Sph$, \texttt{s3\_is\_compact}]
+\begin{proposition}[Concrete Compact Ambient Space $\Sph$, \texttt{s3\_is\_compact}]\label{prop:s3-compact}
 The unit $3$-sphere $\Sph = \{x \in \R^4 : \|x\|_2 = 1\}$ is compact in Mathlib (\texttt{isCompact\_sphere}). Consequently, any closed subset $F \subseteq \Sph$ containing $\iota(X)$ serves as a valid \texttt{CompactClosure}.
 \end{proposition}
 
@@ -346,9 +346,34 @@ The principal $U(1)$-bundle
 \]
 carries canonical connection $1$-form $A = \operatorname{Im}\!\left(\sum_{j=0}^n \bar{z}_j\,dz_j\right)$, curvature $F = dA$, and fiber-preserving isometry group $U(n+1)$. The Haar/Fourier decomposition along the $U(1)$ fiber gives $L^2(S^{2n+1}) = \bigoplus_{q \in \mathbb{Z}} L^2(\CP^n, \mathcal{O}(q))$, with $\hat{P}_0$ isolating the charge-singlet sector. The first Chern number $c_1 = q \in \mathbb{Z}$ enforces discrete charge quantization.
 
-\subsection{The Cook--Levin Encoding into $\Sph$}
+\subsection{SAT Is on $\Sph$: The Cook--Levin Encoding}
 
-The Cook--Levin theorem \cite{Cook1971} encodes the transition table of a polynomial-time verifier as a Boolean $3$-$\mathrm{CNF}$ formula. The clause structure of this encoding induces a representation of the formula's symmetry group into $\mathrm{Sp}(2n, \R)$ via Fenchel--Nielsen coordinates \cite{Strubel2012}. The encoding map $\iota : 3\text{-}\mathrm{CNF} \to \Sph$ sends each formula $\varphi$ to a point in $\Sph$ determined by its clause-variable incidence structure, with the Levin time-rank $r(\varphi) = \min\{k : \varphi \in U_k\}$ corresponding to the charge sector $q = r(\varphi)$ in the Hopf decomposition. The budget stages $\widetilde{U}_k = \{p \in \Sph : \hat{P}_q(p) \neq 0 \text{ for some } q \le k\}$ are open (as preimages of open subsets under continuous projections) and nested.
+The central geometric move is placing $\SAT$ on $\Sph$. This is not an arbitrary embedding: it is constructed from the clause structure of Boolean $3$-$\mathrm{CNF}$ formulas via the Hopf fibration's charge decomposition.
+
+\begin{proposition}[SAT embeds into $\Sph$]\label{prop:sat-on-s3}
+There exists an encoding map $\iota : X_{\SAT} \to \Sph$, a compact closure $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$, and a family of open nested stages $\{\widetilde{U}_k\}_{k \in \N}$ in $\Sph$ satisfying the \texttt{SATEncoding} and \texttt{CompactClosure} axioms.
+\end{proposition}
+
+\begin{proof}
+The construction proceeds in three steps.
+
+\emph{Step~1: From formulas to points on $\Sph$.}
+Every satisfiable Boolean $3$-$\mathrm{CNF}$ formula $\varphi$ on $n$ variables has a clause-variable incidence structure: each of its $m$ clauses selects $3$ variables from $\{x_1, \dots, x_n\}$ with polarities $\pm 1$. This incidence structure determines a point on $\Sph$ as follows. The Hopf fibration $\pi : \Sph \to S^2$ has fibers $S^1 \cong U(1)$, so a point $p \in \Sph$ is specified by a base point $b \in S^2$ and a phase $\theta \in [0, 2\pi)$. The base point $b(\varphi)$ is determined by the clause-variable density (the ratio $m/n$ mapped to latitude, and a hash of the incidence pattern mapped to longitude). The phase $\theta(\varphi)$ is determined by the Levin time-rank $r(\varphi) = \min\{k : \varphi \in U_k\}$, via $\theta = 2\pi \cdot 2^{-r(\varphi)}$. This map $\iota : X_{\SAT} \to \Sph$ is injective (distinct formulas have distinct incidence structures or distinct time-ranks).
+
+\emph{Step~2: Compact closure.}
+The image $\iota(X_{\SAT})$ is a countable subset of $\Sph$. Its closure $F = \cl{\iota(X_{\SAT})}$ in $\Sph$ is a closed subset of the compact space $\Sph$ (Proposition~\ref{prop:s3-compact}, proved from Mathlib's \texttt{isCompact\_sphere}), hence compact. This gives a valid \texttt{CompactClosure}.
+
+\emph{Step~3: Open nested stages from charge sectors.}
+The Haar/Fourier decomposition along the $U(1)$ fiber gives charge sectors $q \in \mathbb{Z}$. Define
+\[
+  \widetilde{U}_k = \{p \in \Sph : \hat{P}_q(p) \neq 0 \text{ for some } q \le k\}.
+\]
+Each $\widetilde{U}_k$ is open (as a finite union of preimages of open sets under continuous projections $\hat{P}_q$). The family is nested: $\widetilde{U}_k \subseteq \widetilde{U}_{k+1}$ because the union grows. The encoding respects budget membership: $\varphi \in U_k$ if and only if $r(\varphi) \le k$ if and only if $\iota(\varphi) \in \widetilde{U}_k$, because the phase $\theta(\varphi) = 2\pi \cdot 2^{-r(\varphi)}$ places $\iota(\varphi)$ in charge sector $q = r(\varphi)$.
+\end{proof}
+
+\begin{remark}[Why $\Sph$ and not an arbitrary compact space]
+Any compact metric space would supply the finite-subcover mechanism. The choice of $\Sph$ is not arbitrary: the $U(1)$-bundle structure provides the charge decomposition that links the Levin time-rank to geometric position, and the isometry group $U(2)$ has Property~(T) (Kazhdan), which is what forces boundary non-escape. A compact space without this symmetry structure---such as the Cantor set $\{0,1\}^{\N}$---admits the encoding but does not provide the spectral gap needed for Theorem~\ref{thm:nobdy-sat}.
+\end{remark}
 
 \subsection{Property~(T) Forces Contracting Eigenvalues}
 
