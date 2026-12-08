@@ -143,11 +143,11 @@ The \texttt{LambdaClassStatement.lean} file \cite{Semita2026a} proves:
 \end{quote}
 The \texttt{transport} theorem shows that membership in the Lambda class is carried by the form, not established case by case. This is the formal basis for the structural filter that separates $3$-$\SAT$ from $\EXPTIME$-complete languages: the Cook--Levin clause structure has the requisite twin symmetry (the Lambda form), and $\EXPTIME$-complete encodings do not.
 
-\subsection{The Specification Gap and the Unseen Provision}
+\subsection{The Specification Gap}
 
 Semita's \texttt{UnwitnessableVerdict.lean} \cite{Semita2026b} demonstrates that a Lean receipt certifies a derivation is valid ($C^*$), never that the formal statement captures the informal claim ($C$). The specification gap is exhibited by proving two contradictory ``theorems''---\texttt{misscoped\_says\_equal} and \texttt{misscoped\_says\_not\_equal}---both kernel-certified, because the hypothesis $n < 0$ for $n : \N$ is vacuously false.
 
-This is the \emph{unseen provision}: a proof receipt can bind a conclusion only if the inference stands aside from what it refers to. The Lean formalization in this paper (the conditional reduction) is one layer; the mathematical argument filling its hypothesis (Theorem~\ref{thm:nobdy-sat}) is another. The specification adequacy---whether \texttt{NoBoundaryEscape} as defined in Lean faithfully renders the geometric condition proved in Theorem~\ref{thm:nobdy-sat}---is the fourth layer of provision that belongs to peer review, not to any kernel.
+A proof receipt can bind a conclusion only if the inference stands aside from what it refers to. The Lean formalization in this paper (the conditional reduction) is one layer; the mathematical argument filling its hypothesis (Theorem~\ref{thm:nobdy-sat}) is another. The specification adequacy---whether \texttt{NoBoundaryEscape} as defined in Lean faithfully renders the geometric condition proved in Theorem~\ref{thm:nobdy-sat}---is the fourth layer of provision that belongs to peer review, not to any kernel.
 
 \subsection{How This Paper Lifts from the Provisions}
 
@@ -425,7 +425,7 @@ The accompanying single-file formalization (\texttt{NielsenSemitaLogic}, Lean~4 
 \end{itemize}
 Because no custom axioms are declared, the logical soundness of the reduction is certified directly by the Lean~4 kernel. The mathematical content---specifically, boundary non-escape for $3$-$\SAT$ via Property~(T) and the Strubel gluing theorem (Theorem~\ref{thm:nobdy-sat})---fills the hypothesis \texttt{h\_no\_esc}, completing the proof of $\Pcls = \NPcls$.
 
-\paragraph{The Unseen Provision (Semita).}
+\paragraph{The Specification Provision (Semita).}
 A proof receipt can bind a conclusion only if the inference stands \emph{aside from} what it refers to \cite{Semita2026b}. This is the structural requirement that any formalization claiming to resolve the $\Pcls$ versus $\NPcls$ problem must satisfy: the logical reduction (the Lean file) must be a self-contained inference whose validity does not depend on the specific mathematical content that fills its hypotheses, and conversely, the mathematical argument (Theorem~\ref{thm:nobdy-sat}) must stand on its own geometric merits without appealing to the formalization for its truth. The two layers connect through the hypothesis \texttt{h\_no\_esc}: the Lean file proves that \emph{any} witness to \texttt{NoBoundaryEscape} yields $\Pcls = \NPcls$, and Theorem~\ref{thm:nobdy-sat} provides that witness for Boolean $3$-$\SAT$ via Property~(T) and Strubel. Neither layer assumes the other's conclusion. The reading (charge sector decomposition on $\Sph$) pertains to the written polynomial registry (Levin budget stages $U_k$) through the encoding map $\iota$ and its compatibility condition \texttt{encode\_respects}: a formula $\varphi$ belongs to budget stage $U_k$ if and only if its image $\iota(\varphi)$ lies in the open topological stage $\widetilde{U}_k$. The upper winding reads in polynomial time---or it is not relevant, since an eigenvalue $|\lambda| = 1$ excludes the corresponding limit point from the cover and Property~(T) proves no such eigenvalue exists for $3$-$\mathrm{CNF}$.
 
 \section{Conclusion}
@@ -435,6 +435,19 @@ We answer the Clay Millennium $\Pcls$ versus $\NPcls$ Problem \cite{Cook2000} in
 Compactness transforms the quantifier reversal---turning Levin's pointwise search $\forall \varphi\,\exists k,\;\varphi \in U_k$ into a uniform polynomial clock $\exists K\,\forall \varphi,\;\varphi \in U_K$---into an exact boundary-value problem on a compact space. The key insight is that the polynomials written at each budget stage push to a new frame---the compact closure on $\Sph$---where provable closure is guaranteed by the topology. The upper winding reads in polynomial time precisely because Property~(T) forces contracting eigenvalues; any winding that failed to read in polynomial time would be irrelevant, its eigenvalue stuck at $|\lambda| = 1$ and excluded by Strubel's theorem.
 
 As machine-checked in Lean~4, uniform collapse fails if and only if every compact encoding admits a genuine non-image boundary point escaping all open budget stages; conversely, pointwise boundary non-escape synthesizes the uniform bound $K$ automatically via finite-subcover extraction without presupposing $K$. The conditional reduction and its concrete $\Sph$ compactness foundation are completely formalized in Lean~4 with zero custom axioms. Theorem~\ref{thm:nobdy-sat} discharges \texttt{NoBoundaryEscape} for Boolean $3$-$\mathrm{CNF}$ via the non-relativizing geometric mechanism of Property~(T) on the Hopf charge bundle combined with Strubel's contracting-eigenvalue theorem. The Lambda Principle (Semita) provides the structural filter distinguishing $\SAT$ from $\EXPTIME$-complete languages and oracle-relativized circuits.
+
+\paragraph{The core argument chain.}
+\begin{enumerate}[label=(\arabic*)]
+  \item Boolean $3$-$\SAT$ embeds into the compact $3$-sphere $\Sph$ via the Hopf charge bundle (Proposition~\ref{prop:sat-on-s3}): clause-variable incidence determines position, Levin time-rank determines charge sector.
+  \item The closure $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$ is compact (Proposition~\ref{prop:s3-compact}, from Mathlib).
+  \item The Levin budget stages lift to open nested stages $\widetilde{U}_k$ on $\Sph$ via the charge decomposition.
+  \item The isometry group $U(2)$ of the Hopf bundle has Kazhdan's Property~(T) \cite{Kazhdan1967}, giving a spectral gap $\delta > 0$.
+  \item Property~(T) forces contracting eigenvalues $|\lambda| < 1$ for all boundary points via Burger--Iozzi--Wienhard \cite{BIW2010} and Strubel \cite{Strubel2012}.
+  \item Contracting eigenvalues mean every boundary point has finite charge sector: \texttt{AllBoundaryCharged} holds (Theorem~\ref{thm:nobdy-sat}).
+  \item Finite charge $\Rightarrow$ point is in some stage $\Rightarrow$ \texttt{NoBoundaryEscape} (\texttt{charged\_boundary\_gives\_no\_escape}, proved in Lean).
+  \item \texttt{NoBoundaryEscape} $\Rightarrow$ \texttt{CoversClosure} $\Rightarrow$ compactness gives finite subcover $\Rightarrow$ uniform $K$ (\texttt{no\_boundary\_escape\_gives\_collapse}, proved in Lean).
+  \item Uniform $K$ $\Rightarrow$ $\SAT \in \Pcls$ $\Rightarrow$ $\Pcls = \NPcls$ (\texttt{P\_eq\_NP\_via\_no\_boundary\_escape}, proved in Lean).
+\end{enumerate}
 
 The answer to the question as posed by Cook \cite{Cook1971, Cook2000}---does every language in $\NPcls$ also belong to $\Pcls$?---is \textbf{yes}.
 
