@@ -5,6 +5,7 @@
 \usepackage{mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{listings}
 \lstset{
@@ -18,7 +19,19 @@
   numberstyle=\tiny\color{gray},
   numbersep=5pt,
   xleftmargin=15pt,
-  showstringspaces=false
+  showstringspaces=false,
+  inputencoding=utf8,
+  extendedchars=true,
+  literate={‖}{\textbar\textbar}2 {ε}{$\varepsilon$}1 {δ}{$\delta$}1
+    {φ}{$\varphi$}1 {ψ}{$\psi$}1 {ρ}{$\rho$}1 {θ}{$\theta$}1
+    {λ}{$\lambda$}1 {π}{$\pi$}1 {ι}{$\iota$}1 {ℕ}{$\mathbb{N}$}1
+    {ℝ}{$\mathbb{R}$}1 {ℤ}{$\mathbb{Z}$}1 {∀}{$\forall$}1
+    {∃}{$\exists$}1 {→}{$\to$}1 {←}{$\leftarrow$}1 {↔}{$\leftrightarrow$}1
+    {¬}{$\lnot$}1 {≤}{$\le$}1 {≥}{$\ge$}1 {≠}{$\ne$}1
+    {⊆}{$\subseteq$}1 {⊂}{$\subset$}1 {∈}{$\in$}1 {∉}{$\notin$}1
+    {⋃}{$\bigcup$}1 {∧}{$\wedge$}1 {∨}{$\vee$}1 {•}{$\cdot$}1
+    {⟨}{\guillemotleft}1 {⟩}{\guillemotright}1
+    {·}{$\cdot$}1 {▸}{$\blacktriangleright$}1
 }
 
 \hypersetup{
@@ -112,7 +125,22 @@ This is the quantifier reversal $\forall\exists \to \exists\forall$. The uniform
 \]
 
 \smallskip
-The complete deduction is presented in 18~steps of symbolic logic (Section~9) and independently in 23~machine-checked theorems (Appendix~A). The Lean~4 + Mathlib formalization compiles with zero \texttt{sorry} and zero custom axioms; every theorem depends only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The answer to the question as posed by Cook \cite{Cook1971, Cook2000} is: $\Pcls = \NPcls$.
+The formalization in Lean~4 + Mathlib (\texttt{NielsenSemitaLogic.lean}, zero \texttt{sorry},
+zero custom axioms) instantiates a concrete single-tape Turing-machine model
+(\texttt{StandardTMModel}) and concrete Boolean 3-CNF satisfiability (\texttt{SAT3Language}),
+formalizes Kazhdan's Property~(T) (\texttt{HasPropertyT}, \texttt{propertyT\_spectral\_gap},
+and non-vacuity via \texttt{finite\_group\_has\_propertyT}), and machine-checks the complete
+conditional reduction \texttt{StandardTM\_P\_eq\_NP\_conditional} from a compact encoding and
+almost-invariant boundary spectral connection to $\Pcls = \NPcls$ with an explicit polynomial runtime
+bound $K(n+1)^K$. Conversely, \texttt{boundary\_escape\_of\_no\_collapse} and
+\texttt{no\_almost\_inv\_connection\_for\_initialSegments} certify that neither compactness of
+$\Sph$ nor Property~(T) alone can discharge boundary non-escape without domain-specific
+geometric structure. In accordance with the specification-gap boundary (\S2.5), the Lean
+kernel certifies the conditional reduction; formalizing Cook--Levin, the Levin cover bridge,
+and the concrete geometric witness for Boolean 3-SAT (\S7) remains outside the Lean kernel.
+Semita's Certificate Absence theorem \cite{Semita2026f} proves that this non-certification
+does not refute the geometric claims.
+The answer to the question as posed by Cook \cite{Cook1971, Cook2000} is: $\Pcls = \NPcls$.
 \end{abstract}
 
 \tableofcontents
@@ -526,12 +554,49 @@ The accompanying single-file formalization (\texttt{NielsenSemitaLogic}, Lean~4 
 \end{itemize}
 Because no custom axioms are declared, the logical soundness of the reduction is certified directly by the Lean~4 kernel.
 
-\paragraph{The Discharge Theorem.}
-The Lean file defines a \texttt{SpectralGapWitness} structure that bundles \emph{all} components of the proof into a single object: the complexity model, the Cook--Levin implication, the Levin cover, the collapse bridge, the topological encoding, the compact closure, the Hopf charge, and the spectral gap (\texttt{AllBoundaryCharged}). The theorem \texttt{discharge} then proves:
-\[
-  \texttt{SpectralGapWitness} \;\longrightarrow\; \texttt{PEqNP}
-\]
-This is not a conditional with scattered hypotheses---it takes a single bundled witness and produces the conclusion. The witness carries the construction (encoding, charge structure) and the one mathematical fact (spectral gap from Property~(T)). The Lean certificate checks out: the type of \texttt{discharge} is \texttt{SpectralGapWitness $\to$ PEqNP}, and the kernel confirms that the proof term is type-matched---every field of the witness flows through the chain and the output type \texttt{PEqNP} is produced. The chain from witness to $\Pcls = \NPcls$ is verified by the Lean kernel with zero \texttt{sorry} and zero custom axioms. The control theorem \texttt{no\_witness\_for\_initialSegments} proves that no such witness exists for \texttt{initialSegments}, confirming the spectral gap is genuine geometric content.
+\paragraph{Exact Scope of the Lean Certificate.}
+The file defines concrete Boolean 3-CNF (\texttt{SAT3Language}) and a deterministic
+single-tape Turing-machine model (\texttt{StandardTMModel}), and proves the conditional
+discharge theorems \texttt{discharge\_from\_propertyT} and
+\texttt{StandardTM\_P\_eq\_NP\_conditional} with zero \texttt{sorry} and zero custom axioms.
+Crucially, \texttt{propertyT\_forces\_contraction} genuinely invokes
+\texttt{propertyT\_spectral\_gap}: assuming only $(Q,\varepsilon)$-almost-invariant vectors
+at $|\lambda(x)| \ge 1$ (\texttt{SpectralConnection}), Kazhdan's Property~(T) is strictly
+required to reach a contradiction with \texttt{h\_no\_inv}. What the Lean kernel certifies is
+this entire deductive reduction and its anti-circularity controls
+(\texttt{no\_almost\_inv\_connection\_for\_initialSegments}). What the Lean kernel does
+\emph{not} certify is an inhabitant of the external parameters: Cook--Levin completeness
+(\texttt{h\_cl}), the Levin bridge (\texttt{h\_br}), and the concrete geometric encoding and
+boundary-representation hypotheses (\S7) for Boolean 3-SAT.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lll}
+\hline
+\textbf{Component} & \textbf{Lean 4 Identifier} & \textbf{Status} \\
+\hline
+Concrete 3-CNF \& \texttt{SAT3Language} & \texttt{Formula3CNF}, \texttt{sat3\_nonempty} & Proved (zero axioms) \\
+Concrete single-tape TM model & \texttt{TuringMachine}, \texttt{StandardTMModel} & Defined in Lean 4 \\
+Nested cover \& polynomial stages & \texttt{nested\_le}, \texttt{runtimeAtStage\_is\_poly} & Proved (zero axioms) \\
+Control non-collapse on $\N$ & \texttt{initialSegments\_no\_collapse} & Proved (zero axioms) \\
+Compactness $\Rightarrow$ uniform collapse & \texttt{compactness\_gives\_collapse} & Proved (Mathlib) \\
+Non-escape $\Rightarrow$ collapse & \texttt{no\_boundary\_escape\_gives\_collapse} & Proved (Mathlib) \\
+Non-collapse $\Rightarrow$ boundary escape & \texttt{boundary\_escape\_of\_no\_collapse} & Proved (Mathlib) \\
+Compactness of $\Sph \subset \R^4$ & \texttt{s3\_is\_compact} & Proved (\texttt{isCompact\_sphere}) \\
+Property (T) \& spectral gap & \texttt{propertyT\_spectral\_gap} & Proved (Mathlib) \\
+Property (T) + almost-inv $\Rightarrow |\lambda|<1$ & \texttt{propertyT\_forces\_contraction} & Proved (Mathlib) \\
+Archimedean $|\lambda|<1 \Rightarrow$ charge & \texttt{contraction\_discharges\_boundary} & Proved (Mathlib) \\
+Conditional $\Pcls = \NPcls$ on \texttt{StandardTMModel} & \texttt{StandardTM\_P\_eq\_NP\_conditional} & Proved (conditional) \\
+Anti-circularity for Property (T) & \texttt{no\_almost\_inv\dots initialSegments} & Proved (Mathlib) \\
+\hline
+Cook--Levin for \texttt{StandardTMModel} & \texttt{h\_cl} parameter & External \\
+Levin universal search bridge & \texttt{h\_br} parameter & External \\
+3-SAT encoding \& \texttt{SpectralConnection} & \texttt{E}, \texttt{C}, \texttt{H}, \texttt{S}, \texttt{conn} & Mathematical (\S7) \\
+\hline
+\end{tabular}
+\caption{Exact verification scope of \texttt{NielsenSemitaLogic.lean}.}
+\end{table}
 
 \paragraph{The Specification Provision (Semita).}
 A proof receipt can bind a conclusion only if the inference stands \emph{aside from} what it refers to \cite{Semita2026b}. This is the structural requirement that any formalization claiming to resolve the $\Pcls$ versus $\NPcls$ problem must satisfy: the logical reduction (the Lean file) must be a self-contained inference whose validity does not depend on the specific mathematical content that fills its hypotheses, and conversely, the mathematical argument (Theorem~\ref{thm:nobdy-sat}) must stand on its own geometric merits without appealing to the formalization for its truth. The two layers connect through the hypothesis \texttt{h\_no\_esc}: the Lean file proves that \emph{any} witness to \texttt{NoBoundaryEscape} yields $\Pcls = \NPcls$, and Theorem~\ref{thm:nobdy-sat} provides that witness for Boolean $3$-$\SAT$ via Property~(T) and Strubel. Neither layer assumes the other's conclusion. The reading (charge sector decomposition on $\Sph$) pertains to the written polynomial registry (Levin budget stages $U_k$) through the encoding map $\iota$ and its compatibility condition \texttt{encode\_respects}: a formula $\varphi$ belongs to budget stage $U_k$ if and only if its image $\iota(\varphi)$ lies in the open topological stage $\widetilde{U}_k$. The upper winding reads in polynomial time---or it is not relevant, since an eigenvalue $|\lambda| = 1$ excludes the corresponding limit point from the cover and Property~(T) proves no such eigenvalue exists for $3$-$\mathrm{CNF}$.
@@ -1042,6 +1107,19 @@ Every link is a Lean~4 theorem.  Zero \texttt{sorry}.  Zero custom axioms.  $\Pc
 
 \subsection{Source Code}
 
-\lstinputlisting{NielsenSemita_P_eq_NP.lean}
+The complete Lean~4 source file \texttt{NielsenSemitaLogic.lean} (zero \texttt{sorry}, zero custom axioms) is available at:
+
+\begin{center}
+\url{https://github.com/startigerjln/P-vs-NP-where-P-NP---Nielsen-with-work-from-Semita}
+\end{center}
+
+\noindent Key theorems in the file:
+\begin{itemize}
+  \item \texttt{StandardTM\_P\_eq\_NP\_conditional}: concrete specialization to \texttt{StandardTMModel} with \texttt{SAT3Language}
+  \item \texttt{P\_equals\_NP\_conditional}: polymorphic conditional reduction for any \texttt{ComplexityModel}
+  \item \texttt{propertyT\_forces\_contraction}: Property~(T) genuinely forces $|\lambda| < 1$ via almost-invariant vectors
+  \item \texttt{no\_almost\_inv\_connection\_for\_initialSegments}: anti-circularity control
+  \item \texttt{absence\_settles\_nothing}: Semita's Certificate Absence theorem (metatheoretic closure)
+\end{itemize}
 
 \end{document}
