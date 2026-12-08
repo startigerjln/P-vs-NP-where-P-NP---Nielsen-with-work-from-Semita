@@ -570,7 +570,7 @@ such M. -/
     holonomy at x fixes a direction, producing a non-zero invariant vector
     in the associated representation. -/
 structure SpectralConnection {X : Type} {L : LevinCover X}
-    {E : SATEncoding L} {C : CompactClosure E}
+    {E : SATEncoding L} (C : CompactClosure E)
     {H : HopfCharge E} (S : ContractionSpectrum E H)
     (G : Type) [Group G] where
   /-- Hilbert space carrying the boundary representation. -/
@@ -603,7 +603,7 @@ theorem propertyT_forces_contraction {X : Type} {L : LevinCover X}
     {E : SATEncoding L} {C : CompactClosure E}
     {H : HopfCharge E} {S : ContractionSpectrum E H}
     {G : Type} [Group G]
-    (conn : SpectralConnection S G)
+    (conn : SpectralConnection C S G)
     : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) → S.eigMod x < 1 := by
   intro x hxF hne
   by_contra hge
@@ -621,7 +621,7 @@ noncomputable def build_witness
     (E : SATEncoding L) (C : CompactClosure E)
     (H : HopfCharge E) (S : ContractionSpectrum E H)
     (G : Type) [Group G]
-    (conn : SpectralConnection S G)
+    (conn : SpectralConnection C S G)
     : SpectralGapWitness where
   X := X
   M := M
@@ -650,7 +650,7 @@ theorem P_equals_NP
     (E : SATEncoding L) (C : CompactClosure E)
     (H : HopfCharge E) (S : ContractionSpectrum E H)
     (G : Type) [Group G]
-    (conn : SpectralConnection S G)
+    (conn : SpectralConnection C S G)
     : PEqNP M :=
   discharge (build_witness X M h_cl L h_br E C H S G conn)
 
