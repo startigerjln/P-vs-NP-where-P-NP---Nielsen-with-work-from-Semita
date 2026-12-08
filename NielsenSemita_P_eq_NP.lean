@@ -302,11 +302,15 @@ theorem finite_group_has_propertyT (G : Type) [Group G] [Fintype G] :
   let w : H := ((Fintype.card G : ℝ)⁻¹) • ∑ g : G, ρ.act g v
   refine ⟨w, ?_, ?_⟩
   · -- Prove `w ≠ 0` by showing `‖w - v‖ < ‖v‖`.
+    -- nsmul to real smul: n • x = (↑n : ℝ) • x, by induction (avoids removed Mathlib name)
+    have hnsmul : ∀ (m : ℕ) (x : H), m • x = (m : ℝ) • x := by
+      intro m x; induction m with
+      | zero => simp
+      | succ k ih => rw [succ_nsmul, ih, Nat.cast_succ, add_smul, one_smul]
     have hdiff : w - v = ((Fintype.card G : ℝ)⁻¹) • ∑ g : G, (ρ.act g v - v) := by
       symm
-      rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ]
-      simp only [smul_sub, smul_smul, inv_mul_cancel₀ hcard_ne, one_smul, Nat.smul_one_eq_cast]
-      ring_nf
+      rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+        smul_sub, hnsmul, smul_smul, inv_mul_cancel₀ hcard_ne, one_smul]
     have hsum_lt : (∑ g : G, ‖ρ.act g v - v‖) < ∑ _g : G, ‖v‖ := by
       refine Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty ?_
       intro g _
