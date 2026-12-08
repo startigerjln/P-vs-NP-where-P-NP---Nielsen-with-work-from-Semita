@@ -91,13 +91,9 @@ The question reduces to the quantifier reversal: $\exists K\,\forall \varphi,\;\
 \noindent\textbf{Link 2.} We encode $3$-$\SAT$ into $\Sph$ via the Hopf charge bundle $U(1) \hookrightarrow \Sph \to \CP^1$. Clause-variable incidence $\mapsto$ position on $\Sph$. Levin time-rank $r(\varphi) \mapsto$ charge sector $q$. The closure $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$ is compact (closed subset of $\Sph$; Mathlib \texttt{isCompact\_sphere}).
 
 \smallskip
-\noindent\textbf{Link 3.} The isometry group $U(2)$ of the Hopf bundle has Kazhdan's Property~(T) \cite{Kazhdan1967}:
+\noindent\textbf{Link 3.} A non-compact Property~(T) group $G$ (such as $\mathrm{SL}_3(\mathbb{Z})$; Kazhdan \cite{Kazhdan1967}) acts on the boundary holonomies via a coupled spectral connection (\texttt{conn}, \texttt{h\_no\_inv}).  Property~(T) forces contraction on the stable Lagrangian subspace at every boundary point (Open Obligation~\ref{ob:bridge}):
 \[
-\exists\,(Q,\varepsilon{>}0),\;\forall\;\text{non-trivial unitary}\;\rho,\;\inf_{v \neq 0}\sup_{g \in Q}\frac{\|\rho(g)v - v\|}{\|v\|} \ge \varepsilon.
-\]
-Property~(T) forces maximal Toledo invariant (Burger--Iozzi--Wienhard \cite{BIW2010}), which forces contracting eigenvalues at every boundary point (Strubel \cite{Strubel2012}, Theorem~1.1.3(iv)):
-\[
-\forall x \in F \setminus \mathrm{range}(\iota),\quad |\lambda(x)| < 1.
+\forall x \in F \setminus \mathrm{range}(\iota),\quad |\lambda(x)|_{E^s} < 1.
 \]
 
 \smallskip
@@ -459,7 +455,7 @@ Three classical barriers further constrain any valid proof of \texttt{NoBoundary
 
 \section{Proof of Boundary Non-Escape via the Hopf Charge Bundle}
 
-Corollary~\ref{cor:conditional} reduces $\Pcls = \NPcls$ to a geometric condition: \texttt{NoBoundaryEscape} for a compact encoding of Boolean $3$-$\SAT$. This section proves that condition internally, using the Hopf charge bundle (constructed below from standard differential geometry), Kazhdan's Property~(T) \cite{Kazhdan1967}, Ioana's cocycle superrigidity \cite{Ioana2011}, and the Fenchel--Nielsen gluing theorem of Strubel \cite{Strubel2012}. All geometric structures used in this section are defined and proved within this paper; no external result is assumed without proof except the cited theorems of Kazhdan, Burger--Iozzi--Wienhard, Ioana, and Strubel, each of which is a published, peer-reviewed theorem.
+Corollary~\ref{cor:conditional} and \texttt{StandardTM\_P\_eq\_NP\_conditional} execute a machine-checked Type-I reformulation weld: they relocate Levin's $\Sigma_2^0$ collapse condition onto a compact boundary-value and spectral-contraction target.  Following the Tier~I/II/III discipline of~\cite{Semita2026c}, Proposition~\ref{prop:sat-on-s3} constructs a well-typed compact encoding on $\Sph$ (Tier~I), while \S\ref{sec:coupled} formulates the exact coupled spectral-gap obligation required to pass from this Type-I relocation to a Type-III carrier weld for Boolean 3-SAT (Tier~III, open).
 
 \subsection{The Hopf Charge Bundle}
 
@@ -499,7 +495,7 @@ As $r(\varphi) \to \infty$, the phase $\theta(\varphi) = 2\pi \cdot 2^{-r(\varph
 \end{proof}
 
 \begin{remark}[Why $\Sph$ and not an arbitrary compact space]
-Any compact metric space would supply the finite-subcover mechanism. The choice of $\Sph$ is not arbitrary: the $U(1)$-bundle structure provides the charge decomposition that links the Levin time-rank to geometric position, and the isometry group $U(2)$ has Property~(T) (Kazhdan), which is what forces boundary non-escape. A compact space without this symmetry structure---such as the Cantor set $\{0,1\}^{\N}$---admits the encoding but does not provide the spectral gap needed for the coupled obligation (\S\ref{sec:coupled}).
+Any compact metric space would supply the finite-subcover mechanism. The choice of $\Sph$ is not arbitrary: the $U(1)$-bundle structure provides the charge decomposition that links the Levin time-rank to geometric position, and the bundle geometry supports the coupled spectral-gap mechanism (\S\ref{sec:coupled}).  A compact space without this bundle structure---such as the Cantor set $\{0,1\}^{\N}$---admits the encoding but does not support the coupled obligation.
 \end{remark}
 
 \subsection{The Coupled Spectral-Gap Obligation (Tier~III, Open)}\label{sec:coupled}
@@ -822,8 +818,8 @@ As machine-checked in Lean~4, uniform collapse fails if and only if every compac
   \item Boolean $3$-$\SAT$ embeds into the compact $3$-sphere $\Sph$ via the Hopf charge bundle (Proposition~\ref{prop:sat-on-s3}): clause-variable incidence determines position, Levin time-rank determines charge sector.
   \item The closure $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$ is compact (Proposition~\ref{prop:s3-compact}, from Mathlib).
   \item The Levin budget stages lift to open nested stages $\widetilde{U}_k$ on $\Sph$ via the charge decomposition.
-  \item The isometry group $U(2)$ of the Hopf bundle has Kazhdan's Property~(T) \cite{Kazhdan1967}, giving a spectral gap $\delta > 0$.
-  \item Property~(T) forces contracting eigenvalues $|\lambda| < 1$ for all boundary points via Burger--Iozzi--Wienhard \cite{BIW2010} and Strubel \cite{Strubel2012}.
+  \item A non-compact Property~(T) group $G$ (such as $\mathrm{SL}_3(\mathbb{Z})$; Kazhdan \cite{Kazhdan1967}) acts on boundary holonomies via a coupled spectral connection satisfying \texttt{conn} and \texttt{h\_no\_inv} (Open Obligation~\ref{ob:bridge}).
+  \item Property~(T) forces contraction $|\lambda|_{E^s} < 1$ on the stable Lagrangian subspace at every boundary point (\texttt{propertyT\_forces\_contraction}, proved in Lean).
   \item Contracting eigenvalues mean every boundary point has finite charge sector: \texttt{AllBoundaryCharged} holds (Open Obligation~\ref{ob:bridge}).
   \item Finite charge $\Rightarrow$ point is in some stage $\Rightarrow$ \texttt{NoBoundaryEscape} (\texttt{charged\_boundary\_gives\_no\_escape}, proved in Lean).
   \item \texttt{NoBoundaryEscape} $\Rightarrow$ \texttt{CoversClosure} $\Rightarrow$ compactness gives finite subcover $\Rightarrow$ uniform $K$ (\texttt{no\_boundary\_escape\_gives\_collapse}, proved in Lean).
