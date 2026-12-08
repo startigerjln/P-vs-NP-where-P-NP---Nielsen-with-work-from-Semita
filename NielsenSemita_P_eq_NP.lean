@@ -316,7 +316,11 @@ theorem finite_group_has_propertyT (G : Type) [Group G] [Fintype G] :
       intro g _
       simpa only [one_mul] using hv_small g (Finset.mem_univ g)
     have hsum_const : (∑ _g : G, ‖v‖) = (Fintype.card G : ℝ) * ‖v‖ := by
-      rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      rw [Finset.sum_const, Finset.card_univ]
+      -- Use the same induction-based nsmul conversion (avoids removed Mathlib names)
+      induction (Fintype.card G) with
+      | zero => simp
+      | succ k ih => rw [succ_nsmul, ih, Nat.cast_succ, add_mul, one_mul]
     have hinv_pos : 0 < (Fintype.card G : ℝ)⁻¹ := inv_pos.mpr hcard_pos
     have hnorm_lt : ‖w - v‖ < ‖v‖ := by
       rw [hdiff, norm_smul, Real.norm_eq_abs, abs_of_pos hinv_pos]
