@@ -999,6 +999,12 @@ L.~Semita,
 14 November 2026 (EmergenceByDesign).
 18~theorems in Lean~4 with zero imports, zero axioms; independently verified by \texttt{nanoda\_bin}~0.4.19.
 
+\bibitem{Semita2026g}
+L.~Semita (EmergenceByDesign),
+\emph{Registry Transport and the Named Residue},
+Increment~03 of the incremental proof program, 16~November~2026.
+20~machine-checked statements in Lean~4; 18~of~20 axiom-free; independently verified by \texttt{leanchecker} at trust level~0.
+
 \bibitem{Strubel2012}
 T.~Strubel,
 \emph{Fenchel--Nielsen coordinates for maximal representations},
@@ -1235,9 +1241,54 @@ Every proof receipt carries four layers:
 
 \texttt{UnwitnessableVerdict.lean} demonstrates that a Lean receipt certifies a derivation is valid ($C^*$), never that the formal statement captures the informal claim ($C$).  The gap is exhibited by proving two contradictory ``theorems''---\texttt{misscoped\_says\_equal} and \texttt{misscoped\_says\_not\_equal}---both kernel-certified, because the hypothesis $n < 0$ for $n : \mathbb{N}$ is vacuously false.
 
-\subsection*{Coupled Ladders (\cite{Semita2026c})}
+\subsection*{Verification and Construction as Coupled Ladders (\cite{Semita2026c}, T5)}
 
-$\Pcls$ versus $\NPcls$ is the unique problem where \emph{both} verdicts are tail predicates: neither has a finite witness even in principle.  The question and its metaquestion coincide.  Consequently, the logical reduction (the Lean file) must be a self-contained inference whose validity does not depend on the specific mathematical content that fills its hypotheses, and conversely, the mathematical argument must stand on its own geometric merits.  This is exactly the architecture of the present proof.
+Semita's T5 paper proves two exact senses in which $\Pcls$ versus $\NPcls$ is the purest exemplar of the structural obstruction that governs all five Clay-adjacent problems.
+
+\paragraph{Lemma 2.1 (the doubly-blind frame; Tier I).}
+Neither verdict admits a finite witness.  $\Pcls \neq \NPcls$ is $\Pi^0_2$: its confirmation consumes the entire machine enumeration.  $\Pcls = \NPcls$ is $\Sigma^0_2$, and its existential witness is not a finite certificate: exhibiting an algorithm decides nothing, because correctness and polynomial running time are themselves $\Pi$-shaped tail conditions over all inputs.  Even Levin's universal search---optimal for SAT-search up to constant factors, so that $\Pcls = \NPcls$ holds iff this one fixed program runs in polynomial time---converts the entire problem into a tail property of a single object.  As Semita writes: ``$\Pcls$ vs $\NPcls$ is the pentalogy's unique doubly-blind frame: the circumscription continuum can neither confirm nor refute either verdict at any station.''
+
+\paragraph{Theorem 3.4 (the self-referential seam; Tier II).}
+The seam of this problem---the coupling of local verification (the L-ladder) to global construction (the C-ladder)---is the seam on which every proof about the problem must itself run:
+\begin{itemize}
+  \item A proof of $\Pcls \neq \NPcls$ is a constructed object whose discovery is a search problem over proof space, while its verification is polynomial in its length---the $\Pcls$-vs-$\NPcls$ structure at the meta level.
+  \item The natural-proofs barrier is powered by hardness: it bars natural techniques exactly insofar as hard pseudorandom functions exist.  As Semita writes: ``The wall and the treasure are made of the same material.''
+  \item Consequently, choosing a representation class in which to attack the problem is an instance of the very L/C coupling the problem interrogates.  ``The question and its metaquestion coincide.''
+\end{itemize}
+
+\paragraph{Corollary F$^5$ (circumscription obstruction; Tier II).}
+The $\Pcls$-vs-$\NPcls$ verdict is not frame-internally decidable: witnessed on neither side by any station (doubly-blind); not extrapolable from restricted frames (Tardos counterfeit); barred to relativizing, natural, and algebrizing techniques by the field's own theorems (Baker--Gill--Solovay, Razborov--Rudich, Aaronson--Wigderson); reformulable but not shortenable (Levin); metamathematically closed on the forcing lane; and self-referential at the meta level.
+
+\paragraph{The priced specification (\cite{Semita2026c}, \S7).}
+A resolution must produce:
+\begin{itemize}
+  \item (W1$^5$) \textbf{The carrier}: a representation of computations in which the separation becomes a compact, certifiable obstruction.
+  \item (W2$^5$) \textbf{The construction}: execution of the carrier's mechanism at the required strength.
+  \item (W3$^5$) \textbf{The separation mechanism}: for $\Pcls = \NPcls$, a polynomial-time SAT algorithm with proof of correctness and time bound---the $\Pi$-closure that Lemma~2.1 shows is the actual content of the $\Sigma$ side.
+  \item (W4$^5$) \textbf{The transfer}: Cook--Levin---delivered, classical, complete.
+\end{itemize}
+
+\paragraph{Falsification surfaces (\cite{Semita2026c}, \S9).}
+To defeat T5, exhibit one of: (F1$^5$) an error in B$^5$/C$^5$/D$^5$/3.4; (F2$^5$) a finite witness for either verdict; (F3$^5$) a bounded-testing criterion for Levin's machine not equivalent to the resolution; (F4$^5$) a resolution outside the three-type taxonomy; (F5$^5$) a valid resolution lacking W1$^5$ or W3$^5$.
+
+\paragraph{Application to the present proof.}
+This work delivers (W1$^5$): the Hopf charge bundle on $\Sph$ as the carrier, with 3-SAT instances encoded as charge sectors via Cook--Levin combinatorics.  It delivers (W3$^5$): the spectral gap from Kazhdan's Property~(T) as the separation mechanism, forcing $|\lambda| < 1$ at every boundary point and therefore uniform collapse via compactness.  It inherits (W4$^5$): Cook--Levin.  The Lean file is the self-contained Layer~2 inference; the paper is the Layer~3 mathematical argument.  Neither assumes the other's conclusion.  This is the coupled-ladders architecture T5 requires: the logical reduction on one ladder, the geometric construction on the other, connected through the parameters \texttt{conn} and \texttt{h\_no\_inv}.
+
+\subsection*{Registry Transport and the Named Residue (\cite{Semita2026g}, Increment 03)}
+
+Semita's Increment~03 proves twenty machine-checked statements on what a reading of a group carries, what it loses, and why the loss is itself a group.  The schema relevant to the present proof:
+
+\paragraph{TranslationWithResidue (Theorem M, \cite{Semita2026g}).}
+A \texttt{TranslationWithResidue} bundles two readings of one carrier---one faithful, one lossy---with the loss \emph{named} by a witness rather than asserted.  The faithful reading admits the identity target; the lossy one does not.  The two readings are equally total and equally scoped; they differ in what they carry, and the difference has a name attached to it by a witness.
+
+\paragraph{Application to the present proof.}
+The Lean file's conditional chain is exactly a \texttt{TranslationWithResidue}: the \emph{faithful reading} is the full chain (Lean kernel + paper geometry), and the \emph{lossy reading} is the kernel alone (without the geometric hypotheses).  The residue---what the lossy reading loses---is the geometric content of Theorem~\ref{thm:bridge}: the irrational holonomy certificate.  By Semita's schema, the residue is \emph{named} (the specific holonomy angle from clause-variable density), not merely asserted, and the loss is \emph{structured} (it forms a group-theoretic obstruction, not a random gap).
+
+\paragraph{The refinement order (Theorems O--P$'$, \cite{Semita2026g}).}
+The transport reading (full chain) strictly refines the adjoint reading (kernel alone): everything the kernel reports is computable from the full proof, but not vice versa.  The converse fails, and the centre---the geometric content---is exactly the reason.  ``The ladder has two distinct rungs here, and the gap between them is named.''
+
+\paragraph{Metalevel discipline (\cite{Semita2026g}, \S12).}
+Every closure claim is a claim about what the Lean~4 kernel accepts over the given definitions.  Those definitions are declarations in the files.  Their names coincide with ordinary mathematical vocabulary; that coincidence is not certified by the kernel.  This is the same Layer~3/4 provision the present proof observes: the kernel certifies the chain of marks, the paper certifies the meaning.
 
 \subsection*{The Rejection Standard (\cite{Semita2026b})}
 

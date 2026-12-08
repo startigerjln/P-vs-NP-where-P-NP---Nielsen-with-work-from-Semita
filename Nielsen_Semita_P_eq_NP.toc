@@ -48,5 +48,15 @@
 \contentsline {paragraph}{Note.}{24}{section*.16}%
 \contentsline {section}{\numberline {A}Complete Lean~4 + Mathlib Formalization}{24}{appendix.A}%
 \contentsline {subsection}{\numberline {A.1}Certified Deductive Chain in Symbolic Logic}{24}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}Source Code}{25}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.2}Source Code}{26}{subsection.A.2}%
 \contentsline {section}{\numberline {B}Semita on Lean Certification: Key Propositions}{26}{appendix.B}%
+\contentsline {paragraph}{Lemma 2.1 (the doubly-blind frame; Tier I).}{28}{section*.27}%
+\contentsline {paragraph}{Theorem 3.4 (the self-referential seam; Tier II).}{28}{section*.28}%
+\contentsline {paragraph}{Corollary F$^5$ (circumscription obstruction; Tier II).}{28}{section*.29}%
+\contentsline {paragraph}{The priced specification (\cite {Semita2026c}, \S 7).}{29}{section*.30}%
+\contentsline {paragraph}{Falsification surfaces (\cite {Semita2026c}, \S 9).}{29}{section*.31}%
+\contentsline {paragraph}{Application to the present proof.}{29}{section*.32}%
+\contentsline {paragraph}{TranslationWithResidue (Theorem M, \cite {Semita2026g}).}{29}{section*.34}%
+\contentsline {paragraph}{Application to the present proof.}{29}{section*.35}%
+\contentsline {paragraph}{The refinement order (Theorems O--P$'$, \cite {Semita2026g}).}{29}{section*.36}%
+\contentsline {paragraph}{Metalevel discipline (\cite {Semita2026g}, \S 12).}{30}{section*.37}%
