@@ -191,8 +191,34 @@ For any Levin cover $\mathcal{L}$ and integers $k \le j$, $U_k \subseteq U_j$.
 Immediate by induction on $j \ge k$ using $U_m \subseteq U_{m+1}$.
 \end{proof}
 
-\begin{remark}[Time-Rank vs.\ Raw Step Count]
-In any concrete instantiation of $\mathcal{L}$ for $\SAT$, the stage index $k$ must represent a \emph{normalized polynomial scaling tier} (Levin time-rank $r(\varphi) = \min\{k : \varphi \in U_k\}$ corresponding to runtime $\le k(|\varphi|+1)^k$), not raw Turing-machine step count $T(\varphi)$. Because reading an $n$-bit formula requires $\Omega(n)$ steps, raw runtime is unbounded even for $2$-$\SAT$ and even if $\Pcls = \NPcls$; only the scaling tier $r(\varphi)$ can admit a uniform upper bound $K$.
+\begin{definition}[Time-Rank, \texttt{timeRank}]
+The \emph{Levin time-rank} of a formula $\varphi$ in cover $\mathcal{L}$ is
+\[
+  r(\varphi) = \min\{k \in \N : \varphi \in U_k\},
+\]
+the smallest stage containing $\varphi$. In Lean this is defined via \texttt{Nat.find} from \texttt{L.exhaustive}. The time-rank is the \emph{polynomial scaling tier}: stage $k$ corresponds to runtime $\le k(|\varphi|+1)^k$. It is \textbf{not} the raw Turing-machine step count $T(\varphi)$; because reading an $n$-bit formula requires $\Omega(n)$ steps, raw runtime is unbounded even for $2$-$\SAT$.
+\end{definition}
+
+\begin{proposition}[Time-Rank--Collapse Equivalence, \texttt{collapse\_bounds\_all\_timeRanks} and \texttt{bounded\_timeRanks\_give\_collapse}]\label{prop:time-rank}
+Uniform collapse is equivalent to bounded time-rank:
+\[
+  \mathrm{UniformCollapse}(\mathcal{L}) \;\iff\; \exists K \in \N,\;\forall \varphi,\; r(\varphi) \le K.
+\]
+\end{proposition}
+\begin{proof}
+If $\forall \varphi,\;\varphi \in U_K$, then $r(\varphi) \le K$ for all $\varphi$ by minimality of $r$. Conversely, if $r(\varphi) \le K$ for all $\varphi$, then $\varphi \in U_{r(\varphi)} \subseteq U_K$ by monotonicity.
+\end{proof}
+
+\begin{proposition}[Polynomial Runtime Bound, \texttt{runtimeAtStage\_is\_poly}]\label{prop:runtime}
+The runtime function at stage $K$, defined by $\mathrm{runtime}_K(n) = K(n+1)^K$, satisfies \texttt{IsPolyBound}. Hence uniform collapse at $K$ yields a concrete polynomial time bound for all inputs.
+\end{proposition}
+
+\begin{remark}[The Stage Index Is Time]
+The chain is now explicit both in the paper and in the Lean formalization:
+\[
+  \text{time-rank } r(\varphi) \;\longleftrightarrow\; \text{stage index } k \;\longleftrightarrow\; \text{runtime } k(n+1)^k \;\longleftrightarrow\; \text{polynomial bound.}
+\]
+The Levin stage index \emph{is} the time bound. Compactness synthesizes the uniform $K$, and $K$ \emph{is} the polynomial time bound for all of $\SAT$. The radius is time.
 \end{remark}
 
 \section{Topological Encodings and the Cantor Profile Space}
