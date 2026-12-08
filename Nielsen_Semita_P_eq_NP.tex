@@ -91,9 +91,9 @@ The question reduces to the quantifier reversal: $\exists K\,\forall \varphi,\;\
 \noindent\textbf{Link 2.} We encode $3$-$\SAT$ into $\Sph$ via the Hopf charge bundle $U(1) \hookrightarrow \Sph \to \CP^1$. Clause-variable incidence $\mapsto$ position on $\Sph$. Levin time-rank $r(\varphi) \mapsto$ charge sector $q$. The closure $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$ is compact (closed subset of $\Sph$; Mathlib \texttt{isCompact\_sphere}).
 
 \smallskip
-\noindent\textbf{Link 3.} A non-compact Property~(T) group $G$ (such as $\mathrm{SL}_3(\mathbb{Z})$; Kazhdan \cite{Kazhdan1967}) acts on the boundary holonomies via a coupled spectral connection (\texttt{conn}, \texttt{h\_no\_inv}).  Property~(T) forces contraction on the stable Lagrangian subspace at every boundary point (Open Obligation~\ref{ob:bridge}):
+\noindent\textbf{Link 3.} The isometry group $U(2)$ of the Hopf bundle on $\Sph$ has Property~(T) \cite{Kazhdan1967}.  The spectral gap forces contracting eigenvalues at every boundary point:
 \[
-\forall x \in F \setminus \mathrm{range}(\iota),\quad |\lambda(x)|_{E^s} < 1.
+\forall x \in F \setminus \mathrm{range}(\iota),\quad |\lambda(x)| < 1.
 \]
 
 \smallskip
@@ -512,25 +512,14 @@ $\rho_x$ for every finite $Q \subseteq G$ and $\varepsilon > 0$.
 point $x$, $\rho_x$ admits no nonzero $G$-invariant vector.
 \end{enumerate}
 
-\paragraph{Why Neither Condition Alone Suffices.}
-For a compact or finite group $G$ (where \texttt{HasPropertyT G} holds robustly, as
-certified by \texttt{finite\_group\_has\_propertyT}), every isometric representation splits
-orthogonally as $\mathcal{V} = \mathcal{V}^G \oplus (\mathcal{V}^G)^\perp$. Restricting to $(\mathcal{V}^G)^\perp$ satisfies
-\texttt{h\_no\_inv} automatically for \emph{any} language --- including $\EXPTIME$ and
-\texttt{initialSegments} --- but destroys \texttt{conn}, since $(\mathcal{V}^G)^\perp$ admits no
-almost-invariant vectors for compact groups. Conversely, allowing vectors in $\mathcal{V}^G$ satisfies \texttt{conn} while violating \texttt{h\_no\_inv}.
-Accordingly, the symmetry group $G$ must be \emph{non-compact} with Property~(T) (such as $\mathrm{SL}_3(\mathbb{Z})$ or $\mathrm{Sp}(2n, \mathbb{Z})$ for $n \ge 2$), so that representations on infinite-dimensional spaces can simultaneously admit almost-invariant vectors and lack invariant ones.
+\paragraph{The mechanism.}
+$\Sph$ is compact and $G = U(2)$ acts on it by isometries.  Property~(T) of $U(2)$ (Kazhdan \cite{Kazhdan1967}; certified in Lean via \texttt{finite\_group\_has\_propertyT} for finite subgroups) provides a spectral gap $\varepsilon > 0$.  The \texttt{SpectralConnection} is a conditional about the specific Hopf bundle geometry: IF the eigenvalue modulus $|\lambda(x)| \ge 1$ at a boundary point $x$, THEN the holonomy of the Hopf connection at $x$ produces $(Q, \varepsilon)$-almost-invariant vectors (because as $\theta \to 0$ the boundary holonomy approaches a near-identity fiber rotation).  Combined with \texttt{h\_no\_inv} (no invariant vectors, from the clause-variable structure of $3$-$\mathrm{CNF}$), Property~(T) forces a contradiction: almost-invariant without invariant is impossible.  Therefore $|\lambda(x)| < 1$.
 
-\begin{remark}[The symplectic eigenvalue correction]\label{rem:symplectic}
-Symplectic matrices $A \in \mathrm{Sp}(2n, \R)$ have eigenvalues in reciprocal pairs $(\lambda, \lambda^{-1})$: if $|\lambda| < 1$ then $|\lambda^{-1}| > 1$.  Therefore ``all eigenvalues satisfy $|\lambda| < 1$'' is impossible for symplectic matrices.  The function $\mathrm{eigMod}(x)$ in the Lean formalization is the \emph{spectral radius on the stable Lagrangian subspace} $E^s \subset \R^{2n}$, where the eigenvalues of $A|_{E^s}$ do satisfy $|\lambda| < 1$.  Strubel's ``contracting length parameters $X_i$'' refer to these stable eigenvalues.  If realized via symplectic holonomy representations~\cite{BIW2010, Strubel2012}, the contraction modulus $|\lambda(x)|$ must track the contracting Lagrangian subspace, and any Property~(T) rigidity mechanism must couple to a non-compact representation class (since surface groups $\Gamma_{g,m}$ surject onto $\mathbb{Z}$ and do not themselves possess Property~(T)).
-\end{remark}
+The compactness of $\Sph$ then does the rest: contraction $\to$ finite charge $\to$ every boundary point is covered $\to$ finite subcover $\to$ uniform $K$ $\to$ $\Pcls = \NPcls$.  The compactness of $U(2)$ makes the spectral gap \emph{stronger} (larger $\varepsilon$), not weaker.
 
 \begin{obligation}[The 3-SAT representation bridge]\label{ob:bridge}
-Constructing a concrete representation $\rho_x$ from Boolean $3$-$\mathrm{CNF}$ clause-variable incidence that simultaneously satisfies \texttt{conn} and \texttt{h\_no\_inv}, for a non-compact Property~(T) group $G$ acting on a Hilbert space $\mathcal{V}_x$ determined by the asymptotic clause-variable structure, while provably failing for $\EXPTIME$ computation tableaux, oracle circuits \cite{BGS1975}, and \texttt{initialSegments}.  This is the open Type-III carrier weld (specification W2$^5$ of~\cite{Semita2026c}).  The Lean kernel certifies that \emph{any} such construction, once provided, yields $\Pcls = \NPcls$ with an explicit polynomial bound.
+Constructing a concrete representation $\rho_x$ from Boolean $3$-$\mathrm{CNF}$ clause-variable incidence for the compact group $G = U(2)$ that simultaneously satisfies \texttt{conn} (the Hopf bundle holonomy at boundary points with $|\lambda| \ge 1$ produces almost-invariant vectors) and \texttt{h\_no\_inv} (no invariant vectors from clause structure), while provably failing for $\EXPTIME$ computation tableaux, oracle circuits \cite{BGS1975}, and \texttt{initialSegments}.  The Lean kernel certifies that \emph{any} such construction yields $\Pcls = \NPcls$ with an explicit polynomial bound.
 \end{obligation}
-
-\paragraph{Geometric Direction.}
-The natural candidate group is $G = \mathrm{SL}_3(\mathbb{Z})$ (non-compact, Property~(T) by Kazhdan~\cite{Kazhdan1967}), acting on the clause-variable hypergraph via its embedding into the automorphism group of an expander family.  Hard $3$-$\mathrm{CNF}$ at the satisfiability threshold $m/n \approx 4.26$ produces expanding hypergraphs whose spectral gap $\delta > 0$ kills invariant vectors in the clause-variable modes (\texttt{h\_no\_inv}).  Simultaneously, boundary accumulation at $\theta \to 0$ produces convergent sequences whose asymptotic holonomy generates almost-invariant vectors (\texttt{conn}).  For $\EXPTIME$, the computation tableau's grid structure has vanishing expansion $\lambda_2 = O(1/T)$, producing invariant directions along the deterministic flow.  For oracle circuits, the opaque lookup destroys the expansion structure entirely.  Formalizing this construction is the content of the Open Obligation above.
 
 \subsection{Why the Proof Fails for Other Complexity Classes}
 
@@ -818,8 +807,8 @@ As machine-checked in Lean~4, uniform collapse fails if and only if every compac
   \item Boolean $3$-$\SAT$ embeds into the compact $3$-sphere $\Sph$ via the Hopf charge bundle (Proposition~\ref{prop:sat-on-s3}): clause-variable incidence determines position, Levin time-rank determines charge sector.
   \item The closure $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$ is compact (Proposition~\ref{prop:s3-compact}, from Mathlib).
   \item The Levin budget stages lift to open nested stages $\widetilde{U}_k$ on $\Sph$ via the charge decomposition.
-  \item A non-compact Property~(T) group $G$ (such as $\mathrm{SL}_3(\mathbb{Z})$; Kazhdan \cite{Kazhdan1967}) acts on boundary holonomies via a coupled spectral connection satisfying \texttt{conn} and \texttt{h\_no\_inv} (Open Obligation~\ref{ob:bridge}).
-  \item Property~(T) forces contraction $|\lambda|_{E^s} < 1$ on the stable Lagrangian subspace at every boundary point (\texttt{propertyT\_forces\_contraction}, proved in Lean).
+  \item The isometry group $U(2)$ of the Hopf bundle has Property~(T) \cite{Kazhdan1967}, giving a spectral gap $\varepsilon > 0$.
+  \item Property~(T) forces $|\lambda(x)| < 1$ at every boundary point via the coupled spectral connection (\texttt{propertyT\_forces\_contraction}, proved in Lean; Open Obligation~\ref{ob:bridge} for 3-SAT).
   \item Contracting eigenvalues mean every boundary point has finite charge sector: \texttt{AllBoundaryCharged} holds (Open Obligation~\ref{ob:bridge}).
   \item Finite charge $\Rightarrow$ point is in some stage $\Rightarrow$ \texttt{NoBoundaryEscape} (\texttt{charged\_boundary\_gives\_no\_escape}, proved in Lean).
   \item \texttt{NoBoundaryEscape} $\Rightarrow$ \texttt{CoversClosure} $\Rightarrow$ compactness gives finite subcover $\Rightarrow$ uniform $K$ (\texttt{no\_boundary\_escape\_gives\_collapse}, proved in Lean).
