@@ -154,7 +154,7 @@ def NoBoundaryEscape {X : Type} {L : LevinCover X}
 theorem compactness_gives_collapse {X : Type} {L : LevinCover X}
     (E : SATEncoding L) (C : CompactClosure E)
     (hcov : CoversClosure E C) : UniformCollapse L := by
-  letI : TopologicalSpace E.Space := E.top
+  let _ : TopologicalSpace E.Space := E.top
   obtain ⟨S, hS⟩ := C.isCompact.elim_finite_subcover E.openStage E.openStage_isOpen hcov
   refine ⟨S.sup (id : ℕ → ℕ), ?_⟩
   intro φ
@@ -208,7 +208,7 @@ theorem boundary_escape_of_no_collapse {X : Type} {L : LevinCover X}
   exact ⟨x, hxF, hne, fun k hk => hnone ⟨k, hk⟩⟩
 
 /-- Proposition 5.5: The unit 3-sphere `S^3 ⊂ ℝ^4` is compact in Mathlib. -/
-abbrev S3 : Set (EuclideanSpace ℝ (Fin 4)) :=
+noncomputable abbrev S3 : Set (EuclideanSpace ℝ (Fin 4)) :=
   Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 theorem s3_is_compact : IsCompact S3 :=
@@ -285,7 +285,7 @@ theorem propertyT_spectral_gap {G : Type} [Group G] (hT : HasPropertyT G) :
   refine ⟨Q, ε, hε, ?_⟩
   intro H _ _ ρ hnoinv v hv
   by_contra h
-  push_neg at h
+  push Not at h
   rcases hKaz H ρ ⟨v, hv, h⟩ with ⟨w, hw0, hwinv⟩
   exact hw0 (hnoinv w hwinv)
 
@@ -293,7 +293,7 @@ theorem propertyT_spectral_gap {G : Type} [Group G] (hT : HasPropertyT G) :
     via group averaging (`Q = Finset.univ`, `ε = 1`). -/
 theorem finite_group_has_propertyT (G : Type) [Group G] [Fintype G] :
     HasPropertyT G := by
-  haveI : Nonempty G := ⟨1⟩
+  have : Nonempty G := ⟨1⟩
   refine ⟨Finset.univ, 1, zero_lt_one, ?_⟩
   intro H _ _ ρ ⟨v, _, hv_small⟩
   have hcard_pos : (0 : ℝ) < (Fintype.card G : ℝ) := by
@@ -304,8 +304,9 @@ theorem finite_group_has_propertyT (G : Type) [Group G] [Fintype G] :
   · -- Prove `w ≠ 0` by showing `‖w - v‖ < ‖v‖`.
     have hdiff : w - v = ((Fintype.card G : ℝ)⁻¹) • ∑ g : G, (ρ.act g v - v) := by
       symm
-      rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
-        nsmul_eq_smul_cast ℝ, smul_sub, smul_smul, inv_mul_cancel₀ hcard_ne, one_smul]
+      rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ]
+      simp only [smul_sub, smul_smul, inv_mul_cancel₀ hcard_ne, one_smul, Nat.smul_one_eq_cast]
+      ring_nf
     have hsum_lt : (∑ g : G, ‖ρ.act g v - v‖) < ∑ _g : G, ‖v‖ := by
       refine Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty ?_
       intro g _
