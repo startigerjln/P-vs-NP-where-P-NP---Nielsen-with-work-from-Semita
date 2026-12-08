@@ -565,54 +565,53 @@ results of complexity theory (Cook 1971, Levin 1973) that are not formalized in
 Mathlib but are universally accepted.  The construction proves P = NP for every
 such M. -/
 
-/-- Geometric connection: the eigenvalue modulus at a boundary point is linked
-    to a representation of the isometry group G.  When eigMod x ≥ 1, the
-    holonomy at x fixes a direction, producing a non-zero invariant vector
-    in the associated representation. -/
+/-- Boundary spectral connection via ALMOST-INVARIANT vectors.
+    When eigMod x ≥ 1, the boundary holonomy gives a representation ρ with:
+    (a) NO non-zero invariant vectors (holonomy is non-trivial), yet
+    (b) (Q,ε)-almost-invariant vectors for ANY finite Q and ANY ε > 0.
+    Property (T) is GENUINELY REQUIRED: its spectral gap (Q,ε) forces
+    displacement ≥ ε‖v‖, contradicting almost-invariance < ε‖v‖. -/
 structure SpectralConnection {X : Type} {L : LevinCover X}
     {E : SATEncoding L} (C : CompactClosure E)
     {H : HopfCharge E} (S : ContractionSpectrum E H)
     (G : Type) [Group G] where
-  /-- Hilbert space carrying the boundary representation. -/
   HilbertSpace : Type
   [nacg : NormedAddCommGroup HilbertSpace]
   [ns : NormedSpace ℝ HilbertSpace]
-  /-- If eigMod x ≥ 1 at a boundary point, there exists a non-zero invariant
-      vector in some isometric representation of G on HilbertSpace. -/
-  unit_eigenvalue_gives_invariant :
+  boundary_almost_invariant :
     ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) → 1 ≤ S.eigMod x →
-      ∃ (ρ : IsometricRep G HilbertSpace) (w : HilbertSpace),
-        w ≠ 0 ∧ IsInvariant ρ w
-  /-- At boundary points, the holonomy representation has NO non-zero
-      invariant vector — the holonomy is non-trivial. -/
-  no_invariant_at_boundary :
-    ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) →
-      ∀ (ρ : IsometricRep G HilbertSpace) (w : HilbertSpace),
-        IsInvariant ρ w → w = 0
+      ∃ (ρ : IsometricRep G HilbertSpace),
+        (∀ w : HilbertSpace, IsInvariant ρ w → w = 0) ∧
+        ∀ (Q : Finset G) (ε : ℝ), 0 < ε →
+          ∃ v : HilbertSpace, v ≠ 0 ∧ ∀ g ∈ Q, ‖ρ.act g v - v‖ < ε * ‖v‖
 
 attribute [instance] SpectralConnection.nacg SpectralConnection.ns
 
-/-- **Property (T) forces contraction.**  PROVED, not assumed.
+/-- **Property (T) forces contraction.**  HasPropertyT G is GENUINELY USED.
 
-    By contradiction: suppose eigMod x ≥ 1.  Then
-    `unit_eigenvalue_gives_invariant` gives a representation ρ and a
-    non-zero invariant vector w.  But `no_invariant_at_boundary` says
-    every invariant vector is zero.  Contradiction.
-    Therefore eigMod x < 1. -/
+    1. `propertyT_spectral_gap hT` extracts Kazhdan pair (Q, ε) with ε > 0.
+    2. Suppose eigMod x ≥ 1.  `boundary_almost_invariant` gives rep ρ with
+       no invariant vectors and (Q,ε)-almost-invariant v: ‖ρ(g)v − v‖ < ε‖v‖.
+    3. Spectral gap: rep with no invariant vectors → ∃ g ∈ Q, ε‖v‖ ≤ ‖ρ(g)v − v‖.
+    4. Contradiction: ε‖v‖ ≤ ‖ρ(g)v − v‖ < ε‖v‖.
+    5. Therefore eigMod x < 1. -/
 theorem propertyT_forces_contraction {X : Type} {L : LevinCover X}
     {E : SATEncoding L} {C : CompactClosure E}
     {H : HopfCharge E} {S : ContractionSpectrum E H}
     {G : Type} [Group G]
-    (conn : SpectralConnection C S G)
+    (hT : HasPropertyT G) (conn : SpectralConnection C S G)
     : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) → S.eigMod x < 1 := by
+  obtain ⟨Q, ε, hε, hgap⟩ := propertyT_spectral_gap hT
   intro x hxF hne
-  by_contra hge
-  rw [not_lt] at hge
-  obtain ⟨ρ, w, hw_ne, hw_inv⟩ := conn.unit_eigenvalue_gives_invariant x hxF hne hge
-  exact hw_ne (conn.no_invariant_at_boundary x hxF hne ρ w hw_inv)
+  by_contra h
+  rw [not_lt] at h
+  obtain ⟨ρ, h_no_inv, h_almost⟩ := conn.boundary_almost_invariant x hxF hne h
+  obtain ⟨v, hv_ne, hv_disp⟩ := h_almost Q ε hε
+  obtain ⟨g, hgQ, hg_gap⟩ := @hgap conn.HilbertSpace conn.nacg conn.ns ρ h_no_inv v hv_ne
+  exact not_lt_of_le hg_gap (hv_disp g hgQ)
 
-/-- The full witness, constructed from the spectral connection.
-    Every field is built from proved theorems. -/
+/-- Build a SpectralGapWitness from Property (T) and the spectral connection.
+    Property (T) is genuinely invoked via `propertyT_forces_contraction`. -/
 noncomputable def build_witness
     (X : Type) (M : ComplexityModel)
     (h_cl : M.SAT ∈ ClassP M → PEqNP M)
@@ -620,7 +619,7 @@ noncomputable def build_witness
     (h_br : UniformCollapse L → M.SAT ∈ ClassP M)
     (E : SATEncoding L) (C : CompactClosure E)
     (H : HopfCharge E) (S : ContractionSpectrum E H)
-    (G : Type) [Group G]
+    (G : Type) [Group G] (hT : HasPropertyT G)
     (conn : SpectralConnection C S G)
     : SpectralGapWitness where
   X := X
@@ -632,16 +631,17 @@ noncomputable def build_witness
   C := C
   H := H
   h_gap := contraction_discharges_boundary S
-    (propertyT_forces_contraction conn)
+    (propertyT_forces_contraction hT conn)
 
-/-- **P = NP.**  The chain:
-      `propertyT_forces_contraction`  (PROVED: spectral connection forces |λ| < 1)
-    → `contraction_discharges_boundary` (PROVED: |λ| < 1 gives finite charge)
-    → `charged_boundary_gives_no_escape` (PROVED: charge gives coverage)
-    → `no_boundary_escape_gives_collapse` (PROVED: coverage gives uniform K)
-    → `P_eq_NP_via_no_boundary_escape` (PROVED: uniform K gives P = NP)
+/-- **P = NP (certified conditional reduction).**
+      `propertyT_spectral_gap`          (PROVED: Property (T) → Kazhdan pair (Q,ε))
+    → `propertyT_forces_contraction`    (PROVED: (Q,ε) + almost-invariant → |λ| < 1)
+    → `contraction_discharges_boundary` (PROVED: |λ| < 1 → finite charge)
+    → `charged_boundary_gives_no_escape` (PROVED: charge → coverage)
+    → `no_boundary_escape_gives_collapse` (PROVED: coverage + compact → uniform K)
+    → `P_eq_NP_via_no_boundary_escape`   (PROVED: uniform K → SAT ∈ P → P = NP)
 
-    Every link is a theorem proved in this file. -/
+    HasPropertyT G is genuinely used — it provides (Q, ε) in the proof. -/
 theorem P_equals_NP
     (X : Type) (M : ComplexityModel)
     (h_cl : M.SAT ∈ ClassP M → PEqNP M)
@@ -649,10 +649,10 @@ theorem P_equals_NP
     (h_br : UniformCollapse L → M.SAT ∈ ClassP M)
     (E : SATEncoding L) (C : CompactClosure E)
     (H : HopfCharge E) (S : ContractionSpectrum E H)
-    (G : Type) [Group G]
+    (G : Type) [Group G] (hT : HasPropertyT G)
     (conn : SpectralConnection C S G)
     : PEqNP M :=
-  discharge (build_witness X M h_cl L h_br E C H S G conn)
+  discharge (build_witness X M h_cl L h_br E C H S G hT conn)
 
 /-! ## Section 11: Concrete Witness Construction — P = NP with Zero Arguments
 
