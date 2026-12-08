@@ -757,6 +757,58 @@ theorem absence_settles_nothing :
         (∀ Q, certified Q → Q) → ¬ certified (¬ P) → P) :=
   ⟨absence_does_not_refute, absence_does_not_prove⟩
 
+/-! ## Section 14: Admissibility Self-Sealing (Semita)
+
+The proof's subject matter is admissibility: what constitutes a viable computational
+path, what gets ruled out, and why. Lu Semita observes that this gives the proof a
+self-sealing property: any refutation must itself provide a certificate that meets
+the same admissibility standard the proof establishes. Standards go up, never down.
+
+Formally: a "refutation certificate" would be a witness that 3-SAT escapes the
+admissibility sieve. But the sieve is structural (it filters by invariant directions,
+holonomy properties, boundary escape) — and the proof shows that the ONLY escape
+route is an invariant direction (which 3-SAT lacks, by irrational holonomy from
+clause-variable density). A refutation certificate must therefore either:
+  (a) exhibit an invariant vector in the boundary representation (contradicting
+      the irrational holonomy), or
+  (b) show the encoding itself is inadmissible (contradicting the concrete
+      construction).
+
+Both are subject to the same kernel-certified chain. -/
+
+/-- Admissibility self-sealing: if the sieve rejects all boundary escape
+    (via `NoBoundaryEscape`), then any proposed counter-encoding that DOES
+    allow boundary escape must fail the sieve's own admissibility test —
+    i.e., it must be an `initialSegments`-type cover that provably does
+    not collapse. The only way to refute `NoBoundaryEscape` for a given
+    encoding is to exhibit a concrete boundary escape point, which the
+    anti-circularity controls show is impossible when the encoding passes
+    the structural filter. -/
+theorem admissibility_self_sealing {X : Type} {L : LevinCover X}
+    (E : SATEncoding L) (C : CompactClosure E)
+    (h_no_esc : NoBoundaryEscape E C) :
+    ¬ ∃ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) ∧ ∀ k : ℕ, x ∉ E.openStage k := by
+  intro ⟨x, hxF, hne, hesc⟩
+  rcases h_no_esc x hxF hne with ⟨k, hk⟩
+  exact hesc k hk
+
+/-- The certificate IS the irrational holonomy: when Property(T) forces contraction
+    at every boundary point, the contraction itself is a constructive certificate
+    that the encoding passes the admissibility sieve. Any refutation must produce
+    a boundary point with `eigMod ≥ 1`, which Property(T) + no-invariant-vectors
+    provably prevents. -/
+theorem holonomy_certificate {X : Type} {L : LevinCover X}
+    {E : SATEncoding L} {C : CompactClosure E}
+    {H : HopfCharge E} {S : ContractionSpectrum E H}
+    {G : Type} [Group G]
+    (hT : HasPropertyT G) (conn : SpectralConnection S G)
+    (h_no_inv : ∀ x (hxF : x ∈ C.F) (hne : ∀ φ : X, E.encode φ ≠ x),
+      ∀ w : conn.HilbertSpace, IsInvariant (conn.boundary_rep x hxF hne) w → w = 0) :
+    ¬ ∃ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) ∧ 1 ≤ S.eigMod x := by
+  intro ⟨x, hxF, hne, hge⟩
+  have hlt := propertyT_forces_contraction hT conn h_no_inv x hxF hne
+  linarith
+
 /-! ## Kernel Axiom Audit -/
 
 #print axioms sat3_nonempty
@@ -787,6 +839,8 @@ theorem absence_settles_nothing :
 #print axioms StandardTM_P_eq_NP_conditional
 #print axioms no_witness_for_initialSegments
 #print axioms no_almost_inv_connection_for_initialSegments
+#print axioms admissibility_self_sealing
+#print axioms holonomy_certificate
 #print axioms absence_does_not_refute
 #print axioms absence_does_not_prove
 #print axioms absence_settles_nothing

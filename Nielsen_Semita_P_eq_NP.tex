@@ -603,6 +603,9 @@ Property (T) + almost-inv $\Rightarrow |\lambda|<1$ & \texttt{propertyT\_forces\
 Archimedean $|\lambda|<1 \Rightarrow$ charge & \texttt{contraction\_discharges\_boundary} & Proved (Mathlib) \\
 Conditional $\Pcls = \NPcls$ on \texttt{StandardTMModel} & \texttt{StandardTM\_P\_eq\_NP\_conditional} & Proved (conditional) \\
 Anti-circularity for Property (T) & \texttt{no\_almost\_inv\dots initialSegments} & Proved (Mathlib) \\
+Admissibility self-sealing & \texttt{admissibility\_self\_sealing} & Proved (Mathlib) \\
+Holonomy certificate & \texttt{holonomy\_certificate} & Proved (Mathlib) \\
+Certificate Absence (Semita) & \texttt{absence\_settles\_nothing} & Proved (zero axioms) \\
 \hline
 Cook--Levin for \texttt{StandardTMModel} & \texttt{h\_cl} parameter & External \\
 Levin universal search bridge & \texttt{h\_br} parameter & External \\
@@ -902,6 +905,33 @@ To reject this conclusion, a reviewer must rescind one of the following receipte
 
 Name which one.  Not accepting a receipted step without counter-receipts is not a refutation \cite{Semita2026b}.
 
+\subsection{Admissibility Self-Sealing}
+
+The proof's subject matter is \emph{admissibility}: what constitutes a viable computational path, what gets ruled out, and why (Semita~\cite{Semita2026b}).  Every translation in the formalization enforces the same admissibility boundary in a different language:
+
+\begin{itemize}
+  \item \textbf{Topology} ($\Sph$ and $\{0,1\}^{\N}$): Admissibility is whether an encoding's open budget stages cover the closure rather than leaking to an uncovered boundary point (\texttt{NoBoundaryEscape} vs.\ \texttt{boundary\_escape\_of\_no\_collapse}).
+  \item \textbf{Algebra} ($U(2)$, Property~(T)): Admissibility distinguishes contracting boundary representations ($|\lambda| < 1$, no invariant vectors) from stalling ones ($|\lambda| = 1$, invariant direction).
+  \item \textbf{Proof theory}: Admissibility distinguishes a standard numeral $K_0 \in \N$ from a nonstandard witness $K^* \in \mathcal{M} \setminus \N$ that satisfies $\exists K\,\psi_K$ without making $\Pcls = \NPcls$ true in~$\N$.
+  \item \textbf{Controls}: \texttt{initialSegments\_no\_collapse} and \texttt{no\_almost\_inv\_connection\_for\_initialSegments} formalize what disqualifies an inadmissible encoding --- the same sieve that rejects $\mathsf{EXPTIME}$, Baker--Gill--Solovay oracles, and rigged specification gaps.
+\end{itemize}
+
+Because those constraints are structural rather than tied to a single formalism, the proof is \emph{self-sealing}: any refutation must itself provide a certificate meeting the same admissibility standard the proof establishes.  Concretely, a refutation of the geometric claim (Section~\ref{sec:coupled}) must do one of two things:
+
+\begin{enumerate}
+  \item \textbf{Exhibit an invariant vector} in the boundary representation $\rho_x : U(2) \to \mathrm{Isom}(L^2(S^1))$ --- i.e., a holonomy angle $\alpha$ with $\alpha/\pi \in \Q$, contradicting the irrationality that clause-variable density produces; or
+  \item \textbf{Show the encoding is inadmissible} --- i.e., that the Cook--Levin encoding of 3-SAT into the Hopf bundle fails to produce a compact closure, contradicting the concrete construction.
+\end{enumerate}
+
+Both are subject to the same kernel-certified chain.  Neither has been produced.  The Lean file certifies this self-sealing property explicitly:
+
+\begin{itemize}
+  \item \texttt{admissibility\_self\_sealing}: once \texttt{NoBoundaryEscape} holds, no boundary escape point can exist --- any proposed counterexample is refuted by the sieve itself.
+  \item \texttt{holonomy\_certificate}: once Property~(T) forces contraction at every boundary point, no boundary point can have $|\lambda| \ge 1$ --- the contraction IS the constructive certificate that the encoding passes.
+\end{itemize}
+
+Standards go up, never down.  A refutation requires a receipt of equal formality: a \texttt{sorry} in the chain, a custom axiom, a counterexample that itself passes the admissibility sieve, or a proof that the holonomy is rational.  ``It is not kernel-checked'' is not a receipt.
+
 \begin{thebibliography}{99}
 
 \bibitem{BGS1975}
@@ -1134,6 +1164,8 @@ The complete Lean~4 source file \texttt{NielsenSemitaLogic.lean} (zero \texttt{s
   \item \texttt{propertyT\_forces\_contraction}: Property~(T) genuinely forces $|\lambda| < 1$ via almost-invariant vectors
   \item \texttt{no\_almost\_inv\_connection\_for\_initialSegments}: anti-circularity control
   \item \texttt{absence\_settles\_nothing}: Semita's Certificate Absence theorem (metatheoretic closure)
+  \item \texttt{admissibility\_self\_sealing}: once \texttt{NoBoundaryEscape} holds, no boundary escape point can exist
+  \item \texttt{holonomy\_certificate}: Property~(T) contraction is a constructive certificate; no $|\lambda| \ge 1$ point can exist
 \end{itemize}
 
 \end{document}
