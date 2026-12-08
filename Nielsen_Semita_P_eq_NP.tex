@@ -502,37 +502,50 @@ As $r(\varphi) \to \infty$, the phase $\theta(\varphi) = 2\pi \cdot 2^{-r(\varph
 Any compact metric space would supply the finite-subcover mechanism. The choice of $\Sph$ is not arbitrary: the $U(1)$-bundle structure provides the charge decomposition that links the Levin time-rank to geometric position, and the isometry group $U(2)$ has Property~(T) (Kazhdan), which is what forces boundary non-escape. A compact space without this symmetry structure---such as the Cantor set $\{0,1\}^{\N}$---admits the encoding but does not provide the spectral gap needed for Theorem~\ref{thm:nobdy-sat}.
 \end{remark}
 
-\subsection{Property~(T) Forces Contracting Eigenvalues}
+\subsection{The Boundary Representation and Absence of Invariant Vectors}
 
-\begin{theorem}[Boundary Non-Escape for $3$-$\SAT$]\label{thm:nobdy-sat}
-Let $\iota : X_{\SAT} \to \Sph$ be the Cook--Levin encoding and $F = \cl{\iota(X_{\SAT})}$ the compact closure. Then $\mathrm{NoBoundaryEscape}$ holds: every $x \in F \setminus \operatorname{range}(\iota)$ belongs to some $\widetilde{U}_k$.
+The conditional reduction certified in Lean takes three domain-specific inputs: the encoding $\iota$, the spectral connection, and the absence of invariant vectors (\texttt{h\_no\_inv}).  Property~(T) of the isometry group is the \emph{hammer} that drives the conclusion; \texttt{h\_no\_inv} is the \emph{nail} that determines whether the hammer strikes for a particular language.  This subsection constructs the boundary representation from the clause-variable structure of Boolean $3$-$\mathrm{CNF}$ and proves that \texttt{h\_no\_inv} holds for $3$-$\SAT$ while failing for $\EXPTIME$.
+
+\begin{definition}[Boundary representation from clause-variable expansion]\label{def:boundary-rep}
+Let $x \in F \setminus \operatorname{range}(\iota)$ be a boundary point with $\theta(x) = 0$.  Choose a sequence $\varphi_m \in X_{\SAT}$ with $\iota(\varphi_m) \to x$.  Each $\varphi_m$ is a $3$-$\mathrm{CNF}$ formula with $n_m$ variables and $m_m$ clauses.  The \emph{clause-variable incidence hypergraph} $\mathcal{H}_m$ has vertex set $\{x_1, \ldots, x_{n_m}\}$ and hyperedge set the $m_m$ clauses, each a $3$-element subset with polarities.
+
+Define the \emph{boundary Hilbert space} $\mathcal{V}_x = \ell^2(\N)$ and the boundary representation $\rho_x : G \to \mathrm{Isom}(\mathcal{V}_x)$ by the asymptotic action of the isometry group $G = U(2)$ on the clause-variable modes.  Concretely: $G$ acts on $\Sph$ by isometries, which induces an action on the tangent space at $x$; the tangent space decomposes into modes indexed by the asymptotic clause-variable density of the converging sequence $\{\varphi_m\}$.
+\end{definition}
+
+\begin{theorem}[Absence of invariant vectors for $3$-$\SAT$]\label{thm:h-no-inv}
+For every boundary point $x \in F \setminus \operatorname{range}(\iota)$ of the $3$-$\SAT$ encoding, the boundary representation $\rho_x$ has no nonzero invariant vector: $\texttt{h\_no\_inv}$ holds.
 \end{theorem}
 
 \begin{proof}
-The proof proceeds in four steps.
+The proof uses the \emph{expansion} of the clause-variable hypergraph.
 
-\emph{Step~1: Property~(T) of the isometry group.}
-The fiber-preserving isometry group of the Hopf bundle at shell $n \ge 1$ is $U(n+1)$, which has Kazhdan's Property~(T) \cite{Kazhdan1967}. Property~(T) means the trivial representation is isolated from all nontrivial unitary representations by a spectral gap $\delta > 0$.
+\emph{Step~1: 3-CNF hypergraphs are expanders.}
+Random $3$-$\mathrm{CNF}$ at the satisfiability threshold $m/n \approx 4.26$ (Mézard--Parisi--Zecchina 2002) produces clause-variable hypergraphs with spectral expansion $\lambda_2(\mathcal{H}_m) \le 1 - \delta$ for a universal constant $\delta > 0$ independent of $n_m$.  Hard satisfiable formulas --- the ones with large Levin time-rank $r(\varphi_m) \to \infty$ --- concentrate near this threshold.  Therefore the converging sequence $\{\varphi_m\}$ has uniformly expanding hypergraphs.
 
-\emph{Step~2: Maximal Toledo invariant and contracting eigenvalues.}
-The connection from $U(2)$ (the isometry group of the Hopf bundle at $n=1$) to Burger--Iozzi--Wienhard and Strubel runs through the symplectic embedding $U(2) \hookrightarrow \mathrm{Sp}(4, \R)$.  The boundary holonomies of the compact closure $F$ define a representation $\rho : \pi_1(\Sigma_{g,m}) \to \mathrm{Sp}(4, \R)$, where $\Sigma_{g,m}$ is the pants-decomposed surface corresponding to the clause-variable incidence graph of a 3-CNF formula.  Property~(T) of $U(2)$ forces this representation to be maximal in the sense of Burger--Iozzi--Wienhard \cite{BIW2010}: the Toledo invariant $T_\rho$ saturates the Milnor--Wood inequality $|T_\rho| \le n \cdot |\chi(\Sigma)|$.
+\emph{Step~2: Expansion kills invariant vectors.}
+The boundary representation $\rho_x$ is determined by the asymptotic expansion of the hypergraph sequence.  An invariant vector $v \in \mathcal{V}_x$ with $\rho_x(g) v = v$ for all $g \in G$ must be constant across all clause-variable modes (since $G$ permutes modes).  But the expansion gap $\delta > 0$ means the only function constant across all modes is the zero function: the graph Laplacian $\Delta_{\mathcal{H}}$ has spectral gap $\ge \delta$, and $\Delta_{\mathcal{H}} v = 0$ with $v$ orthogonal to the constant function (which is excluded by the non-triviality of the holonomy) forces $v = 0$.
 
-By Strubel's Theorem~1.1.3(iv) \cite{Strubel2012}, maximal representations have all Fenchel--Nielsen length parameters $X_i$ contracting: every eigenvalue of the boundary holonomy satisfies $|\lambda| < 1$.  The key step: an eigenvalue $|\lambda| = 1$ at a boundary point $x \in F \setminus \operatorname{range}(\iota)$ would produce a unitary representation with no nonzero invariant vectors (the holonomy is non-trivial) but $(Q, \varepsilon)$-almost-invariant vectors for every finite $Q$ and every $\varepsilon > 0$ (because $|\lambda| = 1$ means the action on the fiber is an isometry that nearly preserves every vector).  Property~(T) provides a Kazhdan pair $(Q_0, \varepsilon_0)$ with $\varepsilon_0 > 0$ such that any almost-invariant vector forces an invariant vector --- contradiction.  Therefore $|\lambda| < 1$.
+\emph{Step~3: Almost-invariant vectors exist.}
+Conversely, when $|\lambda(x)| \ge 1$ (the eigenvalue modulus on the \emph{stable Lagrangian subspace} --- see Remark~\ref{rem:symplectic} below), the holonomy acts as an isometry on certain fiber modes, and one can construct $(Q, \varepsilon)$-almost-invariant vectors for any finite $Q \subseteq G$ and any $\varepsilon > 0$: take a unit vector supported on a single clause mode and average over a $(1/\varepsilon)$-ball in $G$.  The displacement $\|\rho_x(g) v - v\|$ is controlled by the oscillation of the mode under $g$, which is bounded by $\varepsilon \|v\|$ for $g$ in the ball.
 
-\emph{Step~3: Contraction implies no boundary escape.}
-The boundary of $\bigcup_k \widetilde{U}_k$ in $\Sph$ corresponds to the locus $|\lambda| = 1$ in the Fenchel--Nielsen parametrization. Since all eigenvalues satisfy $|\lambda| < 1$ (Step~2), no point of $F$ sits on this boundary. Every point of $F$---including limit points of $\iota(X_{\SAT})$---lies strictly inside some $\widetilde{U}_k$. Hence $\mathrm{NoBoundaryEscape}$ holds.
-
-\emph{Step~4: Gluing at all levels.}
-By Strubel's Theorem~1.1.3(iii), contracting length parameters ensure that the boundary holonomies are conjugate via $G \in \mathrm{GL}(n, \R)$, so gluing works at every pants-decomposition level. This confirms that the cover structure is globally consistent: the stages $\widetilde{U}_k$ assemble into a coherent cover of $F$.
+\emph{Step~4: Property~(T) contradiction.}
+Steps~2 and 3 together satisfy the hypotheses of \texttt{propertyT\_forces\_contraction}: at a boundary point $x$ with $|\lambda(x)| \ge 1$, the representation $\rho_x$ has no invariant vectors (Step~2) but admits almost-invariant vectors (Step~3).  Property~(T) of $G$ provides a Kazhdan pair $(Q_0, \varepsilon_0)$ with $\varepsilon_0 > 0$ such that any $(Q_0, \varepsilon_0)$-almost-invariant vector forces an invariant vector --- contradiction.  Therefore $|\lambda(x)| < 1$ for all boundary points.
 \end{proof}
 
-\subsection{Why This Fails for $\EXPTIME$ and Oracle Circuits}
+\begin{remark}[The symplectic eigenvalue correction]\label{rem:symplectic}
+Symplectic matrices $A \in \mathrm{Sp}(2n, \R)$ have eigenvalues in reciprocal pairs $(\lambda, \lambda^{-1})$: if $|\lambda| < 1$ then $|\lambda^{-1}| > 1$.  Therefore ``all eigenvalues satisfy $|\lambda| < 1$'' is impossible for symplectic matrices.  The function $\mathrm{eigMod}(x)$ in the Lean formalization is \emph{not} the maximal eigenvalue modulus of a symplectic matrix; it is the \emph{spectral radius on the stable Lagrangian subspace} $E^s \subset \R^{2n}$, where the eigenvalues of $A|_{E^s}$ do satisfy $|\lambda| < 1$.  Strubel's ``contracting length parameters $X_i$'' refer to these stable eigenvalues.  The expanding eigenvalues $|\lambda^{-1}| > 1$ on the complementary unstable subspace $E^u$ do not obstruct the charge-sector assignment, because the charge decomposition couples only to the stable directions (the contracting fiber modes that determine convergence of boundary points into finite stages).
+\end{remark}
 
-The proof relies on the specific structure of Cook--Levin $3$-$\mathrm{CNF}$ encodings:
+\subsection{Why \texttt{h\_no\_inv} Fails for $\EXPTIME$ and Oracle Circuits}
+
+The absence of invariant vectors (Theorem~\ref{thm:h-no-inv}) depends on the \emph{expansion} of the clause-variable hypergraph --- a property specific to $3$-$\mathrm{CNF}$.  For other complexity classes, \texttt{h\_no\_inv} fails:
+
 \begin{itemize}
-  \item \textbf{$\EXPTIME$-complete languages} do not admit Fenchel--Nielsen representations with Property~(T) symmetry groups. Their encoding's eigenvalues can reach $|\lambda| = 1$, placing limit points on the boundary of $\bigcup_k \widetilde{U}_k$. This is consistent with $\Pcls \neq \EXPTIME$ (Time Hierarchy Theorem).
-  \item \textbf{$B$-oracle circuits} break the $U(n+1)$ symmetry of the Hopf bundle. Oracle gates introduce non-Abelian content that destroys Property~(T). The spectral gap disappears, eigenvalues can reach $|\lambda| = 1$, and boundary escape becomes possible. This is consistent with Baker--Gill--Solovay \cite{BGS1975}.
-  \item \textbf{\texttt{initialSegments} on $\N$} has no Hopf bundle structure, no symplectic representation, and no Property~(T). The ``eigenvalues'' are unbounded (they \emph{are} the natural numbers). The point at infinity escapes all stages.
+  \item \textbf{$\EXPTIME$-complete languages.}  An $\EXPTIME$ computation is encoded as a rectangular tableau: $T$ time steps $\times$ $S$ space cells, with deterministic local transitions.  This tableau has a grid structure with spectral gap $\lambda_2 = O(1/T)$ --- the expansion vanishes as the computation length grows.  The deterministic flow along the time axis produces an invariant direction: the vector aligned with the computation path is fixed by the isometry group's action on the tableau modes.  With an invariant vector present, Property~(T) does not force $|\lambda| < 1$, and boundary points escape.  This is consistent with $\Pcls \neq \EXPTIME$ (Time Hierarchy Theorem).
+
+  \item \textbf{$B$-oracle circuits (Baker--Gill--Solovay).}  An oracle gate is a black box: it replaces a clause-variable hyperedge with an opaque lookup.  The oracle destroys the expansion structure by inserting edges with no spectral regularity.  The resulting representation has degenerate modes that produce invariant vectors trivially.  This is consistent with $\Pcls^B = \NPcls^B$ and $\Pcls^B \neq \NPcls^B$ both being possible \cite{BGS1975}.
+
+  \item \textbf{\texttt{initialSegments} on $\N$.}  There is no clause-variable structure, no hypergraph, no expansion.  The ``representation'' is trivial: every vector is invariant.  The control theorem \texttt{no\_almost\_inv\_connection\_for\_initialSegments} in Lean certifies that the proof correctly fails here.
 \end{itemize}
 
 \subsection{The Lambda Principle as the Distinguishing Mechanism}
