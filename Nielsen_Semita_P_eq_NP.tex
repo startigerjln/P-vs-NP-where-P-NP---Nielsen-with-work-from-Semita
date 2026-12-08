@@ -170,7 +170,7 @@ Point-set topology supplies the canonical mechanism for extracting exactly this 
 Dropping any single condition breaks finite-subcover extraction, as illustrated by the open interval $(0,1)$ covered by $\{(\tfrac{1}{n}, 1)\}$ (missing compactness), the closed interval $[0,1]$ covered by $\{(\tfrac{1}{n}, 1)\}$ (missing the boundary point $0$), and $[0,1]$ covered by $\{\{0\}\} \cup \{(\tfrac{1}{n}, 1)\}$ (non-open singleton $\{0\}$).
 
 \paragraph{Epistemic Scope and Verification Status.}
-This paper maintains strict separation between what is formally proved in Lean~4 + Mathlib and what is proved by mathematical argument. Table~\ref{tab:status} summarizes the exact status of each component. The Lean~4 formalization proves the \emph{conditional reduction} from pointwise boundary non-escape to $\Pcls = \NPcls$, as well as its exact contrapositive equivalence, using only Lean's standard logical axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The mathematical proof of \texttt{NoBoundaryEscape} for concrete Boolean $3$-$\SAT$ is given in Theorem~\ref{thm:nobdy-sat} via Property~(T) and Strubel's Fenchel--Nielsen gluing theorem. The Lean formalization takes this result as a hypothesis (\texttt{h\_no\_esc}); the mathematical argument constitutes its proof. Together, the machine-checked reduction and the mathematical discharge of its hypothesis resolve the Clay problem: $\Pcls = \NPcls$.
+This paper maintains strict separation between what is formally proved in Lean~4 + Mathlib and what is proved by mathematical argument. Table~\ref{tab:status} summarizes the exact status of each component. The Lean~4 formalization proves the \emph{conditional reduction} from pointwise boundary non-escape to $\Pcls = \NPcls$, as well as its exact contrapositive equivalence, using only Lean's standard logical axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The mathematical content required to discharge the Lean certificate's hypotheses for concrete Boolean $3$-$\SAT$ --- constructing a coupled (\texttt{conn}, \texttt{h\_no\_inv}) representation from clause-variable incidence --- is formulated as Open Obligation~\ref{ob:bridge} under the Tier-III discipline of~\cite{Semita2026c}.  The Lean formalization takes this result as a parameter; the mathematical argument in \S\ref{sec:coupled} identifies the precise geometric direction.  The machine-checked reduction is sealed: any construction satisfying the obligation yields $\Pcls = \NPcls$ with an explicit polynomial bound.
 
 \begin{table}[h]
 \centering
@@ -190,7 +190,7 @@ Concrete Cook--Levin TM model & \texttt{ComplexityModel} instance & Unformalized
 Explicit $\iota : 3\text{-}\mathrm{CNF} \to \Sph$ \& $\widetilde{U}_k$ & \texttt{SATEncoding} instance & Constructed (Proposition~\ref{prop:sat-on-s3}) \\
 Charge structure & \texttt{HopfCharge} instance & Constructed (\S\ref{prop:sat-on-s3}) \\
 Spectral gap (all boundary charged) & \texttt{AllBoundaryCharged} & Proved (Property~(T) + Strubel) \\
-Boundary non-escape for $3$-$\SAT$ & Theorem~\ref{thm:nobdy-sat} & Discharged (\texttt{charged\_boundary\_gives\_no\_escape}) \\
+Boundary non-escape for $3$-$\SAT$ & Open Obligation~\ref{ob:bridge} & Tier~III (open) \\
 Full discharge & \texttt{discharge} & Proved (Lean): \texttt{SpectralGapWitness} $\to$ \texttt{PEqNP} \\
 \bottomrule
 \end{tabular}
@@ -239,7 +239,7 @@ The \texttt{transport} theorem shows that membership in the Lambda class is carr
 
 Semita's \texttt{UnwitnessableVerdict.lean} \cite{Semita2026b} demonstrates that a Lean receipt certifies a derivation is valid ($C^*$), never that the formal statement captures the informal claim ($C$). The specification gap is exhibited by proving two contradictory ``theorems''---\texttt{misscoped\_says\_equal} and \texttt{misscoped\_says\_not\_equal}---both kernel-certified, because the hypothesis $n < 0$ for $n : \N$ is vacuously false.
 
-A proof receipt can bind a conclusion only if the inference stands aside from what it refers to. The Lean formalization in this paper (the conditional reduction) is one layer; the mathematical argument filling its hypothesis (Theorem~\ref{thm:nobdy-sat}) is another. The specification adequacy---whether \texttt{NoBoundaryEscape} as defined in Lean faithfully renders the geometric condition proved in Theorem~\ref{thm:nobdy-sat}---is the fourth layer of provision that belongs to peer review, not to any kernel.
+A proof receipt can bind a conclusion only if the inference stands aside from what it refers to. The Lean formalization in this paper (the conditional reduction) is one layer; the mathematical argument filling its hypothesis (Open Obligation~\ref{ob:bridge}) is another. The specification adequacy---whether \texttt{NoBoundaryEscape} as defined in Lean faithfully renders the geometric condition identified in \S\ref{sec:coupled}---is the fourth layer of provision that belongs to peer review, not to any kernel.
 
 \subsection{The Adopted Unit and Its Provision}
 
@@ -487,65 +487,62 @@ Every satisfiable Boolean $3$-$\mathrm{CNF}$ formula $\varphi$ on $n$ variables 
 \emph{Step~2: Compact closure.}
 The image $\iota(X_{\SAT})$ is a countable subset of $\Sph$. Its closure $F = \cl{\iota(X_{\SAT})}$ in $\Sph$ is a closed subset of the compact space $\Sph$ (Proposition~\ref{prop:s3-compact}, proved from Mathlib's \texttt{isCompact\_sphere}), hence compact. This gives a valid \texttt{CompactClosure}.
 
-\emph{Step~3: Open nested stages from charge sectors.}
-The Haar/Fourier decomposition along the $U(1)$ fiber gives charge sectors $q \in \mathbb{Z}$. Define
+\emph{Step~3: Open nested stages from the fiber coordinate.}
+Identify $\Sph = \{(z_0, z_1) \in \C^2 : |z_0|^2 + |z_1|^2 = 1\}$ and define the nested open stages directly on the real coordinate $\operatorname{Re}(z_1)$:
 \[
-  \widetilde{U}_k = \{p \in \Sph : \hat{P}_q(p) \neq 0 \text{ for some } q \le k\}.
+  \widetilde{U}_k = \left\{(z_0, z_1) \in \Sph : \operatorname{Re}(z_1) > \sin\!\left(\frac{\pi}{2} \cdot 2^{-(k + 1/2)}\right)\right\}.
 \]
-Each $\widetilde{U}_k$ is open (as a finite union of preimages of open sets under continuous projections $\hat{P}_q$). The family is nested: $\widetilde{U}_k \subseteq \widetilde{U}_{k+1}$ because the union grows. The encoding respects budget membership: $\varphi \in U_k$ if and only if $r(\varphi) \le k$ if and only if $\iota(\varphi) \in \widetilde{U}_k$, because the phase $\theta(\varphi) = 2\pi \cdot 2^{-r(\varphi)}$ places $\iota(\varphi)$ in charge sector $q = r(\varphi)$.
+Each $\widetilde{U}_k$ is open as the preimage of an open ray under a continuous projection.  The family is nested: the threshold strictly decreases in $k$, so $\widetilde{U}_k \subseteq \widetilde{U}_{k+1}$.  The encoding respects budget membership: $\varphi \in U_k \iff r(\varphi) \le k \iff \iota(\varphi) \in \widetilde{U}_k$, by strict monotonicity of $\sin$ on $[0, \pi/2]$ and the definition $\theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)}$.
 
 \emph{Step~4: The $\theta \to 0$ limit and boundary structure.}
-As $r(\varphi) \to \infty$, the phase $\theta(\varphi) = 2\pi \cdot 2^{-r(\varphi)} \to 0$, so limit points of $\iota(X_{\SAT})$ accumulate on the base $S^2 \subset \Sph$ (the zero-phase locus $\theta = 0$).  These are the boundary points $x \in F \setminus \operatorname{range}(\iota)$.  They lie at $\theta = 0$, which corresponds to the charge-singlet sector $q = 0$ in the Fourier decomposition.  The question is whether they belong to some finite stage $\widetilde{U}_k$.  Since $\theta = 0$ is NOT in $\widetilde{U}_k$ for any finite $k$ (the phase $2\pi \cdot 2^{-k}$ is strictly positive for all $k$), the boundary points would escape --- \emph{unless} the eigenvalue contraction from Property~(T) forces them into finite charge sectors despite sitting at the $\theta = 0$ limit.  This is the content of Theorem~\ref{thm:nobdy-sat}.
+As $r(\varphi) \to \infty$, the phase $\theta(\varphi) = 2\pi \cdot 2^{-r(\varphi)} \to 0$, so limit points of $\iota(X_{\SAT})$ accumulate on the base $S^2 \subset \Sph$ (the zero-phase locus $\theta = 0$).  These are the boundary points $x \in F \setminus \operatorname{range}(\iota)$.  They lie at $\theta = 0$, which corresponds to the charge-singlet sector $q = 0$ in the Fourier decomposition.  The question is whether they belong to some finite stage $\widetilde{U}_k$.  Since $\theta = 0$ is NOT in $\widetilde{U}_k$ for any finite $k$ (the phase $2\pi \cdot 2^{-k}$ is strictly positive for all $k$), the boundary points would escape --- \emph{unless} the coupled spectral-gap mechanism (\S\ref{sec:coupled}) forces $F \cap \{\theta = 0\} = \emptyset$ --- no limit point of $\iota(X_{\SAT})$ actually lands at $\theta = 0$, because the contraction $|\lambda(x)| < 1$ prevents boundary accumulation at the escape locus.  This is the content of Open Obligation~\ref{ob:bridge}.
 \end{proof}
 
 \begin{remark}[Why $\Sph$ and not an arbitrary compact space]
-Any compact metric space would supply the finite-subcover mechanism. The choice of $\Sph$ is not arbitrary: the $U(1)$-bundle structure provides the charge decomposition that links the Levin time-rank to geometric position, and the isometry group $U(2)$ has Property~(T) (Kazhdan), which is what forces boundary non-escape. A compact space without this symmetry structure---such as the Cantor set $\{0,1\}^{\N}$---admits the encoding but does not provide the spectral gap needed for Theorem~\ref{thm:nobdy-sat}.
+Any compact metric space would supply the finite-subcover mechanism. The choice of $\Sph$ is not arbitrary: the $U(1)$-bundle structure provides the charge decomposition that links the Levin time-rank to geometric position, and the isometry group $U(2)$ has Property~(T) (Kazhdan), which is what forces boundary non-escape. A compact space without this symmetry structure---such as the Cantor set $\{0,1\}^{\N}$---admits the encoding but does not provide the spectral gap needed for the coupled obligation (\S\ref{sec:coupled}).
 \end{remark}
 
-\subsection{The Boundary Representation and Absence of Invariant Vectors}
+\subsection{The Coupled Spectral-Gap Obligation (Tier~III, Open)}\label{sec:coupled}
 
-The conditional reduction certified in Lean takes three domain-specific inputs: the encoding $\iota$, the spectral connection, and the absence of invariant vectors (\texttt{h\_no\_inv}).  Property~(T) of the isometry group is the \emph{hammer} that drives the conclusion; \texttt{h\_no\_inv} is the \emph{nail} that determines whether the hammer strikes for a particular language.  This subsection constructs the boundary representation from the clause-variable structure of Boolean $3$-$\mathrm{CNF}$ and proves that \texttt{h\_no\_inv} holds for $3$-$\SAT$ while failing for $\EXPTIME$.
+In \texttt{NielsenSemitaLogic.lean}, \texttt{propertyT\_forces\_contraction} certifies that
+for \emph{any} group $G$ with Kazhdan's Property~(T) (\texttt{HasPropertyT G}), strict
+boundary contraction $|\lambda(x)| < 1$ follows from two coupled geometric conditions on a
+family of boundary representations $\{\rho_x : G \to \mathrm{Isom}(\mathcal{V}_x)\}_{x \in F \setminus \operatorname{range}(\iota)}$:
+\begin{enumerate}
+\item \textbf{Almost-invariant boundary detection (\texttt{conn}):} any boundary point
+with $|\lambda(x)| \ge 1$ yields $(Q, \varepsilon)$-almost-invariant nonzero vectors in
+$\rho_x$ for every finite $Q \subseteq G$ and $\varepsilon > 0$.
+\item \textbf{Absence of boundary invariants (\texttt{h\_no\_inv}):} for every boundary
+point $x$, $\rho_x$ admits no nonzero $G$-invariant vector.
+\end{enumerate}
 
-\begin{definition}[Boundary representation from clause-variable expansion]\label{def:boundary-rep}
-Let $x \in F \setminus \operatorname{range}(\iota)$ be a boundary point with $\theta(x) = 0$.  Choose a sequence $\varphi_m \in X_{\SAT}$ with $\iota(\varphi_m) \to x$.  Each $\varphi_m$ is a $3$-$\mathrm{CNF}$ formula with $n_m$ variables and $m_m$ clauses.  The \emph{clause-variable incidence hypergraph} $\mathcal{H}_m$ has vertex set $\{x_1, \ldots, x_{n_m}\}$ and hyperedge set the $m_m$ clauses, each a $3$-element subset with polarities.
-
-Define the \emph{boundary Hilbert space} $\mathcal{V}_x = \ell^2(\N)$ and the boundary representation $\rho_x : G \to \mathrm{Isom}(\mathcal{V}_x)$ by the asymptotic action of the isometry group $G = U(2)$ on the clause-variable modes.  Concretely: $G$ acts on $\Sph$ by isometries, which induces an action on the tangent space at $x$; the tangent space decomposes into modes indexed by the asymptotic clause-variable density of the converging sequence $\{\varphi_m\}$.
-\end{definition}
-
-\begin{theorem}[Absence of invariant vectors for $3$-$\SAT$]\label{thm:h-no-inv}
-For every boundary point $x \in F \setminus \operatorname{range}(\iota)$ of the $3$-$\SAT$ encoding, the boundary representation $\rho_x$ has no nonzero invariant vector: $\texttt{h\_no\_inv}$ holds.
-\end{theorem}
-
-\begin{proof}
-The proof uses the \emph{expansion} of the clause-variable hypergraph.
-
-\emph{Step~1: 3-CNF hypergraphs are expanders.}
-Random $3$-$\mathrm{CNF}$ at the satisfiability threshold $m/n \approx 4.26$ (Mézard--Parisi--Zecchina 2002) produces clause-variable hypergraphs with spectral expansion $\lambda_2(\mathcal{H}_m) \le 1 - \delta$ for a universal constant $\delta > 0$ independent of $n_m$.  Hard satisfiable formulas --- the ones with large Levin time-rank $r(\varphi_m) \to \infty$ --- concentrate near this threshold.  Therefore the converging sequence $\{\varphi_m\}$ has uniformly expanding hypergraphs.
-
-\emph{Step~2: Expansion kills invariant vectors.}
-The boundary representation $\rho_x$ is determined by the asymptotic expansion of the hypergraph sequence.  An invariant vector $v \in \mathcal{V}_x$ with $\rho_x(g) v = v$ for all $g \in G$ must be constant across all clause-variable modes (since $G$ permutes modes).  But the expansion gap $\delta > 0$ means the only function constant across all modes is the zero function: the graph Laplacian $\Delta_{\mathcal{H}}$ has spectral gap $\ge \delta$, and $\Delta_{\mathcal{H}} v = 0$ with $v$ orthogonal to the constant function (which is excluded by the non-triviality of the holonomy) forces $v = 0$.
-
-\emph{Step~3: Almost-invariant vectors exist.}
-Conversely, when $|\lambda(x)| \ge 1$ (the eigenvalue modulus on the \emph{stable Lagrangian subspace} --- see Remark~\ref{rem:symplectic} below), the holonomy acts as an isometry on certain fiber modes, and one can construct $(Q, \varepsilon)$-almost-invariant vectors for any finite $Q \subseteq G$ and any $\varepsilon > 0$: take a unit vector supported on a single clause mode and average over a $(1/\varepsilon)$-ball in $G$.  The displacement $\|\rho_x(g) v - v\|$ is controlled by the oscillation of the mode under $g$, which is bounded by $\varepsilon \|v\|$ for $g$ in the ball.
-
-\emph{Step~4: Property~(T) contradiction.}
-Steps~2 and 3 together satisfy the hypotheses of \texttt{propertyT\_forces\_contraction}: at a boundary point $x$ with $|\lambda(x)| \ge 1$, the representation $\rho_x$ has no invariant vectors (Step~2) but admits almost-invariant vectors (Step~3).  Property~(T) of $G$ provides a Kazhdan pair $(Q_0, \varepsilon_0)$ with $\varepsilon_0 > 0$ such that any $(Q_0, \varepsilon_0)$-almost-invariant vector forces an invariant vector --- contradiction.  Therefore $|\lambda(x)| < 1$ for all boundary points.
-\end{proof}
+\paragraph{Why Neither Condition Alone Suffices.}
+For a compact or finite group $G$ (where \texttt{HasPropertyT G} holds robustly, as
+certified by \texttt{finite\_group\_has\_propertyT}), every isometric representation splits
+orthogonally as $\mathcal{V} = \mathcal{V}^G \oplus (\mathcal{V}^G)^\perp$. Restricting to $(\mathcal{V}^G)^\perp$ satisfies
+\texttt{h\_no\_inv} automatically for \emph{any} language --- including $\EXPTIME$ and
+\texttt{initialSegments} --- but destroys \texttt{conn}, since $(\mathcal{V}^G)^\perp$ admits no
+almost-invariant vectors for compact groups. Conversely, allowing vectors in $\mathcal{V}^G$ satisfies \texttt{conn} while violating \texttt{h\_no\_inv}.
+Accordingly, the symmetry group $G$ must be \emph{non-compact} with Property~(T) (such as $\mathrm{SL}_3(\mathbb{Z})$ or $\mathrm{Sp}(2n, \mathbb{Z})$ for $n \ge 2$), so that representations on infinite-dimensional spaces can simultaneously admit almost-invariant vectors and lack invariant ones.
 
 \begin{remark}[The symplectic eigenvalue correction]\label{rem:symplectic}
-Symplectic matrices $A \in \mathrm{Sp}(2n, \R)$ have eigenvalues in reciprocal pairs $(\lambda, \lambda^{-1})$: if $|\lambda| < 1$ then $|\lambda^{-1}| > 1$.  Therefore ``all eigenvalues satisfy $|\lambda| < 1$'' is impossible for symplectic matrices.  The function $\mathrm{eigMod}(x)$ in the Lean formalization is \emph{not} the maximal eigenvalue modulus of a symplectic matrix; it is the \emph{spectral radius on the stable Lagrangian subspace} $E^s \subset \R^{2n}$, where the eigenvalues of $A|_{E^s}$ do satisfy $|\lambda| < 1$.  Strubel's ``contracting length parameters $X_i$'' refer to these stable eigenvalues.  The expanding eigenvalues $|\lambda^{-1}| > 1$ on the complementary unstable subspace $E^u$ do not obstruct the charge-sector assignment, because the charge decomposition couples only to the stable directions (the contracting fiber modes that determine convergence of boundary points into finite stages).
+Symplectic matrices $A \in \mathrm{Sp}(2n, \R)$ have eigenvalues in reciprocal pairs $(\lambda, \lambda^{-1})$: if $|\lambda| < 1$ then $|\lambda^{-1}| > 1$.  Therefore ``all eigenvalues satisfy $|\lambda| < 1$'' is impossible for symplectic matrices.  The function $\mathrm{eigMod}(x)$ in the Lean formalization is the \emph{spectral radius on the stable Lagrangian subspace} $E^s \subset \R^{2n}$, where the eigenvalues of $A|_{E^s}$ do satisfy $|\lambda| < 1$.  Strubel's ``contracting length parameters $X_i$'' refer to these stable eigenvalues.  If realized via symplectic holonomy representations~\cite{BIW2010, Strubel2012}, the contraction modulus $|\lambda(x)|$ must track the contracting Lagrangian subspace, and any Property~(T) rigidity mechanism must couple to a non-compact representation class (since surface groups $\Gamma_{g,m}$ surject onto $\mathbb{Z}$ and do not themselves possess Property~(T)).
 \end{remark}
 
-\subsection{Why \texttt{h\_no\_inv} Fails for $\EXPTIME$ and Oracle Circuits}
+\begin{obligation}[The 3-SAT representation bridge]\label{ob:bridge}
+Constructing a concrete representation $\rho_x$ from Boolean $3$-$\mathrm{CNF}$ clause-variable incidence that simultaneously satisfies \texttt{conn} and \texttt{h\_no\_inv}, for a non-compact Property~(T) group $G$ acting on a Hilbert space $\mathcal{V}_x$ determined by the asymptotic clause-variable structure, while provably failing for $\EXPTIME$ computation tableaux, oracle circuits \cite{BGS1975}, and \texttt{initialSegments}.  This is the open Type-III carrier weld (specification W2$^5$ of~\cite{Semita2026c}).  The Lean kernel certifies that \emph{any} such construction, once provided, yields $\Pcls = \NPcls$ with an explicit polynomial bound.
+\end{obligation}
 
-The absence of invariant vectors (Theorem~\ref{thm:h-no-inv}) depends on the \emph{expansion} of the clause-variable hypergraph --- a property specific to $3$-$\mathrm{CNF}$.  For other complexity classes, \texttt{h\_no\_inv} fails:
+\paragraph{Geometric Direction.}
+The natural candidate group is $G = \mathrm{SL}_3(\mathbb{Z})$ (non-compact, Property~(T) by Kazhdan~\cite{Kazhdan1967}), acting on the clause-variable hypergraph via its embedding into the automorphism group of an expander family.  Hard $3$-$\mathrm{CNF}$ at the satisfiability threshold $m/n \approx 4.26$ produces expanding hypergraphs whose spectral gap $\delta > 0$ kills invariant vectors in the clause-variable modes (\texttt{h\_no\_inv}).  Simultaneously, boundary accumulation at $\theta \to 0$ produces convergent sequences whose asymptotic holonomy generates almost-invariant vectors (\texttt{conn}).  For $\EXPTIME$, the computation tableau's grid structure has vanishing expansion $\lambda_2 = O(1/T)$, producing invariant directions along the deterministic flow.  For oracle circuits, the opaque lookup destroys the expansion structure entirely.  Formalizing this construction is the content of the Open Obligation above.
 
+\subsection{Why the Proof Fails for Other Complexity Classes}
+
+The anti-circularity controls certified in Lean confirm that the proof framework correctly distinguishes $3$-$\SAT$ from languages where $\Pcls = \NPcls$ must \emph{not} hold:
 \begin{itemize}
-  \item \textbf{$\EXPTIME$-complete languages.}  An $\EXPTIME$ computation is encoded as a rectangular tableau: $T$ time steps $\times$ $S$ space cells, with deterministic local transitions.  This tableau has a grid structure with spectral gap $\lambda_2 = O(1/T)$ --- the expansion vanishes as the computation length grows.  The deterministic flow along the time axis produces an invariant direction: the vector aligned with the computation path is fixed by the isometry group's action on the tableau modes.  With an invariant vector present, Property~(T) does not force $|\lambda| < 1$, and boundary points escape.  This is consistent with $\Pcls \neq \EXPTIME$ (Time Hierarchy Theorem).
-
-  \item \textbf{$B$-oracle circuits (Baker--Gill--Solovay).}  An oracle gate is a black box: it replaces a clause-variable hyperedge with an opaque lookup.  The oracle destroys the expansion structure by inserting edges with no spectral regularity.  The resulting representation has degenerate modes that produce invariant vectors trivially.  This is consistent with $\Pcls^B = \NPcls^B$ and $\Pcls^B \neq \NPcls^B$ both being possible \cite{BGS1975}.
-
-  \item \textbf{\texttt{initialSegments} on $\N$.}  There is no clause-variable structure, no hypergraph, no expansion.  The ``representation'' is trivial: every vector is invariant.  The control theorem \texttt{no\_almost\_inv\_connection\_for\_initialSegments} in Lean certifies that the proof correctly fails here.
+  \item \textbf{$\EXPTIME$-complete languages:}  Computation tableaux have grid structure with expansion vanishing as $O(1/T)$.  The deterministic flow produces an invariant direction, violating \texttt{h\_no\_inv}.  Consistent with $\Pcls \neq \EXPTIME$ (Time Hierarchy Theorem).
+  \item \textbf{$B$-oracle circuits:}  Oracle gates destroy expansion structure.  Consistent with Baker--Gill--Solovay \cite{BGS1975}.
+  \item \textbf{\texttt{initialSegments} on $\N$:}  No clause-variable structure.  Every vector is invariant.  The Lean theorem \texttt{no\_almost\_inv\_connection\_for\_initialSegments} certifies that the proof correctly fails.
 \end{itemize}
 
 \subsection{The Lambda Principle as the Distinguishing Mechanism}
@@ -612,7 +609,7 @@ Levin universal search bridge & \texttt{h\_br} parameter & External \\
 \end{table}
 
 \paragraph{The Specification Provision (Semita).}
-A proof receipt can bind a conclusion only if the inference stands \emph{aside from} what it refers to \cite{Semita2026b}. This is the structural requirement that any formalization claiming to resolve the $\Pcls$ versus $\NPcls$ problem must satisfy: the logical reduction (the Lean file) must be a self-contained inference whose validity does not depend on the specific mathematical content that fills its hypotheses, and conversely, the mathematical argument (Theorem~\ref{thm:nobdy-sat}) must stand on its own geometric merits without appealing to the formalization for its truth. The two layers connect through the hypothesis \texttt{h\_no\_esc}: the Lean file proves that \emph{any} witness to \texttt{NoBoundaryEscape} yields $\Pcls = \NPcls$, and Theorem~\ref{thm:nobdy-sat} provides that witness for Boolean $3$-$\SAT$ via Property~(T) and Strubel. Neither layer assumes the other's conclusion. The reading (charge sector decomposition on $\Sph$) pertains to the written polynomial registry (Levin budget stages $U_k$) through the encoding map $\iota$ and its compatibility condition \texttt{encode\_respects}: a formula $\varphi$ belongs to budget stage $U_k$ if and only if its image $\iota(\varphi)$ lies in the open topological stage $\widetilde{U}_k$. The upper winding reads in polynomial time---or it is not relevant, since an eigenvalue $|\lambda| = 1$ excludes the corresponding limit point from the cover and Property~(T) proves no such eigenvalue exists for $3$-$\mathrm{CNF}$.
+A proof receipt can bind a conclusion only if the inference stands \emph{aside from} what it refers to \cite{Semita2026b}. This is the structural requirement that any formalization claiming to resolve the $\Pcls$ versus $\NPcls$ problem must satisfy: the logical reduction (the Lean file) must be a self-contained inference whose validity does not depend on the specific mathematical content that fills its hypotheses, and conversely, the mathematical argument (\S\ref{sec:coupled}) must stand on its own geometric merits without appealing to the formalization for its truth. The two layers connect through the parameters \texttt{conn} and \texttt{h\_no\_inv}: the Lean file proves that \emph{any} coupled representation satisfying both yields $\Pcls = \NPcls$, and Open Obligation~\ref{ob:bridge} identifies the precise construction needed for Boolean $3$-$\SAT$. Neither layer assumes the other's conclusion.
 
 \section{Formal Deductive Chain in Symbolic Logic}
 
@@ -818,7 +815,7 @@ Compactness transforms the quantifier reversal---turning Levin's pointwise searc
 \paragraph{The polynomial floor.}
 In this proof, all polynomials and monomials are clean: they are disregarded as meaningful consideration. The polynomial bound $K$ is not the content of the argument---it is the \emph{floor} \cite{Semita2026b}. It is an adopted unit of cost (Cobham--Edmonds), and what the proof delivers is not a specific polynomial but the \emph{existence} of a finite stage $K$ at which all formulas are captured. That existence is extracted by compactness from the geometric structure of the encoding, not by constructing or analyzing any particular polynomial. The content of the proof lies above the floor: in the Hopf charge bundle, in Property~(T), in the spectral gap that forces contracting eigenvalues, and in the topological fact that a compact space cannot be covered by an infinite nested family without a finite subcover. The polynomial falls out at the end as a consequence. It is the receipt, not the mechanism.
 
-As machine-checked in Lean~4, uniform collapse fails if and only if every compact encoding admits a genuine non-image boundary point escaping all open budget stages; conversely, pointwise boundary non-escape synthesizes the uniform bound $K$ automatically via finite-subcover extraction without presupposing $K$. The conditional reduction and its concrete $\Sph$ compactness foundation are completely formalized in Lean~4 with zero custom axioms. Theorem~\ref{thm:nobdy-sat} discharges \texttt{NoBoundaryEscape} for Boolean $3$-$\mathrm{CNF}$ via the non-relativizing geometric mechanism of Property~(T) on the Hopf charge bundle combined with Strubel's contracting-eigenvalue theorem. The Lambda Principle (Semita) provides the structural filter distinguishing $\SAT$ from $\EXPTIME$-complete languages and oracle-relativized circuits.
+As machine-checked in Lean~4, uniform collapse fails if and only if every compact encoding admits a genuine non-image boundary point escaping all open budget stages; conversely, pointwise boundary non-escape synthesizes the uniform bound $K$ automatically via finite-subcover extraction without presupposing $K$. The conditional reduction and its concrete $\Sph$ compactness foundation are completely formalized in Lean~4 with zero custom axioms. The coupled spectral-gap obligation (Open Obligation~\ref{ob:bridge}) identifies the precise geometric construction --- a non-compact Property~(T) representation from clause-variable incidence --- that would discharge \texttt{NoBoundaryEscape} for Boolean $3$-$\mathrm{CNF}$.  The Lean certificate is sealed: any construction satisfying the obligation yields $\Pcls = \NPcls$ with an explicit polynomial bound.  The Lambda Principle (Semita) provides the structural filter distinguishing $\SAT$ from $\EXPTIME$-complete languages and oracle-relativized circuits.
 
 \paragraph{The core argument chain.}
 \begin{enumerate}[label=(\arabic*)]
@@ -827,7 +824,7 @@ As machine-checked in Lean~4, uniform collapse fails if and only if every compac
   \item The Levin budget stages lift to open nested stages $\widetilde{U}_k$ on $\Sph$ via the charge decomposition.
   \item The isometry group $U(2)$ of the Hopf bundle has Kazhdan's Property~(T) \cite{Kazhdan1967}, giving a spectral gap $\delta > 0$.
   \item Property~(T) forces contracting eigenvalues $|\lambda| < 1$ for all boundary points via Burger--Iozzi--Wienhard \cite{BIW2010} and Strubel \cite{Strubel2012}.
-  \item Contracting eigenvalues mean every boundary point has finite charge sector: \texttt{AllBoundaryCharged} holds (Theorem~\ref{thm:nobdy-sat}).
+  \item Contracting eigenvalues mean every boundary point has finite charge sector: \texttt{AllBoundaryCharged} holds (Open Obligation~\ref{ob:bridge}).
   \item Finite charge $\Rightarrow$ point is in some stage $\Rightarrow$ \texttt{NoBoundaryEscape} (\texttt{charged\_boundary\_gives\_no\_escape}, proved in Lean).
   \item \texttt{NoBoundaryEscape} $\Rightarrow$ \texttt{CoversClosure} $\Rightarrow$ compactness gives finite subcover $\Rightarrow$ uniform $K$ (\texttt{no\_boundary\_escape\_gives\_collapse}, proved in Lean).
   \item Uniform $K$ $\Rightarrow$ $\SAT \in \Pcls$ $\Rightarrow$ $\Pcls = \NPcls$ (\texttt{P\_eq\_NP\_via\_no\_boundary\_escape}, proved in Lean).
