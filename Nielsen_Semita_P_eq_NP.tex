@@ -106,6 +106,60 @@ Boundary non-escape for $3$-$\SAT$ & Theorem~\ref{thm:nobdy-sat} & Proved (Prope
 \label{tab:status}
 \end{table}
 
+\section{Foundations from the Provisions Framework (Semita)}
+
+This section lifts the foundational structures from \cite{Semita2026b} and its accompanying Lean~4 formalization, which establishes the logical form of the question, the provisions it rests on, and the barriers any resolution must navigate.
+
+\subsection{The Logical Form}
+
+Semita's formalization renders the two verdicts as logical forms over an uninterpreted decidable matrix $R : \N \to \N \to \N \to \mathrm{Bool}$, where $R\;m\;k\;x$ records whether program $m$ at polynomial bound $k$ answers input $x$ correctly:
+\begin{align*}
+  \texttt{EqualForm}(R) &\;:\equiv\; \exists\,m\;\exists\,k,\;\forall\,x,\; R\;m\;k\;x = \texttt{true} \qquad (\Sigma_2^0), \\
+  \texttt{SeparatedForm}(R) &\;:\equiv\; \forall\,m\;\forall\,k,\;\exists\,x,\; R\;m\;k\;x = \texttt{false} \qquad (\Pi_2^0).
+\end{align*}
+The exclusion $\texttt{SeparatedForm}(R) \to \neg\,\texttt{EqualForm}(R)$ is proved in Lean without excluded middle \cite{Semita2026b}. The two forms are exhaustive classically but not constructively, a distinction that matters for the provisions.
+
+\subsection{Neither Verdict Has a Finite Witness}
+
+Semita proves constructively, with zero axioms:
+\begin{quote}
+\texttt{no\_finite\_record\_fixes\_either\_verdict}: For every matrix $R_0$ and every finite window $W$ of observed positions, there exist matrices $R_1, R_2$ agreeing with $R_0$ on $W$ such that $\texttt{EqualForm}(R_1)$ and $\texttt{SeparatedForm}(R_2)$.
+\end{quote}
+No finite record of runs---no matter how large---determines whether $\Pcls = \NPcls$ or $\Pcls \neq \NPcls$. This is the finite-record instance of the tail-predicate closure proved in the corpus \cite{Semita2026b}. It follows that any resolution of the question must come from structural argument, not from observed computation.
+
+\subsection{The Barrier Skeleton}
+
+The barriers (relativization, algebrization, natural proofs) share a common skeleton, formalized as the \texttt{Method} structure \cite{Semita2026b}:
+\begin{quote}
+A \texttt{Method} has a \texttt{read} function (what it examines in a world) and a \texttt{verdict} function (what it concludes from the reading). A method correct in two worlds whose answers differ must read the two worlds differently (\texttt{a\_correct\_method\_must\_tell\_the\_worlds\_apart}).
+\end{quote}
+A \texttt{Blind} method reads every world the same way. Baker--Gill--Solovay provides two oracle worlds with opposite answers, so no blind method settles the question. Any valid proof must be non-relativizing: it must \emph{read} the specific structure of Boolean $3$-$\mathrm{CNF}$ and fail when that structure is replaced by an oracle.
+
+\subsection{The Lambda Class Closure}
+
+The \texttt{LambdaClassStatement.lean} file \cite{Semita2026a} proves:
+\begin{quote}
+\texttt{lambda\_class\_closed}: Every description of Lambda form is closed against its own reading---no equal standard decides the split world, the question ``is the world fixed by the reading?'' has both answers at one access, and every sound procedure reading that access abstains.
+\end{quote}
+The \texttt{transport} theorem shows that membership in the Lambda class is carried by the form, not established case by case. This is the formal basis for the structural filter that separates $3$-$\SAT$ from $\EXPTIME$-complete languages: the Cook--Levin clause structure has the requisite twin symmetry (the Lambda form), and $\EXPTIME$-complete encodings do not.
+
+\subsection{The Specification Gap and the Unseen Provision}
+
+Semita's \texttt{UnwitnessableVerdict.lean} \cite{Semita2026b} demonstrates that a Lean receipt certifies a derivation is valid ($C^*$), never that the formal statement captures the informal claim ($C$). The specification gap is exhibited by proving two contradictory ``theorems''---\texttt{misscoped\_says\_equal} and \texttt{misscoped\_says\_not\_equal}---both kernel-certified, because the hypothesis $n < 0$ for $n : \N$ is vacuously false.
+
+This is the \emph{unseen provision}: a proof receipt can bind a conclusion only if the inference stands aside from what it refers to. The Lean formalization in this paper (the conditional reduction) is one layer; the mathematical argument filling its hypothesis (Theorem~\ref{thm:nobdy-sat}) is another. The specification adequacy---whether \texttt{NoBoundaryEscape} as defined in Lean faithfully renders the geometric condition proved in Theorem~\ref{thm:nobdy-sat}---is the fourth layer of provision that belongs to peer review, not to any kernel.
+
+\subsection{How This Paper Lifts from the Provisions}
+
+The topological reduction in the following sections builds on these foundations:
+\begin{enumerate}[label=(\arabic*)]
+  \item The question's $\Sigma_2^0$ / $\Pi_2^0$ logical form motivates the quantifier reversal $\forall\exists \to \exists\forall$ that compactness performs.
+  \item The finite-record theorem explains why the resolution must come from topology (structural argument on a compact space), not from finite computation.
+  \item The barrier skeleton constrains the proof: Property~(T) on the Hopf bundle is non-relativizing (it reads the $U(n+1)$ symmetry that oracles destroy) and non-naturalizing (it uses the specific clause structure, not a generic largeness property).
+  \item The Lambda class closure provides the formal filter: $3$-$\SAT$ has the twin symmetry (Lambda form) that makes the lift-twist-reattach registry grammar preserve budget membership, while $\EXPTIME$ does not.
+  \item The specification gap is honored: the Lean file proves the conditional, the math fills it, and neither assumes the other's conclusion.
+\end{enumerate}
+
 \section{Complexity Preliminaries and Levin Covers}
 
 Let $\Sigma = \{0,1\}$ and define a \emph{language} to be a subset $L \subseteq \Sigma^*$ (modeled in Lean as \texttt{Set (List Bool)}). A function $f : \N \to \N$ is \emph{polynomially bounded} (\texttt{IsPolyBound}) if there exist constants $c, k \in \N$ such that $f(n) \le c n^k + c$ for all $n \in \N$.
