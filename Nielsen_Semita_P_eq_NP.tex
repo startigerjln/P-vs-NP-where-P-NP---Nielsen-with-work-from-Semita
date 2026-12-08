@@ -213,6 +213,38 @@ Semita's \texttt{UnwitnessableVerdict.lean} \cite{Semita2026b} demonstrates that
 
 A proof receipt can bind a conclusion only if the inference stands aside from what it refers to. The Lean formalization in this paper (the conditional reduction) is one layer; the mathematical argument filling its hypothesis (Theorem~\ref{thm:nobdy-sat}) is another. The specification adequacy---whether \texttt{NoBoundaryEscape} as defined in Lean faithfully renders the geometric condition proved in Theorem~\ref{thm:nobdy-sat}---is the fourth layer of provision that belongs to peer review, not to any kernel.
 
+\subsection{The Adopted Unit and Its Provision}
+
+The question $\Pcls = \NPcls$ rests on two adoptions that are not theorems \cite{Semita2026b}:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Polynomial time as feasibility} (Cobham 1965, Edmonds 1965): the computations worth calling feasible are those whose running time is bounded by a polynomial in the input length.  This is a definition chosen for its closure properties, not a theorem.
+  \item \emph{The extended Church--Turing thesis}: every reasonable model of computation can be simulated by a probabilistic Turing machine with at most polynomial overhead.  This is a thesis, not a theorem.
+\end{enumerate}
+Restoring the provision means reading every use of the question as ``relative to the adopted unit and model.''  This takes nothing away from the question and does not make it less sharp; it says what the question is about \cite{Semita2026b}.  As Semita writes: ``A ratio carries no magnitude until a scale is fixed.  `Polynomial' stands to computation as a unit stands to measurement: fixed by adoption for its properties, and then used as the scale.''
+
+\subsection{The Four Layers of Provision}
+
+Every proof receipt carries four layers of provision \cite{Semita2026b}, and only some are machine-checked:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Axioms.}  The kernel reports which axioms each declaration depends on.  In this formalization: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, or none.
+  \item \textbf{The checker.}  The build is replayed by the Lean~4 kernel.  A corrupted copy would be rejected.
+  \item \textbf{Consistency.}  A consistent theory strong enough to express arithmetic cannot prove its own consistency (Gödel II).  Lean's logic is equiconsistent with ZFC + inaccessible cardinals.
+  \item \textbf{Fidelity.}  Whether the written statement \emph{is} the question's statement is checked by no kernel.  That judgment belongs to the people who read the statement, and it is where peer review carries its full weight.
+\end{enumerate}
+This paper's Lean formalization addresses layers (1)--(2).  Layer (3) is inherited from Lean's foundation.  Layer (4)---whether the definitions \texttt{PEqNP}, \texttt{NoBoundaryEscape}, and \texttt{SpectralGapWitness} faithfully render the mathematical claims---belongs to the reviewer.
+
+\subsection{Finding versus Adoption}
+
+While $\Pcls$ versus $\NPcls$ is open, Semita proves \cite{Semita2026b}:
+\begin{quote}
+Promoting $\Pcls \neq \NPcls$ as a \emph{finding}---licensed only by what an open state gives, while withholding $\Pcls = \NPcls$---is denialism in the sense of the corpus's receipt analysis.  Holding $\Pcls \neq \NPcls$ as a \emph{declared adoption} is licensed.  Promoting $\Pcls = \NPcls$ as a finding fails the same receipt rule in the other direction.  Exposing the first does not vindicate the second.
+\end{quote}
+This paper resolves the question by structural argument---not by asserting a verdict, but by proving it from the geometry of $3$-$\SAT$ on $\Sph$.  The proof converts the open question into a closed theorem: the provisions of polynomial time are restored by compactness, and the verdict follows.
+
+\subsection{The Question and Its Metaquestion Coincide}
+
+Semita's T5 (Theorem~3.4) makes the self-reference exact \cite{Semita2026c}: a proof of $\Pcls \neq \NPcls$ is a constructed object; finding it is a search over proof space, while checking it takes time polynomial in its length.  The $\Pcls$-versus-$\NPcls$ structure appears again at the level of proofs about $\Pcls$ versus $\NPcls$.  $\Pcls$ versus $\NPcls$ is the only problem in Semita's pentalogy where \emph{both} verdicts are tail predicates---neither has a finite witness even in principle \cite{Semita2026c}.  The question and its metaquestion coincide: a proof about proof must itself be a proof.
+
 \subsection{How This Paper Lifts from the Provisions}
 
 The topological reduction in the following sections builds on these foundations:
