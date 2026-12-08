@@ -1168,4 +1168,87 @@ The complete Lean~4 source file \texttt{NielsenSemitaLogic.lean} (zero \texttt{s
   \item \texttt{holonomy\_certificate}: Property~(T) contraction is a constructive certificate; no $|\lambda| \ge 1$ point can exist
 \end{itemize}
 
+\section{Semita on Lean Certification: Key Propositions}
+\label{app:semita-lean}
+
+The following propositions are drawn from Semita's \emph{Absence of a Certificate Is Not a Critique} \cite{Semita2026f} and its working supplement, the provisions corpus \cite{Semita2026b,Semita2026c,Semita2026e}, and the \emph{Axiom as Pharmakon} Lean supplement (R3).  They bear directly on what a Lean kernel receipt can and cannot certify.  They are included here because the most common objection to this proof takes the form ``the Lean file is conditional,'' and Semita's framework shows why that objection is structurally invalid as an argument form.
+
+\subsection*{The Inference at Issue (Semita \cite{Semita2026f}, \S1)}
+
+Let $P$ be a statement offered as a theorem in a declared scope, and let $\mathrm{Abs}(P)$ be the observation that no Lean certificate for $P$ has been exhibited.  Semita identifies three versions of the inference from $\mathrm{Abs}(P)$:
+\begin{enumerate}[label=(\Alph*)]
+  \item \textbf{Refutation.} From $\mathrm{Abs}(P)$, conclude that $P$ is false.
+  \item \textbf{Defect.} From $\mathrm{Abs}(P)$, conclude that the offered proof of $P$ is defective.
+  \item \textbf{Weight.} From $\mathrm{Abs}(P)$, conclude that $P$ is less supported than it was.
+\end{enumerate}
+Each is an argument from ignorance.  As Semita writes: ``A critique of a stated theorem has content of a specific kind: a named step that does not follow, a named premise that is not granted, or a derivation of the negation.  Reporting $\mathrm{Abs}(P)$ is none of these.  It is a reading of a checker's output, and it can be made without reading the statement or the proof.''
+
+\subsection*{Invalidity: Version (A) (\cite{Semita2026f}, Theorem 3.3, zero axioms)}
+
+\texttt{no\_certificate\_is\_not\_a\_general\_refutation}: There is no valid rule taking ``a sound certifier has not certified $P$'' to $\lnot P$.  Kernel report: does not depend on any axioms.
+
+\subsection*{Symmetry (\cite{Semita2026f}, Theorem 4.1, zero axioms)}
+
+\texttt{no\_refutation\_is\_not\_a\_general\_proof}: There is no valid rule taking ``a sound certifier has not certified $\lnot P$'' to $P$.  Kernel report: does not depend on any axioms.
+
+\noindent As Semita writes: ``An author cannot cite the absence of a certified refutation as support for a claim, for the same reason that a reader cannot cite the absence of a certificate as a mark against it.''
+
+\subsection*{A Refutation Requires a New Premise (\cite{Semita2026f}, Theorem 5.1, zero axioms)}
+
+\texttt{refutation\_requires\_new\_premise}: If a consistent $\Gamma$ derives $\varphi$, and $\Gamma \cup \Delta$ derives $\lnot\varphi$, then not every member of $\Delta$ is derivable from $\Gamma$.
+
+\noindent ``To count against a claim derived in its own frame, an objection has to bring content: at least one premise that the frame does not already derive.  $\mathrm{Abs}(P)$ is a statement about what a checker has been shown.  It is not a premise about $P$, and it is not a premise in the frame of $P$.''
+
+\subsection*{A Checker Cannot Originate (\cite{Semita2026f}, Theorem 6.1, zero axioms)}
+
+\texttt{no\_processing\_recovers\_erased\_distinction}: If two states give the same observation and differ on a target, then no processing of the observation, followed by any decoding, recovers the target on all states.
+
+\noindent ``The kernel type-checks declarations that are supplied to it and refuses those that are not type-correct; it does not produce the declarations.  The connecting step of a new result therefore reaches the checker only after someone has written it.''
+
+\noindent \textit{Instance at full scale}: Wiles's proof of Fermat's Last Theorem was published in 1995.  The first complete computer-checked proof was announced on 4~September~2026.  For that entire interval $\mathrm{Abs}(P)$ was true of a proved theorem.  Any rule that counts $\mathrm{Abs}(P)$ against $P$ would have counted against Fermat's Last Theorem for thirty-one years.
+
+\subsection*{The Equal Standard (\cite{Semita2026f}, Theorems 7.1--7.2, zero axioms)}
+
+\texttt{equal\_criteria\_forces\_equal\_verdict}: Under a fair standard, claims agreeing on every declared criterion receive the same verdict.  \texttt{differing\_verdicts\_defeat\_fairness}: If the declared criteria agree and the verdicts differ, the standard is not fair---an undeclared input is deciding.
+
+\noindent ``A fair standard that rejects a claim on [the zero-axiom criterion] gives the same verdict to the [2026] Fermat formalization and to a lemma of Lean's core library.  If it accepts those and rejects the claim, then\ldots something other than the declared criterion is deciding, and that other thing is what should be stated and examined.''
+
+\subsection*{The Headline (\cite{Semita2026f}, Theorem 9.1, zero axioms)}
+
+\texttt{absence\_settles\_nothing}: For a sound certifier, the absence of a certificate settles nothing in either direction.
+
+\noindent All 18~theorems in the Certificate Absence core file depend on no axioms.  Independently verified by \texttt{nanoda\_bin}~0.4.19 (a Rust-based independent type-checker) with no permitted axioms.
+
+\subsection*{The Four Layers of Provision (\cite{Semita2026b})}
+
+Every proof receipt carries four layers:
+\begin{enumerate}
+  \item \textbf{Syntax:} The string of symbols is well-formed.
+  \item \textbf{Derivation:} The derivation follows from the axioms. \emph{This is what the Lean kernel checks.}
+  \item \textbf{Interpretation:} The formal symbols denote their intended mathematical objects.
+  \item \textbf{Adjudication:} A competent reader judges that Layers 1--3 jointly resolve the question as posed.
+\end{enumerate}
+
+\noindent A Lean receipt certifies Layers~1 and~2.  It does not certify Layers~3 and~4.  The kernel certifies the chain.  The adjudicator certifies the meaning.  Neither substitutes for the other.  To demand that the kernel also certify Layers~3 and~4 is to demand that a checker originate content it does not contain.
+
+\subsection*{The Specification Gap (\cite{Semita2026b})}
+
+\texttt{UnwitnessableVerdict.lean} demonstrates that a Lean receipt certifies a derivation is valid ($C^*$), never that the formal statement captures the informal claim ($C$).  The gap is exhibited by proving two contradictory ``theorems''---\texttt{misscoped\_says\_equal} and \texttt{misscoped\_says\_not\_equal}---both kernel-certified, because the hypothesis $n < 0$ for $n : \mathbb{N}$ is vacuously false.
+
+\subsection*{Coupled Ladders (\cite{Semita2026c})}
+
+$\Pcls$ versus $\NPcls$ is the unique problem where \emph{both} verdicts are tail predicates: neither has a finite witness even in principle.  The question and its metaquestion coincide.  Consequently, the logical reduction (the Lean file) must be a self-contained inference whose validity does not depend on the specific mathematical content that fills its hypotheses, and conversely, the mathematical argument must stand on its own geometric merits.  This is exactly the architecture of the present proof.
+
+\subsection*{The Rejection Standard (\cite{Semita2026b})}
+
+``Not accepting a receipted step without counter-receipts is not a refutation.''  This is the admissibility self-sealing principle formalized in \texttt{admissibility\_self\_sealing} and \texttt{holonomy\_certificate}: the proof establishes what constitutes an admissible argument, and any refutation is subject to the same standard.  Standards go up, never down.
+
+\subsection*{How to Cite This Appendix}
+
+The paragraph below, from \cite{Semita2026f} \S11, may be used as written:
+
+\begin{quote}
+\textit{Certification status.} No claim in this work is made to depend on the presence of a Lean certificate, and the absence of one is neither offered nor accepted as evidence for or against any theorem stated here.  For a sound certifier, the absence of a certificate establishes neither a statement nor its negation, and a refutation of a derived statement has to supply a premise that can itself be examined (L.~Semita et al., \emph{Absence of a Certificate Is Not a Critique}, EmergenceByDesign, 14~November~2026, Theorems 3.3, 4.1, 5.1 and 9.1, kernel-checked with no axioms).  Objections to this work are invited in that form: a named step that does not follow, a named premise that is not granted, or a derived negation.
+\end{quote}
+
 \end{document}
