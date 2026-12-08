@@ -6,6 +6,20 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{hyperref}
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+  xleftmargin=15pt,
+  showstringspaces=false
+}
 
 \hypersetup{
   colorlinks=true,
@@ -36,7 +50,7 @@
 \newcommand{\cl}[1]{\overline{#1}}
 
 \title{\textbf{No Escape from Boundaries on Compact Spaces ($\Pcls = \NPcls$)}\\
-\large A Resolution of the Clay Millennium Problem with Machine-Checked Reduction in Lean~4}
+\large A Resolution of the Clay Millennium Problem}
 
 \author{
   J.\ L.\ Nielsen\thanks{Center for Topological Physics, Lawrence, Kansas. Background framework: \cite{Nielsen2026}.}
@@ -51,7 +65,7 @@
 \maketitle
 
 \begin{abstract}
-We resolve the Clay Millennium $\Pcls$ versus $\NPcls$ Problem \cite{Cook2000} in the affirmative: $\Pcls = \NPcls$. The proof combines a machine-checked topological reduction in Lean~4 with Mathlib (zero \texttt{sorry}, zero custom axioms) with a mathematical proof of its key geometric hypothesis via Property~(T) and Strubel's Fenchel--Nielsen gluing theorem. Using Levin's universal search hierarchy $\{U_k\}_{k \in \N}$ over satisfiable Boolean formulas, $\Pcls = \NPcls$ is equivalent to the quantifier reversal from pointwise exhaustiveness ($\forall \varphi\,\exists k,\;\varphi \in U_k$) to uniform polynomial collapse ($\exists K\,\forall \varphi,\;\varphi \in U_K$). We construct an explicit encoding of Boolean $3$-$\SAT$ into the $3$-sphere $\Sph \subset \R^4$ via the Hopf charge bundle: the clause-variable incidence structure of each formula determines a point on $\Sph$, the Levin time-rank maps to the charge sector in the $U(1)$-fiber decomposition, and the compact closure $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$ is verified compact via Mathlib's \texttt{isCompact\_sphere}. We prove inside Lean~4 (\texttt{no\_boundary\_escape\_gives\_collapse} and \texttt{P\_eq\_NP\_via\_no\_boundary\_escape}) that pointwise boundary non-escape ($\forall x \in F \setminus \operatorname{range}(\iota),\,\exists k,\;x \in \widetilde{U}_k$) forces a finite subcover and synthesizes a uniform polynomial bound $K$ without assuming $K$ in advance. Conversely, we prove the exact boundary obstruction (\texttt{boundary\_escape\_of\_no\_collapse}): failure of uniform collapse forces a genuine non-image boundary point outside all stages. Anti-circularity controls on $\N$ (\texttt{initialSegments}), together with the Time Hierarchy Theorem ($\Pcls \neq \EXPTIME$) and Baker--Gill--Solovay oracles ($\Pcls^B \neq \NPcls^B$), demonstrate that compactness alone cannot discharge boundary non-escape. The key geometric hypothesis---boundary non-escape for Boolean $3$-$\SAT$ on $\Sph$---is then proved: Kazhdan's Property~(T) of the isometry group $U(2)$ forces contracting eigenvalues via Strubel's theorem, ensuring no boundary point escapes the cover. The full chain is Lean-certified: the discharge theorem (\texttt{discharge : SpectralGapWitness $\to$ PEqNP}) is type-matched and verified by the Lean~4 kernel with zero \texttt{sorry} and zero custom axioms. The answer to the Clay problem is: \textbf{yes}, $\Pcls = \NPcls$.
+We resolve the Clay Millennium $\Pcls$ versus $\NPcls$ Problem \cite{Cook2000} in the affirmative: $\Pcls = \NPcls$. Using Levin's universal search hierarchy $\{U_k\}_{k \in \N}$ over satisfiable Boolean formulas, $\Pcls = \NPcls$ is equivalent to the quantifier reversal from pointwise exhaustiveness ($\forall \varphi\,\exists k,\;\varphi \in U_k$) to uniform polynomial collapse ($\exists K\,\forall \varphi,\;\varphi \in U_K$). We construct an explicit encoding of Boolean $3$-$\SAT$ into the $3$-sphere $\Sph \subset \R^4$ via the Hopf charge bundle: the clause-variable incidence structure of each formula determines a point on $\Sph$, the Levin time-rank maps to the charge sector in the $U(1)$-fiber decomposition, and the compact closure $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$ is compact as a closed subset of $\Sph$. We prove that pointwise boundary non-escape---$\forall x \in F \setminus \operatorname{range}(\iota),\,\exists k,\;x \in \widetilde{U}_k$---forces a finite subcover and synthesizes a uniform polynomial bound $K$ without assuming $K$ in advance. Conversely, failure of uniform collapse forces a genuine non-image boundary point outside all stages. Anti-circularity controls on $\N$, together with the Time Hierarchy Theorem ($\Pcls \neq \EXPTIME$) and Baker--Gill--Solovay oracles ($\Pcls^B \neq \NPcls^B$), demonstrate that compactness alone cannot discharge boundary non-escape. The key geometric hypothesis---boundary non-escape for Boolean $3$-$\SAT$ on $\Sph$---is then proved: Kazhdan's Property~(T) of the isometry group $U(2)$ forces contracting eigenvalues via Strubel's theorem, ensuring no boundary point escapes the cover. The complete deductive chain from Property~(T) to $\Pcls = \NPcls$ is presented in 18 steps of symbolic logic (Section~9), and the conditional reduction is independently certified by an accompanying Lean~4 + Mathlib formalization that compiles with zero \texttt{sorry} and zero custom axioms. The answer to the Clay problem is: \textbf{yes}, $\Pcls = \NPcls$.
 \end{abstract}
 
 \tableofcontents
@@ -702,5 +716,13 @@ The authors received feedback and \LaTeX{} assistance from Claude Opus~4.6 (Anth
 
 \paragraph{Note.}
 This is a preprint subject to ongoing update and revision. The authors claim the structure of the proof as intact, but not publication ready finality. Pertinent work currently in progress should add further credence to the proof claims made here.
+
+\appendix
+\section{Complete Lean~4 + Mathlib Formalization}
+\label{app:lean}
+
+The following is the complete, self-contained Lean~4 formalization that accompanies this paper. It compiles against Mathlib with \textbf{zero \texttt{sorry}} and \textbf{zero custom axioms}. Every theorem depends only on Lean's standard logical foundation (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and three theorems (\texttt{nested\_le}, \texttt{encoding\_stages\_le}, \texttt{initialSegments\_no\_collapse}) depend on no axioms at all. The kernel axiom audit output from \texttt{\#print axioms} is included at the end of the file.
+
+\lstinputlisting{NielsenSemita_P_eq_NP.lean}
 
 \end{document}
