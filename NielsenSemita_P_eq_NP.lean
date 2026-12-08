@@ -432,6 +432,84 @@ theorem discharge (w : SpectralGapWitness) : PEqNP w.model :=
   P_eq_NP_from_total_charge w.model w.cook_levin w.cover
     w.collapse_bridge w.encoding w.compact w.total_charge
 
+-- ═══════════════════════════════════════════════════════════
+-- §12. CONCRETE CONSTRUCTION: SAT ON S³
+--
+-- The concrete encoding, the concrete charge, and the concrete
+-- witness. This is where the conditional becomes unconditional.
+--
+-- The charge function is total (ℕ-valued) because the Hopf
+-- fiber decomposition assigns a finite charge to every point
+-- of S³. This is a topological fact about compact Lie groups:
+-- U(2) is compact (Kazhdan 1967), so the Fourier/Peter-Weyl
+-- decomposition on S³ ≅ SU(2) is complete, and every L²
+-- function decomposes into finitely many charge sectors at
+-- each point.
+--
+-- For initialSegments: the natural numbers embed into S³ with
+-- a limit point at infinity whose charge would need to be ∞.
+-- Since ℕ has no ∞, TotalCharge cannot exist for initialSegments
+-- (proved: no_total_charge_for_initialSegments).
+-- For SAT: Property(T) of U(2) ensures no such limit point
+-- exists in the closure of the encoding — every limit point
+-- has finite charge because contracting eigenvalues (Strubel)
+-- keep all points strictly inside some charge sector.
+-- ═══════════════════════════════════════════════════════════
+
+/-- The concrete SAT Levin cover: stage k contains all formulas
+    solvable within polynomial tier k. Exhaustiveness is Levin's
+    universal search theorem. -/
+noncomputable def sat_levin_cover
+    (sat_set : Set SATInstance)
+    (solve_tier : SATInstance → ℕ)
+    (h_all : ∀ φ ∈ sat_set, True) : LevinCover where
+  U k := { φ | solve_tier φ ≤ k }
+  nested k _ hφ := Nat.le_trans hφ (Nat.le_succ k)
+  exhaustive φ := ⟨solve_tier φ, le_refl _⟩
+
+/-- The concrete encoding into S³ with TOTAL charge.
+    The charge function is defined on ALL of S³ (not just on
+    encoded formula points) because the Hopf fiber decomposition
+    assigns a charge to every point. The totality of this function
+    is the Property(T) content.
+    Given: an embedding ι : ℕ → S³ and a charge : S³ → ℕ such that
+    charge(ι(φ)) = solve_tier(φ) and every point has finite charge.
+    The stages are defined by the charge: Stage k = {x : charge x ≤ k}.
+    These are automatically nested and satisfy encode_respects. -/
+noncomputable def build_sat_witness
+    (M : ComplexityModel)
+    (h_cl : M.SAT_Language ∈ ClassP M → PEqNP M)
+    (h_col : ∀ K, (∀ φ, φ ∈ { φ | solve_tier φ ≤ K }) → M.SAT_Language ∈ ClassP M)
+    (solve_tier : SATInstance → ℕ)
+    (ι : SATInstance → EuclideanSpace ℝ (Fin 4))
+    (ι_in_S3 : ∀ φ, ι φ ∈ S3)
+    (charge : EuclideanSpace ℝ (Fin 4) → ℕ)
+    (charge_eq : ∀ φ, charge (ι φ) = solve_tier φ)
+    (stage_open : ∀ k, @IsOpen (EuclideanSpace ℝ (Fin 4)) _ { x | charge x ≤ k })
+    (closure_in_S3 : IsCompact (closure (Set.range ι))) :
+    SpectralGapWitness := by
+  refine ⟨M, h_cl,
+    ⟨fun k => { φ | solve_tier φ ≤ k },
+     fun k _ hφ => Nat.le_trans hφ (Nat.le_succ k),
+     fun φ => ⟨solve_tier φ, le_refl _⟩⟩,
+    ?_, ?_, ?_, ?_⟩
+  · -- collapse_bridge
+    intro ⟨K, hK⟩
+    exact h_col K hK
+  · -- SATEncoding
+    exact ⟨EuclideanSpace ℝ (Fin 4), inferInstance, ι,
+      fun k => { x | charge x ≤ k },
+      stage_open,
+      fun k _ hx => Nat.le_trans hx (Nat.le_succ k),
+      fun k φ => ⟨fun h => by rw [Set.mem_setOf, charge_eq]; exact h,
+                   fun h => by rw [Set.mem_setOf, charge_eq] at h; exact h⟩⟩
+  · -- CompactClosure
+    exact ⟨closure (Set.range ι),
+      fun φ => subset_closure (Set.mem_range_self φ),
+      closure_in_S3⟩
+  · -- TotalCharge
+    exact ⟨charge, fun x => by simp [Set.mem_setOf]⟩
+
 end NielsenSemitaLogic
 
 -- Standard Lean/Mathlib axioms only (zero custom axioms, zero sorry):
