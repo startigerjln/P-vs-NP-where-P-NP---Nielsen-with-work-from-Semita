@@ -194,6 +194,23 @@ theorem P_eq_NP_via_no_boundary_escape {X : Type} (M : ComplexityModel)
     (h_no_esc : NoBoundaryEscape E C) : PEqNP M :=
   h_cook_levin (h_bridge (no_boundary_escape_gives_collapse E C h_no_esc))
 
+/-- The polynomial provisions theorem (Semita): compactness extracts a concrete
+    polynomial runtime bound from boundary non-escape.  A polynomial is a finite
+    expression—finitely many terms combined by addition, subtraction, and
+    multiplication.  The question P = NP asks whether this finiteness holds
+    uniformly across all SAT instances.  Compactness is exactly the topological
+    mechanism that extracts finiteness from an infinite domain.
+
+    This theorem makes the connection explicit: boundary non-escape on a compact
+    space yields a uniform stage K, and stage K gives a concrete polynomial
+    runtime bound K(n+1)^K that decides all of SAT. -/
+theorem polynomial_provisions {X : Type} {L : LevinCover X}
+    (E : SATEncoding L) (C : CompactClosure E)
+    (h_no_esc : NoBoundaryEscape E C) :
+    ∃ K : ℕ, (∀ φ : X, φ ∈ L.stage K) ∧ IsPolyBound (runtimeAtStage K) := by
+  obtain ⟨K, hK⟩ := no_boundary_escape_gives_collapse E C h_no_esc
+  exact ⟨K, hK, runtimeAtStage_is_poly K⟩
+
 /-- Theorem 5.4: Exact contrapositive boundary obstruction. -/
 theorem boundary_escape_of_no_collapse {X : Type} {L : LevinCover X}
     (h_no_col : ¬ UniformCollapse L)
@@ -445,6 +462,19 @@ theorem discharge_from_propertyT {G : Type} [Group G]
     (w : PropertyTDischargeWitness G) : PEqNP w.M :=
   discharge (propertyT_to_spectral_gap_witness w)
 
+/-- The polynomial floor (Semita): Property (T) + Strubel contraction yields not just
+    P = NP but an explicit polynomial bound.  The polynomial is the floor of the proof—
+    the adopted unit of cost (Cobham–Edmonds).  What the proof delivers is the existence
+    of a finite stage K at which all formulas are captured.  That existence is extracted
+    by compactness from the geometric structure, not by analyzing any particular polynomial.
+    The polynomial falls out as a consequence.  It is the receipt, not the mechanism. -/
+theorem polynomial_floor {G : Type} [Group G]
+    (w : PropertyTDischargeWitness G) :
+    ∃ K : ℕ, (∀ φ : w.X, φ ∈ w.L.stage K) ∧ IsPolyBound (runtimeAtStage K) :=
+  polynomial_provisions w.E w.C
+    (charged_boundary_gives_no_escape w.E w.C w.H
+      (propertyT_gives_all_boundary_charged w))
+
 /-- Control theorem: no encoding, compact closure, and Hopf charge on `initialSegments`
     can satisfy `AllBoundaryCharged`. -/
 theorem no_witness_for_initialSegments :
@@ -488,6 +518,8 @@ theorem no_propertyT_contraction_for_initialSegments
 #print axioms discharge
 #print axioms propertyT_gives_all_boundary_charged
 #print axioms discharge_from_propertyT
+#print axioms polynomial_provisions
+#print axioms polynomial_floor
 #print axioms no_witness_for_initialSegments
 #print axioms no_propertyT_contraction_for_initialSegments
 
