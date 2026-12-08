@@ -66,3 +66,9 @@
 \contentsline {paragraph}{Theorem 22 (\texttt {bare\_rejection\_coexists\_with\_a\_false\_claim}).}{30}{section*.42}%
 \contentsline {paragraph}{Theorem 24 (\texttt {one\_standard\_both\_sides}).}{30}{section*.43}%
 \contentsline {paragraph}{Application to the present proof.}{30}{section*.44}%
+\contentsline {paragraph}{R0 (No unreceipted load-bearing edge).}{30}{section*.46}%
+\contentsline {paragraph}{Theorem 1 (Double-Edged Receipt Theorem).}{31}{section*.47}%
+\contentsline {paragraph}{Corollary 1 (Skepticism is not a negative receipt).}{31}{section*.48}%
+\contentsline {paragraph}{Corollary 2 (No downstream laundering).}{31}{section*.49}%
+\contentsline {paragraph}{The compact statement.}{31}{section*.50}%
+\contentsline {paragraph}{Application to the present proof.}{31}{section*.51}%
