@@ -60,3 +60,9 @@
 \contentsline {paragraph}{Application to the present proof.}{29}{section*.35}%
 \contentsline {paragraph}{The refinement order (Theorems O--P$'$, \cite {Semita2026g}).}{29}{section*.36}%
 \contentsline {paragraph}{Metalevel discipline (\cite {Semita2026g}, \S 12).}{30}{section*.37}%
+\contentsline {paragraph}{Theorem 10 (\texttt {not\_peer\_of\_bare\_rejection}).}{30}{section*.39}%
+\contentsline {paragraph}{Theorem 12 (\texttt {bare\_rejection\_refutes\_nothing}).}{30}{section*.40}%
+\contentsline {paragraph}{Theorem 21 (\texttt {defective\_rejection\_does\_not\_establish\_validity}).}{30}{section*.41}%
+\contentsline {paragraph}{Theorem 22 (\texttt {bare\_rejection\_coexists\_with\_a\_false\_claim}).}{30}{section*.42}%
+\contentsline {paragraph}{Theorem 24 (\texttt {one\_standard\_both\_sides}).}{30}{section*.43}%
+\contentsline {paragraph}{Application to the present proof.}{30}{section*.44}%

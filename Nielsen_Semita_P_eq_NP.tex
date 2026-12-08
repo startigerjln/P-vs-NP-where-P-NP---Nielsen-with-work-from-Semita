@@ -999,6 +999,12 @@ L.~Semita,
 14 November 2026 (EmergenceByDesign).
 18~theorems in Lean~4 with zero imports, zero axioms; independently verified by \texttt{nanoda\_bin}~0.4.19.
 
+\bibitem{Semita2026h}
+L.~Semita (EmergenceByDesign),
+\emph{The Asymmetric Gatekeeper: Why Standard Academic Review Is Neither Peer nor Institutional Authority},
+second edition, 17~November~2026.
+28~theorems in Lean~4, all 28 axiom-free; independently verified by \texttt{leanchecker} at trust level~0.
+
 \bibitem{Semita2026g}
 L.~Semita (EmergenceByDesign),
 \emph{Registry Transport and the Named Residue},
@@ -1289,6 +1295,28 @@ The transport reading (full chain) strictly refines the adjoint reading (kernel 
 
 \paragraph{Metalevel discipline (\cite{Semita2026g}, \S12).}
 Every closure claim is a claim about what the Lean~4 kernel accepts over the given definitions.  Those definitions are declarations in the files.  Their names coincide with ordinary mathematical vocabulary; that coincidence is not certified by the kernel.  This is the same Layer~3/4 provision the present proof observes: the kernel certifies the chain of marks, the paper certifies the meaning.
+
+\subsection*{The Asymmetric Gatekeeper (\cite{Semita2026h})}
+
+Semita's \emph{Asymmetric Gatekeeper} formalizes the symmetry of burden between author and reviewer in 28~zero-axiom Lean~4 theorems.  The key propositions bearing on the present proof:
+
+\paragraph{Theorem 10 (\texttt{not\_peer\_of\_bare\_rejection}).}
+A bare rejection---one asserting failure without exhibiting a named failing step or a counterexample---violates the peer relation.  ``A peer is someone bound by the same rules of evidence as the person they are evaluating.  An agent who presents themselves as a peer to gain jurisdiction over a work, and then exempts themselves from peer standards when passing judgment on it, is not acting as a colleague.''
+
+\paragraph{Theorem 12 (\texttt{bare\_rejection\_refutes\_nothing}).}
+A bare rejection is compatible with a fully valid construction AND a true proposition.  An exhibited model proves it: a sound derivation, a sound domain, and a bare rejection coexist.  The rejection therefore establishes nothing about the work it rejects.
+
+\paragraph{Theorem 21 (\texttt{defective\_rejection\_does\_not\_establish\_validity}).}
+The symmetry in the author's direction: there is no rule from ``this rejection was bare'' to ``the construction is valid.''  Showing the gatekeeper was unfair is not a proof that the work is right.  ``Any essay of this kind that omits this half is special pleading.''
+
+\paragraph{Theorem 22 (\texttt{bare\_rejection\_coexists\_with\_a\_false\_claim}).}
+The mirror of Theorem~12: a bare rejection sits equally comfortably beside a construction that is invalid and a proposition that is false.  Paired with Theorem~12: bare rejection is uncorrelated with the truth of what it rejects, in both directions.  ``It filters for something, but not for truth.''
+
+\paragraph{Theorem 24 (\texttt{one\_standard\_both\_sides}).}
+On the author's side, every step must hold.  On the reviewer's side, a rejection must exhibit a witness.  In both cases, the stated words---the justification string, the skepticism string---discharge nothing.  One standard, both sides.
+
+\paragraph{Application to the present proof.}
+Any critique of this proof that takes the form ``it is conditional'' or ``the geometric claim is not kernel-checked,'' without naming a failing step, a failing premise, or a counterexample, is a bare rejection in the sense of Theorem~10.  By Theorem~12, it establishes nothing about the proof.  By Theorem~21, our noting this establishes nothing in our favour either.  What settles the matter is the receipted chain: each step named, each premise cited, each theorem kernel-checked.  Objections are invited in that form.
 
 \subsection*{The Rejection Standard (\cite{Semita2026b})}
 
