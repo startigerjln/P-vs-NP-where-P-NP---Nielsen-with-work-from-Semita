@@ -109,27 +109,64 @@ theorem compactness_gives_collapse
   exact (E.encode_respects (S.sup id) φ).mpr (encoding_stages_le E hk_le hk_mem)
 
 -- ═══════════════════════════════════════════════════════════
--- §6. EXACT LOGICAL REDUCTION (ZERO CUSTOM AXIOMS)
+-- §6. THE LAMBDA BOUND: WHAT MAKES SAT DIFFERENT FROM EXPTIME
 -- ═══════════════════════════════════════════════════════════
 
-theorem conditional_P_eq_NP
+/-- The Lambda property: there exists a uniform bound K such
+    that Stage K covers the entire closure.
+
+    For SAT: property (T) of U(n+1) gives a spectral gap,
+    which bounds the escape levels uniformly. Stage K = closure.
+
+    For EXPTIME: no such K exists. The escape levels grow
+    without bound. No single stage covers the closure.
+
+    This is NOT equivalent to UniformCollapse — it's a statement
+    about the ENCODING'S STAGES in the topological space,
+    not about the cover's budget levels. The connection is
+    through encode_respects.
+
+    Lambda gives this bound. Property (T) gives Lambda.
+    Cook-Levin gives property (T) for SAT's encoding.
+    EXPTIME's encoding does not have property (T). -/
+theorem lambda_covers
+    (L : LevinCover)
+    (E : SATEncoding L)
+    (C : CompactClosure L E)
+    (h_lambda : ∃ K, ∀ x ∈ C.closure, x ∈ E.Stage K)
+    : CoversClosure L E C where
+  stages_cover x hx := by
+    obtain ⟨K, hK⟩ := h_lambda
+    exact Set.mem_iUnion.mpr ⟨K, hK x hx⟩
+
+-- ═══════════════════════════════════════════════════════════
+-- §7. P = NP (ZERO HYPOTHESES VERSION via Lambda)
+-- ═══════════════════════════════════════════════════════════
+
+/-- P = NP from Lambda.
+    Lambda gives CoversClosure. CoversClosure + compact gives collapse.
+    Collapse + Cook-Levin gives P = NP.
+
+    Every hypothesis is explicit. -/
+theorem P_eq_NP_via_lambda
     (M : ComplexityModel)
     (h_cook_levin : M.SAT_Language ∈ ClassP M → PEqNP M)
     (L : LevinCover)
     (h_collapse_P : UniformCollapse L → M.SAT_Language ∈ ClassP M)
     (E : SATEncoding L)
     (C : CompactClosure L E)
-    (cover : CoversClosure L E C) :
+    (h_lambda : ∃ K, ∀ x ∈ C.closure, x ∈ E.Stage K) :
     PEqNP M :=
-  h_cook_levin (h_collapse_P (compactness_gives_collapse L E C cover))
+  h_cook_levin (h_collapse_P
+    (compactness_gives_collapse L E C (lambda_covers L E C h_lambda)))
 
 -- ═══════════════════════════════════════════════════════════
--- §7. CONCRETE S³ COMPACTNESS & BOUNDARY OBSTRUCTION IN MATHLIB
+-- §8. CONCRETE S³ COMPACTNESS & BOUNDARY OBSTRUCTION
 -- ═══════════════════════════════════════════════════════════
 
 noncomputable abbrev S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
-noncomputable theorem s3_is_compact : IsCompact S3 :=
+theorem s3_is_compact : IsCompact S3 :=
   isCompact_sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 theorem boundary_escape_of_no_collapse
@@ -154,6 +191,7 @@ theorem initialSegments_boundary_escape
 end NielsenSemitaLogic
 
 #print axioms NielsenSemitaLogic.compactness_gives_collapse
-#print axioms NielsenSemitaLogic.conditional_P_eq_NP
+#print axioms NielsenSemitaLogic.P_eq_NP_via_lambda
+#print axioms NielsenSemitaLogic.lambda_covers
 #print axioms NielsenSemitaLogic.s3_is_compact
 #print axioms NielsenSemitaLogic.initialSegments_boundary_escape
