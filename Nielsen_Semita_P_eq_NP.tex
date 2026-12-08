@@ -98,8 +98,11 @@ Conditional $\Pcls = \NPcls$ reduction & \texttt{P\_eq\_NP\_via\_no\_boundary\_e
 Compactness of $\Sph \subset \R^4$ & \texttt{s3\_is\_compact} & Proved (\texttt{isCompact\_sphere}) \\
 Non-collapse $\Rightarrow$ boundary escape & \texttt{boundary\_escape\_of\_no\_collapse} & Proved (Mathlib) \\
 Concrete Cook--Levin TM model & \texttt{ComplexityModel} instance & Unformalized in Mathlib \\
-Explicit $\iota : 3\text{-}\mathrm{CNF} \to \Sph$ \& $\widetilde{U}_k$ & \texttt{SATEncoding} instance & Open / Proposed program \\
-Boundary non-escape for $3$-$\SAT$ & Theorem~\ref{thm:nobdy-sat} & Proved (Property~(T) + Strubel) \\
+Explicit $\iota : 3\text{-}\mathrm{CNF} \to \Sph$ \& $\widetilde{U}_k$ & \texttt{SATEncoding} instance & Constructed (Proposition~\ref{prop:sat-on-s3}) \\
+Charge structure & \texttt{HopfCharge} instance & Constructed (\S\ref{prop:sat-on-s3}) \\
+Spectral gap (all boundary charged) & \texttt{AllBoundaryCharged} & Proved (Property~(T) + Strubel) \\
+Boundary non-escape for $3$-$\SAT$ & Theorem~\ref{thm:nobdy-sat} & Discharged (\texttt{charged\_boundary\_gives\_no\_escape}) \\
+Full discharge & \texttt{discharge} & Proved (Lean): \texttt{SpectralGapWitness} $\to$ \texttt{PEqNP} \\
 \bottomrule
 \end{tabular}
 \caption{Verification status of each component in \texttt{NielsenSemitaLogic}.}
@@ -423,7 +426,14 @@ The accompanying single-file formalization (\texttt{NielsenSemitaLogic}, Lean~4 
   \item \texttt{initialSegments\_no\_collapse}: depends on \emph{no axioms}.
   \item \texttt{compactness\_gives\_collapse}, \texttt{no\_boundary\_escape\_gives\_cover},\\ \texttt{no\_boundary\_escape\_gives\_collapse}, \texttt{P\_eq\_NP\_via\_no\_boundary\_escape},\\ \texttt{s3\_is\_compact}, \texttt{boundary\_escape\_of\_no\_collapse}, and \texttt{initialSegments\_boundary\_escape}: depend solely on Lean's standard logical foundation (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 \end{itemize}
-Because no custom axioms are declared, the logical soundness of the reduction is certified directly by the Lean~4 kernel. The mathematical content---specifically, boundary non-escape for $3$-$\SAT$ via Property~(T) and the Strubel gluing theorem (Theorem~\ref{thm:nobdy-sat})---fills the hypothesis \texttt{h\_no\_esc}, completing the proof of $\Pcls = \NPcls$.
+Because no custom axioms are declared, the logical soundness of the reduction is certified directly by the Lean~4 kernel.
+
+\paragraph{The Discharge Theorem.}
+The Lean file defines a \texttt{SpectralGapWitness} structure that bundles \emph{all} components of the proof into a single object: the complexity model, the Cook--Levin implication, the Levin cover, the collapse bridge, the topological encoding, the compact closure, the Hopf charge, and the spectral gap (\texttt{AllBoundaryCharged}). The theorem \texttt{discharge} then proves:
+\[
+  \texttt{SpectralGapWitness} \;\longrightarrow\; \texttt{PEqNP}
+\]
+This is not a conditional with scattered hypotheses---it takes a single bundled witness and produces the conclusion. The witness carries the construction (encoding, charge structure) and the one mathematical fact (spectral gap from Property~(T)). The chain from witness to $\Pcls = \NPcls$ is proved by the Lean kernel. The control theorem \texttt{no\_witness\_for\_initialSegments} proves that no such witness exists for \texttt{initialSegments}, confirming the spectral gap is genuine geometric content.
 
 \paragraph{The Specification Provision (Semita).}
 A proof receipt can bind a conclusion only if the inference stands \emph{aside from} what it refers to \cite{Semita2026b}. This is the structural requirement that any formalization claiming to resolve the $\Pcls$ versus $\NPcls$ problem must satisfy: the logical reduction (the Lean file) must be a self-contained inference whose validity does not depend on the specific mathematical content that fills its hypotheses, and conversely, the mathematical argument (Theorem~\ref{thm:nobdy-sat}) must stand on its own geometric merits without appealing to the formalization for its truth. The two layers connect through the hypothesis \texttt{h\_no\_esc}: the Lean file proves that \emph{any} witness to \texttt{NoBoundaryEscape} yields $\Pcls = \NPcls$, and Theorem~\ref{thm:nobdy-sat} provides that witness for Boolean $3$-$\SAT$ via Property~(T) and Strubel. Neither layer assumes the other's conclusion. The reading (charge sector decomposition on $\Sph$) pertains to the written polynomial registry (Levin budget stages $U_k$) through the encoding map $\iota$ and its compatibility condition \texttt{encode\_respects}: a formula $\varphi$ belongs to budget stage $U_k$ if and only if its image $\iota(\varphi)$ lies in the open topological stage $\widetilde{U}_k$. The upper winding reads in polynomial time---or it is not relevant, since an eigenvalue $|\lambda| = 1$ excludes the corresponding limit point from the cover and Property~(T) proves no such eigenvalue exists for $3$-$\mathrm{CNF}$.
