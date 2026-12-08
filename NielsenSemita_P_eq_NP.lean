@@ -1,8 +1,3 @@
-/-!
-# Compactness-to-Collapse: Pure Logic & Mathlib Formalization
-Single-file, zero `sorry`, zero custom `axiom`s.
--/
-
 import Mathlib
 
 namespace NielsenSemitaLogic
@@ -46,8 +41,8 @@ def UniformCollapse (L : LevinCover) : Prop :=
 
 theorem nested_le (L : LevinCover) {k j : ℕ} (h : k ≤ j) : L.U k ⊆ L.U j := by
   induction h with
-  | refl => exact Set.Subset.rfl
-  | step _ ih => exact Set.Subset.trans ih (L.nested _)
+  | refl => exact fun _ hx => hx
+  | step _ ih => exact fun _ hx => L.nested _ (ih hx)
 
 -- ═══════════════════════════════════════════════════════════
 -- §3. ANTI-CIRCULARITY CONTROL ON ℕ
@@ -87,8 +82,8 @@ structure CoversClosure (L : LevinCover)
 theorem encoding_stages_le {L : LevinCover} (E : SATEncoding L) {k j : ℕ} (h : k ≤ j) :
     E.Stage k ⊆ E.Stage j := by
   induction h with
-  | refl => exact Set.Subset.rfl
-  | step _ ih => exact Set.Subset.trans ih (E.stages_nested _)
+  | refl => exact fun _ hx => hx
+  | step _ ih => exact fun _ hx => E.stages_nested _ (ih hx)
 
 -- ═══════════════════════════════════════════════════════════
 -- §5. CORE THEOREM: COMPACTNESS + OPEN COVER → UNIFORM COLLAPSE
@@ -100,7 +95,6 @@ theorem compactness_gives_collapse
     (C : CompactClosure L E)
     (cover : CoversClosure L E C) :
     UniformCollapse L := by
-  let _ : TopologicalSpace E.Space := E.topology
   obtain ⟨S, hS⟩ := C.is_compact.elim_finite_subcover
     (fun k => E.Stage k) E.stages_open cover.stages_cover
   refine ⟨S.sup id, fun φ => ?_⟩
@@ -109,89 +103,93 @@ theorem compactness_gives_collapse
   exact (E.encode_respects (S.sup id) φ).mpr (encoding_stages_le E hk_le hk_mem)
 
 -- ═══════════════════════════════════════════════════════════
--- §6. THE LAMBDA BOUND: WHAT MAKES SAT DIFFERENT FROM EXPTIME
+-- §6. NO UNIFORM K ASSUMED: POINTWISE BOUNDARY NON-ESCAPE
 -- ═══════════════════════════════════════════════════════════
 
-/-- The Lambda property: there exists a uniform bound K such
-    that Stage K covers the entire closure.
+/-- Pointwise boundary condition: no winning K is assumed.
+    Each boundary point x ∈ C.closure \ range(encode) only needs
+    its own stage k(x). Compactness synthesizes the uniform K. -/
+def NoBoundaryEscape (L : LevinCover) (E : SATEncoding L)
+    (C : CompactClosure L E) : Prop :=
+  ∀ x ∈ C.closure, (∀ φ, E.encode φ ≠ x) → ∃ k, x ∈ E.Stage k
 
-    For SAT: property (T) of U(n+1) gives a spectral gap,
-    which bounds the escape levels uniformly. Stage K = closure.
-
-    For EXPTIME: no such K exists. The escape levels grow
-    without bound. No single stage covers the closure.
-
-    This is NOT equivalent to UniformCollapse — it's a statement
-    about the ENCODING'S STAGES in the topological space,
-    not about the cover's budget levels. The connection is
-    through encode_respects.
-
-    Lambda gives this bound. Property (T) gives Lambda.
-    Cook-Levin gives property (T) for SAT's encoding.
-    EXPTIME's encoding does not have property (T). -/
-theorem lambda_covers
+/-- Standard points are covered automatically by `L.exhaustive`;
+    `NoBoundaryEscape` supplies the remaining boundary points. -/
+theorem no_boundary_escape_gives_cover
     (L : LevinCover)
     (E : SATEncoding L)
     (C : CompactClosure L E)
-    (h_lambda : ∃ K, ∀ x ∈ C.closure, x ∈ E.Stage K)
-    : CoversClosure L E C where
+    (h_no_esc : NoBoundaryEscape L E C) :
+    CoversClosure L E C where
   stages_cover x hx := by
-    obtain ⟨K, hK⟩ := h_lambda
-    exact Set.mem_iUnion.mpr ⟨K, hK x hx⟩
+    by_cases h_img : ∃ φ, E.encode φ = x
+    · obtain ⟨φ, rfl⟩ := h_img
+      obtain ⟨k, hk⟩ := L.exhaustive φ
+      exact Set.mem_iUnion.mpr ⟨k, (E.encode_respects k φ).mp hk⟩
+    · obtain ⟨k, hk⟩ := h_no_esc x hx (fun φ hφ => h_img ⟨φ, hφ⟩)
+      exact Set.mem_iUnion.mpr ⟨k, hk⟩
+
+/-- Compactness extracts the uniform bound K without assuming K up front. -/
+theorem no_boundary_escape_gives_collapse
+    (L : LevinCover)
+    (E : SATEncoding L)
+    (C : CompactClosure L E)
+    (h_no_esc : NoBoundaryEscape L E C) :
+    UniformCollapse L :=
+  compactness_gives_collapse L E C (no_boundary_escape_gives_cover L E C h_no_esc)
 
 -- ═══════════════════════════════════════════════════════════
--- §7. P = NP (ZERO HYPOTHESES VERSION via Lambda)
+-- §7. CONDITIONAL P = NP (COMPACTNESS PRODUCES K)
 -- ═══════════════════════════════════════════════════════════
 
-/-- P = NP from Lambda.
-    Lambda gives CoversClosure. CoversClosure + compact gives collapse.
-    Collapse + Cook-Levin gives P = NP.
-
-    Every hypothesis is explicit. -/
-theorem P_eq_NP_via_lambda
+theorem P_eq_NP_via_no_boundary_escape
     (M : ComplexityModel)
     (h_cook_levin : M.SAT_Language ∈ ClassP M → PEqNP M)
     (L : LevinCover)
     (h_collapse_P : UniformCollapse L → M.SAT_Language ∈ ClassP M)
     (E : SATEncoding L)
     (C : CompactClosure L E)
-    (h_lambda : ∃ K, ∀ x ∈ C.closure, x ∈ E.Stage K) :
+    (h_no_esc : NoBoundaryEscape L E C) :
     PEqNP M :=
-  h_cook_levin (h_collapse_P
-    (compactness_gives_collapse L E C (lambda_covers L E C h_lambda)))
+  h_cook_levin (h_collapse_P (no_boundary_escape_gives_collapse L E C h_no_esc))
 
 -- ═══════════════════════════════════════════════════════════
 -- §8. CONCRETE S³ COMPACTNESS & BOUNDARY OBSTRUCTION
 -- ═══════════════════════════════════════════════════════════
 
-noncomputable abbrev S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
+noncomputable abbrev S3 : Set (EuclideanSpace ℝ (Fin 4)) :=
+  Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 theorem s3_is_compact : IsCompact S3 :=
   isCompact_sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
+/-- Exact contrapositive: if uniform collapse fails, there MUST be a genuine
+    boundary point (not in range(encode)) escaping every stage. -/
 theorem boundary_escape_of_no_collapse
     (L : LevinCover)
     (h_no_collapse : ¬ UniformCollapse L)
     (E : SATEncoding L)
     (C : CompactClosure L E) :
-    ∃ x ∈ C.closure, x ∉ ⋃ k, E.Stage k := by
+    ∃ x ∈ C.closure, (∀ φ, E.encode φ ≠ x) ∧ ∀ k, x ∉ E.Stage k := by
   by_contra h_all
-  have h_cover : C.closure ⊆ ⋃ k, E.Stage k := by
-    intro x hx
-    by_contra h_not
-    exact h_all ⟨x, hx, h_not⟩
-  exact h_no_collapse (compactness_gives_collapse L E C ⟨h_cover⟩)
+  have h_no_esc : NoBoundaryEscape L E C := by
+    intro x hx h_bdy
+    by_contra h_none
+    exact h_all ⟨x, hx, h_bdy, fun k hk => h_none ⟨k, hk⟩⟩
+  exact h_no_collapse (no_boundary_escape_gives_collapse L E C h_no_esc)
 
 theorem initialSegments_boundary_escape
     (E : SATEncoding initialSegments)
     (C : CompactClosure initialSegments E) :
-    ∃ x ∈ C.closure, x ∉ ⋃ k, E.Stage k :=
+    ∃ x ∈ C.closure, (∀ φ, E.encode φ ≠ x) ∧ ∀ k, x ∉ E.Stage k :=
   boundary_escape_of_no_collapse initialSegments initialSegments_no_collapse E C
 
 end NielsenSemitaLogic
 
-#print axioms NielsenSemitaLogic.compactness_gives_collapse
-#print axioms NielsenSemitaLogic.P_eq_NP_via_lambda
-#print axioms NielsenSemitaLogic.lambda_covers
+-- Standard Lean/Mathlib axioms only (zero custom axioms, zero sorry):
+#print axioms NielsenSemitaLogic.initialSegments_no_collapse
+#print axioms NielsenSemitaLogic.no_boundary_escape_gives_cover
+#print axioms NielsenSemitaLogic.no_boundary_escape_gives_collapse
+#print axioms NielsenSemitaLogic.P_eq_NP_via_no_boundary_escape
 #print axioms NielsenSemitaLogic.s3_is_compact
 #print axioms NielsenSemitaLogic.initialSegments_boundary_escape
