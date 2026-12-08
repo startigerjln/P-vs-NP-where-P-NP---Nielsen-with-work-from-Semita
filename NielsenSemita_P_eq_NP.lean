@@ -608,7 +608,7 @@ theorem propertyT_forces_contraction {X : Type} {L : LevinCover X}
   obtain ⟨ρ, h_no_inv, h_almost⟩ := conn.boundary_almost_invariant x hxF hne h
   obtain ⟨v, hv_ne, hv_disp⟩ := h_almost Q ε hε
   obtain ⟨g, hgQ, hg_gap⟩ := @hgap conn.HilbertSpace conn.nacg conn.ns ρ h_no_inv v hv_ne
-  exact not_lt_of_le hg_gap (hv_disp g hgQ)
+  linarith [hv_disp g hgQ]
 
 /-- Build a SpectralGapWitness from Property (T) and the spectral connection.
     Property (T) is genuinely invoked via `propertyT_forces_contraction`. -/
