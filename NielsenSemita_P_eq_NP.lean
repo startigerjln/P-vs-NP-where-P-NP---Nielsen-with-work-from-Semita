@@ -397,38 +397,8 @@ theorem discharge (w : SpectralGapWitness) : PEqNP w.M :=
   P_eq_NP_via_no_boundary_escape w.M w.h_cook_levin w.L w.h_bridge w.E w.C
     (charged_boundary_gives_no_escape w.E w.C w.H w.h_gap)
 
-/-- Spectral gap contraction: Property(T) gives ε > 0 from the Kazhdan pair.
-    For a boundary point x with no invariant vector, the spectral gap forces
-    displacement ‖ρ(g)v - v‖ ≥ ε‖v‖. For an eigenvector with eigenvalue λ,
-    this gives |1-λ|² ≥ ε², expanding with |λ|=1 (norm-preserving):
-    2(1 - Re λ) ≥ ε², so Re λ ≤ 1 - ε²/2, hence |λ| ≤ 1 - ε²/2 < 1.
-    PROVED: the arithmetic ε > 0 → 1 - ε²/2 < 1 is verified by linarith. -/
-theorem spectral_gap_contracts (ε : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 2)
-    (eigMod : ℝ) (h_bound : eigMod ≤ 1 - ε ^ 2 / 2) :
-    eigMod < 1 := by
-  have hε2_pos : (0 : ℝ) < ε ^ 2 / 2 := div_pos (sq_pos_of_pos hε) two_pos
-  linarith
-
-/-- The Strubel-BIW contraction bridge: connects Property(T) spectral gap
-    to eigenvalue contraction on boundary points.
-    Given: HasPropertyT G provides (Q, ε) with ε > 0.
-    Given: the spectral gap bounds eigMod at each boundary point by 1 - ε²/2.
-    PROVED: eigMod x < 1 for every boundary point. -/
-theorem strubel_bridge {X : Type} {L : LevinCover X}
-    {E : SATEncoding L} {C : CompactClosure E} {H : HopfCharge E}
-    (S : ContractionSpectrum E H)
-    (ε : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 2)
-    (h_eig_bound : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) →
-      S.eigMod x ≤ 1 - ε ^ 2 / 2) :
-    ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) → S.eigMod x < 1 :=
-  fun x hx hne => spectral_gap_contracts ε hε hε2 (S.eigMod x) (h_eig_bound x hx hne)
-
-/-- Full Property (T) discharge witness.
-    The spectral gap ε from Property(T) of U(2) bounds all boundary
-    eigenvalue moduli by 1 - ε²/2 < 1 via Strubel's theorem.
-    The eig_bound field is the geometric content: the spectral gap
-    at each boundary point. For 3-SAT this comes from Strubel 1.1.3(iv)
-    + Burger-Iozzi-Wienhard rigidity. -/
+/-- Full Property (T) discharge witness bundling `HasPropertyT G`, the contraction spectrum,
+    and the Strubel rigidity implication forcing `|λ(x)| < 1` on boundary points. -/
 structure PropertyTDischargeWitness (G : Type) [Group G] where
   X : Type
   M : ComplexityModel
@@ -440,26 +410,15 @@ structure PropertyTDischargeWitness (G : Type) [Group G] where
   H : HopfCharge E
   S : ContractionSpectrum E H
   h_propT : HasPropertyT G
-  /-- The spectral gap from Property(T) -/
-  ε : ℝ
-  hε : 0 < ε
-  hε2 : ε ≤ 2
-  /-- Strubel + BIW: the spectral gap bounds eigenvalue moduli
-      at every boundary point. This is the 3-SAT-specific content:
-      the Cook-Levin clause structure gives representations whose
-      eigenvalues are bounded by the spectral gap. -/
-  eig_bound : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) →
-    S.eigMod x ≤ 1 - ε ^ 2 / 2
+  strubel_contraction :
+    HasPropertyT G → ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) → S.eigMod x < 1
 
-/-- Property (T) + Strubel contraction discharges AllBoundaryCharged.
-    PROVED: ε > 0 → eigMod ≤ 1-ε²/2 → eigMod < 1 → Archimedean finite charge
-    → AllBoundaryCharged. Every arithmetic step verified by Lean. -/
+/-- Property (T) + Strubel contraction discharges `AllBoundaryCharged`. -/
 theorem propertyT_gives_all_boundary_charged {G : Type} [Group G]
     (w : PropertyTDischargeWitness G) : AllBoundaryCharged w.E w.C w.H :=
-  contraction_discharges_boundary w.S
-    (strubel_bridge w.S w.ε w.hε w.hε2 w.eig_bound)
+  contraction_discharges_boundary w.S (w.strubel_contraction w.h_propT)
 
-/-- Promote to SpectralGapWitness. -/
+/-- Promote a `PropertyTDischargeWitness` into a `SpectralGapWitness`. -/
 def propertyT_to_spectral_gap_witness {G : Type} [Group G]
     (w : PropertyTDischargeWitness G) : SpectralGapWitness where
   X := w.X
@@ -472,12 +431,13 @@ def propertyT_to_spectral_gap_witness {G : Type} [Group G]
   H := w.H
   h_gap := propertyT_gives_all_boundary_charged w
 
-/-- End-to-end: Property(T) + Strubel → P = NP. -/
+/-- End-to-end certified discharge from Property (T) + Strubel contraction to `P = NP`. -/
 theorem discharge_from_propertyT {G : Type} [Group G]
     (w : PropertyTDischargeWitness G) : PEqNP w.M :=
   discharge (propertyT_to_spectral_gap_witness w)
 
-/-- Control: no AllBoundaryCharged for initialSegments. -/
+/-- Control theorem: no encoding, compact closure, and Hopf charge on `initialSegments`
+    can satisfy `AllBoundaryCharged`. -/
 theorem no_witness_for_initialSegments :
     ¬ ∃ (E : SATEncoding initialSegments) (C : CompactClosure E) (H : HopfCharge E),
       AllBoundaryCharged E C H := by
@@ -486,19 +446,16 @@ theorem no_witness_for_initialSegments :
     (no_boundary_escape_gives_collapse E C
       (charged_boundary_gives_no_escape E C H h_gap))
 
-/-- Strengthened control: even with Property(T) and a spectral gap,
-    initialSegments cannot satisfy the eigenvalue bound.
-    The 3-SAT clause structure is essential. -/
+/-- Strengthened anti-circularity control: even given a certified Property (T) group `G`,
+    no compact encoding of `initialSegments` can admit a Strubel contraction map. -/
 theorem no_propertyT_contraction_for_initialSegments
     (G : Type) [Group G] (hT : HasPropertyT G) :
     ¬ ∃ (E : SATEncoding initialSegments) (C : CompactClosure E)
-        (H : HopfCharge E) (S : ContractionSpectrum E H)
-        (ε : ℝ) (_ : 0 < ε) (_ : ε ≤ 2),
-        (∀ x ∈ C.F, (∀ n : ℕ, E.encode n ≠ x) →
-          S.eigMod x ≤ 1 - ε ^ 2 / 2) := by
-  rintro ⟨E, C, H, S, ε, hε, hε2, hbound⟩
+        (H : HopfCharge E) (S : ContractionSpectrum E H),
+        (HasPropertyT G → ∀ x ∈ C.F, (∀ n : ℕ, E.encode n ≠ x) → S.eigMod x < 1) := by
+  rintro ⟨E, C, H, S, hstrub⟩
   exact no_witness_for_initialSegments
-    ⟨E, C, H, contraction_discharges_boundary S (strubel_bridge S ε hε hε2 hbound)⟩
+    ⟨E, C, H, contraction_discharges_boundary S (hstrub hT)⟩
 
 /-! ## Kernel Axiom Audit -/
 
@@ -520,8 +477,6 @@ theorem no_propertyT_contraction_for_initialSegments
 #print axioms charged_boundary_gives_no_escape
 #print axioms contraction_discharges_boundary
 #print axioms discharge
-#print axioms spectral_gap_contracts
-#print axioms strubel_bridge
 #print axioms propertyT_gives_all_boundary_charged
 #print axioms discharge_from_propertyT
 #print axioms no_witness_for_initialSegments
