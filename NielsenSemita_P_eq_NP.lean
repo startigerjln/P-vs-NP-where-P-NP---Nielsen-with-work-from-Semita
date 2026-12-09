@@ -1140,10 +1140,7 @@ theorem niven_theorem : NivenHypothesis := by
     rw [show (algebraMap ℚ ℝ) (2 * r) = 2 * Real.cos α from hu.symm] at hcompat
     rw [heval] at hcompat
     -- hcompat : (algebraMap ℚ ℝ) (aeval (2*r) (chebyP q)) = 2
-    -- Since algebraMap ℚ ℝ is Rat.cast which is injective:
-    have : ((Polynomial.aeval (2 * r) (chebyP q) : ℚ) : ℝ) = ((2 : ℚ) : ℝ) := by
-      convert hcompat using 1 <;> simp [algebraMap]
-    exact_mod_cast this
+    exact Rat.cast_injective hcompat
   -- Step 5: 2r is a root of chebyP q - C 2
   have hroot : Polynomial.aeval (2 * r : ℚ) (chebyP q - Polynomial.C 2) = 0 := by
     rw [map_sub, Polynomial.aeval_C, heval_q]
@@ -1176,8 +1173,11 @@ theorem niven_theorem : NivenHypothesis := by
     have hkr : |(k : ℝ)| ≤ 2 := by
       rw [hk_eq, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
       linarith [mul_le_mul_of_nonneg_left hcos_bound (by norm_num : (0 : ℝ) ≤ 2)]
-    have hk_abs : |k| ≤ 2 := by
-      have : ((|k| : ℤ) : ℝ) ≤ 2 := by rw [Int.cast_abs]; exact hkr
+    have hlo : (-2 : ℤ) ≤ k := by
+      have : (-2 : ℝ) ≤ (k : ℝ) := by linarith [neg_abs_le (k : ℝ)]
+      exact_mod_cast this
+    have hhi : k ≤ 2 := by
+      have : (k : ℝ) ≤ 2 := by linarith [le_abs_self (k : ℝ)]
       exact_mod_cast this
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; omega
   -- Step 9: k ∈ {-2, -1, 0, 1, 2} → cos α ∈ {-1, -1/2, 0, 1/2, 1}
