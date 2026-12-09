@@ -6,6 +6,8 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
 \usepackage{hyperref}
 \usepackage{listings}
 \lstset{
@@ -917,6 +919,101 @@ Compactness transforms the quantifier reversal---turning Levin's pointwise searc
 In this proof, all polynomials and monomials are clean: they are disregarded as meaningful consideration. The polynomial bound $K$ is not the content of the argument---it is the \emph{floor} \cite{Semita2026b}. It is an adopted unit of cost (Cobham--Edmonds), and what the proof delivers is not a specific polynomial but the \emph{existence} of a finite stage $K$ at which all formulas are captured. That existence is extracted by compactness from the geometric structure of the encoding, not by constructing or analyzing any particular polynomial. The content of the proof lies above the floor: in the Hopf charge bundle, in Property~(T), in the spectral gap that forces contracting eigenvalues, and in the topological fact that a compact space cannot be covered by an infinite nested family without a finite subcover. The polynomial falls out at the end as a consequence. It is the receipt, not the mechanism.
 
 As machine-checked in Lean~4, uniform collapse fails if and only if every compact encoding admits a genuine non-image boundary point escaping all open budget stages; conversely, pointwise boundary non-escape synthesizes the uniform bound $K$ automatically via finite-subcover extraction without presupposing $K$. The Lean theorem \texttt{StandardTM\_compact\_discharge} has return type \texttt{PEqNP StandardTMModel}---this IS $\Pcls = \NPcls$, deduced from Cook--Levin, Levin's bridge, and the geometric witnesses, with zero \texttt{sorry} and zero custom axioms (only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).  Theorem~\ref{thm:bridge} establishes $|\lambda(x)| = 0 < 1$ at every irrational-holonomy boundary point from the Peter--Weyl theorem and irrational holonomy (Niven's theorem, proved from scratch in Lean via Chebyshev polynomials), discharging \texttt{NoBoundaryEscape} for Boolean $3$-$\SAT$.  Rational-holonomy boundary points are covered by the density and openness of the irrational-holonomy set.  Together, the Lean-certified deduction and the paper's geometric construction resolve $\Pcls = \NPcls$ with an explicit polynomial bound.  The Lambda Principle (Semita) provides the structural filter distinguishing $\SAT$ from $\EXPTIME$-complete languages and oracle-relativized circuits.
+
+\begin{figure}[h]
+\centering
+\definecolor{coralfill}{HTML}{FAECE7}
+\definecolor{coralstroke}{HTML}{993C1D}
+\definecolor{coraltxt}{HTML}{712B13}
+\definecolor{purplefill}{HTML}{EEEDFE}
+\definecolor{purplestroke}{HTML}{534AB7}
+\definecolor{purpletxt}{HTML}{3C3489}
+\definecolor{tealfill}{HTML}{E1F5EE}
+\definecolor{tealstroke}{HTML}{0F6E56}
+\definecolor{tealtxt}{HTML}{085041}
+\definecolor{amberfill}{HTML}{FAEEDA}
+\definecolor{amberstroke}{HTML}{854F0B}
+\definecolor{ambertxt}{HTML}{633806}
+\definecolor{grayfill}{HTML}{F1EFE8}
+\definecolor{graystroke}{HTML}{5F5E5A}
+\definecolor{graytxt}{HTML}{444441}
+\definecolor{leanfill}{HTML}{E6F1FB}
+\definecolor{leanstroke}{HTML}{185FA5}
+\definecolor{leantxt}{HTML}{0C447C}
+\begin{tikzpicture}[
+  node distance=0.5cm,
+  every node/.style={font=\small},
+  mainbox/.style={rectangle, rounded corners=4pt, minimum width=5.5cm, minimum height=0.9cm, align=center, line width=0.5pt},
+  arr/.style={-{Stealth[length=5pt]}, line width=0.8pt, gray!70},
+  bigarr/.style={-{Stealth[length=7pt]}, line width=1.2pt, gray!60},
+  legend/.style={font=\scriptsize},
+]
+% Legend
+\node[legend] at (-3.5, 0.5) {\textcolor{coralstroke}{\rule{6pt}{6pt}} Geometry};
+\node[legend] at (-1.3, 0.5) {\textcolor{purplestroke}{\rule{6pt}{6pt}} Algebra};
+\node[legend] at (1.0, 0.5) {\textcolor{tealstroke}{\rule{6pt}{6pt}} Topology};
+\node[legend] at (3.3, 0.5) {\textcolor{amberstroke}{\rule{6pt}{6pt}} Conclusion};
+
+% Node 1: Boolean 3-SAT
+\node[mainbox, fill=grayfill, draw=graystroke, text=graytxt, minimum width=4cm] (sat) at (0,0) {\textbf{Boolean 3-SAT}};
+
+% Node 2: Hopf encoding
+\node[mainbox, fill=coralfill, draw=coralstroke, below=of sat] (hopf) {\textbf{\textcolor{coraltxt}{Hopf encoding on $\Sph$}}\\[-2pt]{\scriptsize\textcolor{coralstroke}{Clause $\to$ position, rank $\to$ charge}}};
+
+% Node 3: Niven
+\node[mainbox, fill=purplefill, draw=purplestroke, below=of hopf] (niven) {\textbf{\textcolor{purpletxt}{Niven's theorem}}\\[-2pt]{\scriptsize\textcolor{purplestroke}{Irrational holonomy angles}}};
+
+% Node 4: Peter-Weyl
+\node[mainbox, fill=purplefill, draw=purplestroke, below=of niven] (pw) {\textbf{\textcolor{purpletxt}{Peter--Weyl averaging}}\\[-2pt]{\scriptsize\textcolor{purplestroke}{$T_x = 0$ on $\mathcal{H}_{\ge 1}$, eigMod $= 0 < 1$}}};
+
+% Node 5: Boundary coverage
+\node[mainbox, fill=tealfill, draw=tealstroke, below=of pw] (bdy) {\textbf{\textcolor{tealtxt}{Every boundary point covered}}\\[-2pt]{\scriptsize\textcolor{tealstroke}{Archimedean $\to$ charge sectors}}};
+
+% Node 6: Compactness
+\node[mainbox, fill=tealfill, draw=tealstroke, below=of bdy] (compact) {\textbf{\textcolor{tealtxt}{Compactness $\to$ uniform $K$}}\\[-2pt]{\scriptsize\textcolor{tealstroke}{Finite subcover, nesting collapse}}};
+
+% Node 7: P = NP
+\node[mainbox, fill=amberfill, draw=amberstroke, below=0.7cm of compact, minimum width=6.5cm, minimum height=1.2cm, rounded corners=6pt, line width=1.5pt] (pnp) {\textbf{\Large\textcolor{ambertxt}{$\Pcls = \NPcls$}}\\[-1pt]{\scriptsize\textcolor{amberstroke}{\texttt{PEqNP StandardTMModel}}}};
+
+% Arrows
+\draw[arr] (sat) -- (hopf);
+\draw[arr] (hopf) -- (niven);
+\draw[arr] (niven) -- (pw);
+\draw[arr] (pw) -- (bdy);
+\draw[arr] (bdy) -- (compact);
+\draw[bigarr] (compact) -- (pnp);
+
+% Right side: Lean verification box
+\node[rectangle, rounded corners=4pt, fill=leanfill, draw=leanstroke, line width=0.5pt, align=center, font=\scriptsize, text=leantxt, minimum width=3.2cm] (lean) at (5.2, -3.0) {\textbf{Lean 4 + Mathlib}\\[2pt]\textcolor{tealstroke}{Zero sorry}\\[1pt]\textcolor{tealstroke}{Zero custom axioms}\\[2pt]\texttt{propext}\\[-1pt]\texttt{Classical.choice}\\[-1pt]\texttt{Quot.sound}};
+
+% Leader lines
+\draw[gray!40, dashed, line width=0.4pt] (lean.west) -- (pw.east);
+
+% Left side: mathematical pedigree
+\node[legend, text=gray] at (-4.5, -1.2) {Cook (1971)};
+\node[legend, text=gray] at (-4.5, -1.6) {Levin (1973)};
+\draw[gray!30, dashed, line width=0.3pt] (-3.6, -1.4) -- (hopf.west);
+
+\node[legend, text=gray] at (-4.5, -2.5) {Niven (1956)};
+\draw[gray!30, dashed, line width=0.3pt] (-3.6, -2.5) -- (niven.west);
+
+\node[legend, text=gray] at (-4.5, -3.5) {Peter--Weyl (1927)};
+\draw[gray!30, dashed, line width=0.3pt] (-3.5, -3.5) -- (pw.west);
+
+\node[legend, text=gray] at (-4.5, -4.5) {Archimedean};
+\draw[gray!30, dashed, line width=0.3pt] (-3.6, -4.5) -- (bdy.west);
+
+\node[legend, text=gray] at (-4.5, -5.5) {Heine--Borel};
+\draw[gray!30, dashed, line width=0.3pt] (-3.6, -5.5) -- (compact.west);
+
+% Bottom badges
+\node[rectangle, rounded corners=3pt, fill=purplefill, draw=purplestroke, line width=0.4pt, font=\scriptsize, text=purpletxt] at (-1.5, -7.8) {\texttt{niven\_theorem} proved from scratch in Lean};
+\node[rectangle, rounded corners=3pt, fill=tealfill, draw=tealstroke, line width=0.4pt, font=\scriptsize, text=tealtxt] at (2.6, -7.8) {46 theorems $\cdot$ all kernel-certified};
+
+\end{tikzpicture}
+\caption{Deductive chain from Boolean 3-SAT to $\Pcls = \NPcls$.  Colors encode proof category: geometry (coral), algebra (purple), topology (teal), conclusion (amber).  Left: mathematical pedigree.  Right: Lean~4 kernel audit.  The return type of \texttt{StandardTM\_compact\_discharge} is \texttt{PEqNP StandardTMModel}.}
+\label{fig:flowchart}
+\end{figure}
 
 \paragraph{The core argument chain.}
 \begin{enumerate}[label=(\arabic*)]
