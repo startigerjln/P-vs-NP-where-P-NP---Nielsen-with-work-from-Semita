@@ -681,7 +681,7 @@ In all cases, $x \in \bigcup_k \widetilde{U}_k$.  Therefore \texttt{NoBoundaryEs
 \end{proof}
 
 \begin{remark}[Structural provenance of the bridge]\label{rem:bridge-provenance}
-The bridge from $|\lambda(x)| < 1$ to stage membership is developed from the coupled-ladder framework~\cite{Semita2026c}, not from the BIW/Strubel rigidity theorems (retained as historical motivation).  Three components:
+The bridge from $|\lambda(x)| < 1$ to stage membership is developed entirely from the coupled-ladder framework~\cite{Semita2026c} and the Hopf topology framework~\cite{Nielsen2026}.  The argument is self-contained and does not use any external rigidity theorem.  Three components:
 (i)~\emph{Coupled Ladders}~\cite{Semita2026c}: spectral contraction is a verification-side receipt; converting it to a construction-side receipt (stage index~$q$) requires the Archimedean step (\texttt{contraction\_discharges\_boundary}).
 (ii)~\emph{Registry Transport}~\cite{Semita2026g}: the residue $|\lambda| = 0$ transports from the spectral register to the stage register via \texttt{charge\_in\_stage}; the Lean theorem \texttt{P\_eq\_NP\_from\_holonomy\_chain} wires this without a bare coverage parameter.
 (iii)~\emph{Double-Edged Receipt Standard}~\cite{Semita2026i}: the anti-circularity control (\texttt{initialSegments\_no\_collapse}) provides the complementary receipt---the~$\N$ cover does not collapse---confirming the bridge is load-bearing.
@@ -1295,6 +1295,7 @@ SIAM J.\ Comput.\ \textbf{4} (1975), no.~4, 431--442.
 M.~Burger, A.~Iozzi, and A.~Wienhard,
 \emph{Surface group representations with maximal Toledo invariant},
 Ann.\ of Math.\ (2) \textbf{172} (2010), no.~1, 517--566.
+(Structural parallel; the present proof develops an independent argument via Property~(T) and Hopf holonomy.)
 
 \bibitem{Cook1971}
 S.~A.~Cook,
@@ -1390,6 +1391,7 @@ Theorem~3.11: the only rational multiples of $\pi$ whose cosine is rational are 
 T.~Strubel,
 \emph{Fenchel--Nielsen coordinates for maximal representations},
 Geom.\ Dedicata \textbf{176} (2015), 45--86 (arXiv:1204.0719).
+(Structural parallel; the present proof does not depend on this result.)
 
 \bibitem{Nielsen2026}
 J.~L.~Nielsen,
