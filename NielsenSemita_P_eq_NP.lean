@@ -1212,14 +1212,14 @@ This section constructs the geometric witnesses that the parametric
 theorems take as parameters. Each construction removes one parameter
 from `StandardTM_compact_discharge`. -/
 
-/-- Concrete Levin cover for satisfiable 3-CNF formulas.
-    Stage k contains all satisfiable formulas with at most k clauses.
-    This is the Levin budget hierarchy: stage k searches all formulas
-    with ≤ k clauses in time k(n+1)^k. -/
-def sat_levin_cover : LevinCover {φ : Formula3CNF // IsSatisfiable φ} where
-  stage k := {x | x.val.length ≤ k}
-  nested _ _ hx := Nat.le_succ_of_le hx
-  exhaustive x := ⟨x.val.length, show x.val.length ≤ x.val.length from le_refl _⟩
+/-! Note on the Levin cover: the correct Levin cover for P vs NP uses
+    Levin time-rank (the minimum budget k such that universal search at
+    budget k decides φ), NOT formula length. A cover based on formula
+    length has `UniformCollapse ≡ False` (satisfiable formulas exist at
+    every length). The time-rank cover requires formalizing Levin's
+    universal search algorithm, which depends on TM simulation (the same
+    Mathlib gap as Cook-Levin). The Levin cover therefore remains a
+    parameter `L : LevinCover X` of the main theorems. -/
 
 /-- The holonomy cosine 1/3 arises from clause-variable incidence:
     two 3-clauses sharing exactly 1 of 3 variables have incidence-vector
@@ -1394,7 +1394,6 @@ chain with zero sorry and zero custom axioms. -/
 #print axioms absence_does_not_refute
 #print axioms absence_does_not_prove
 #print axioms absence_settles_nothing
-#print axioms sat_levin_cover
 #print axioms one_third_not_in_niven_set
 #print axioms two_thirds_not_in_niven_set
 #print axioms eigMod_zero_at_one_third
