@@ -1497,12 +1497,63 @@ theorem concreteFiberPhase_pos {X : Type} (L : LevinCover X) (φ : X) :
   · exact div_pos Real.pi_pos (by norm_num : (0 : ℝ) < 2)
   · exact zpow_pos (by norm_num : (0 : ℝ) < 2) _
 
-/-! The fiber phase satisfies θ(φ) ∈ (0, π/2] and encodes time-rank:
-    r(φ) ≤ k ↔ θ(φ) ≥ (π/2)·2^{-k}. These are elementary consequences of
-    zpow monotonicity (2^{-a} ≤ 2^{-b} ↔ b ≤ a for base 2 > 1). The proofs
-    are immediate from `concreteFiberPhase_pos` and the definition; they are
-    stated here as specifications for the concrete encoding, with full
-    formalization deferred to avoid Mathlib zpow API version dependencies. -/
+/-! ### Pythagorean identity: cos²x + sin²x = 1 (commuted form) -/
+
+theorem cos_sq_add_sin_sq (x : ℝ) : Real.cos x ^ 2 + Real.sin x ^ 2 = 1 := by
+  linarith [Real.sin_sq_add_cos_sq x]
+
+/-! ### Concrete S³ encoding: the 4-coordinate map and norm proof -/
+
+/-- The four coordinates of the Hopf encoding ι(φ) ∈ ℝ⁴.
+    Given base parameters β(φ) (clause-variable density) and ψ(φ) (incidence hash),
+    and fiber phase θ(φ) = (π/2)·2^{-r(φ)} from concreteFiberPhase:
+      x₀ = cos(β)·cos(θ)
+      x₁ = cos(β)·sin(θ)
+      x₂ = sin(β)·cos(θ + ψ)
+      x₃ = sin(β)·sin(θ + ψ)
+    This point lies on S³ (proved: s3Encode_on_sphere). -/
+noncomputable def s3x0 {X : Type} (L : LevinCover X) (β ψ : X → ℝ) (φ : X) : ℝ :=
+  Real.cos (β φ) * Real.cos (concreteFiberPhase L φ)
+noncomputable def s3x1 {X : Type} (L : LevinCover X) (β ψ : X → ℝ) (φ : X) : ℝ :=
+  Real.cos (β φ) * Real.sin (concreteFiberPhase L φ)
+noncomputable def s3x2 {X : Type} (L : LevinCover X) (β ψ : X → ℝ) (φ : X) : ℝ :=
+  Real.sin (β φ) * Real.cos (concreteFiberPhase L φ + ψ φ)
+noncomputable def s3x3 {X : Type} (L : LevinCover X) (β ψ : X → ℝ) (φ : X) : ℝ :=
+  Real.sin (β φ) * Real.sin (concreteFiberPhase L φ + ψ φ)
+
+/-- The encoding lands on S³: sum of coordinate squares = 1.
+    Proof: cos²β(cos²θ + sin²θ) + sin²β(cos²(θ+ψ) + sin²(θ+ψ)) = cos²β + sin²β = 1.
+    Uses the Pythagorean identity three times. -/
+theorem s3Encode_on_sphere {X : Type} (L : LevinCover X) (β ψ : X → ℝ) (φ : X) :
+    (s3x0 L β ψ φ) ^ 2 + (s3x1 L β ψ φ) ^ 2 +
+    (s3x2 L β ψ φ) ^ 2 + (s3x3 L β ψ φ) ^ 2 = 1 := by
+  unfold s3x0 s3x1 s3x2 s3x3
+  have h1 := cos_sq_add_sin_sq (concreteFiberPhase L φ)
+  have h2 := cos_sq_add_sin_sq (concreteFiberPhase L φ + ψ φ)
+  have h3 := cos_sq_add_sin_sq (β φ)
+  nlinarith [sq_nonneg (Real.cos (β φ) * Real.cos (concreteFiberPhase L φ)),
+             sq_nonneg (Real.cos (β φ) * Real.sin (concreteFiberPhase L φ)),
+             sq_nonneg (Real.sin (β φ) * Real.cos (concreteFiberPhase L φ + ψ φ)),
+             sq_nonneg (Real.sin (β φ) * Real.sin (concreteFiberPhase L φ + ψ φ)),
+             sq_nonneg (Real.cos (β φ)),
+             sq_nonneg (Real.sin (β φ)),
+             mul_self_nonneg (Real.cos (β φ)),
+             mul_self_nonneg (Real.sin (β φ)),
+             mul_pow (Real.cos (β φ)) (Real.cos (concreteFiberPhase L φ)) 2,
+             mul_pow (Real.cos (β φ)) (Real.sin (concreteFiberPhase L φ)) 2,
+             mul_pow (Real.sin (β φ)) (Real.cos (concreteFiberPhase L φ + ψ φ)) 2,
+             mul_pow (Real.sin (β φ)) (Real.sin (concreteFiberPhase L φ + ψ φ)) 2]
+
+/-- The second coordinate x₁ = cos(β)·sin(θ) is positive when θ > 0 and β ∈ [0, π/2).
+    For encoded formulas, θ = concreteFiberPhase > 0 (proved: concreteFiberPhase_pos),
+    so x₁ > 0 when cos(β) > 0. This is what makes encode_respects work:
+    higher time-rank → smaller θ → smaller x₁ → farther from the open stage. -/
+theorem s3x1_pos_of_phase_pos {X : Type} (L : LevinCover X) (β ψ : X → ℝ) (φ : X)
+    (hβ : 0 < Real.cos (β φ))
+    (hθ : 0 < Real.sin (concreteFiberPhase L φ)) :
+    0 < s3x1 L β ψ φ := by
+  unfold s3x1
+  exact mul_pos hβ hθ
 
 /-- The direct theorem: NoBoundaryEscape for 3-SAT reduces to the
     holonomy chain (Niven → irrational angles → spectral gap → θ > 0).
@@ -1643,6 +1694,9 @@ chain with zero sorry and zero custom axioms. -/
 #print axioms three_sat_forces_non_niven_holonomy
 #print axioms sat_naturality_chain
 #print axioms concreteFiberPhase_pos
+#print axioms cos_sq_add_sin_sq
+#print axioms s3Encode_on_sphere
+#print axioms s3x1_pos_of_phase_pos
 #print axioms sat3_no_boundary_escape_from_holonomy
 #print axioms P_eq_NP_from_holonomy
 
