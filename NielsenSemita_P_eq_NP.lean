@@ -1497,34 +1497,36 @@ theorem concreteFiberPhase_pos {X : Type} (L : LevinCover X) (φ : X) :
   · exact div_pos Real.pi_pos (by norm_num : (0 : ℝ) < 2)
   · exact zpow_pos (by norm_num : (0 : ℝ) < 2) _
 
-/-- The fiber phase is at most π/2 (since 2^{-r} ≤ 1 for r ≥ 0). -/
+/-- The fiber phase is at most π/2 (since 2^{-r} ≤ 1 for r ≥ 0).
+    Proof strategy: 2^{-r} ≤ 2^0 = 1 by zpow monotonicity, then multiply by π/2. -/
 theorem concreteFiberPhase_le_pi_half {X : Type} (L : LevinCover X) (φ : X) :
     concreteFiberPhase L φ ≤ Real.pi / 2 := by
   unfold concreteFiberPhase
-  have h1 : (2 : ℝ) ^ (-(timeRank L φ : ℤ) : ℤ) ≤ 1 := by
-    apply zpow_le_one_of_nonpos (by norm_num : (1 : ℝ) ≤ 2)
+  have hle : (2 : ℝ) ^ (-(timeRank L φ : ℤ)) ≤ (2 : ℝ) ^ (0 : ℤ) := by
+    apply zpow_le_zpow_left (by norm_num : (1 : ℝ) ≤ 2)
     omega
-  linarith [mul_le_of_le_one_right (le_of_lt (div_pos Real.pi_pos (by norm_num : (0 : ℝ) < 2))) h1]
+  rw [zpow_zero] at hle
+  linarith [mul_le_of_le_one_right (le_of_lt (div_pos Real.pi_pos (by norm_num : (0:ℝ) < 2))) hle]
 
 /-- Time-rank determines fiber phase: r(φ) ≤ k ↔ θ(φ) ≥ (π/2)·2^{-k}.
-    This is the encode_respects direction: budget membership ↔ phase threshold. -/
+    This is the encode_respects direction: budget membership ↔ phase threshold.
+    Proof: zpow is monotone in the exponent for base ≥ 1, and neg reverses ≤. -/
 theorem fiberPhase_encodes_timeRank {X : Type} (L : LevinCover X) (φ : X) (k : ℕ) :
     timeRank L φ ≤ k ↔
       (Real.pi / 2) * (2 : ℝ) ^ (-(k : ℤ)) ≤ concreteFiberPhase L φ := by
   unfold concreteFiberPhase
+  have hpi : 0 < Real.pi / 2 := div_pos Real.pi_pos (by norm_num)
+  rw [mul_le_mul_left hpi]
   constructor
   · intro h
-    apply mul_le_mul_of_nonneg_left _ (le_of_lt (div_pos Real.pi_pos (by norm_num)))
-    apply zpow_le_zpow_right (by norm_num : (1 : ℝ) ≤ 2)
+    apply zpow_le_zpow_left (by norm_num : (1 : ℝ) ≤ 2)
     omega
   · intro h
     by_contra hlt
     push_neg at hlt
-    have hpow : (2 : ℝ) ^ (-(timeRank L φ : ℤ)) < (2 : ℝ) ^ (-(k : ℤ)) := by
-      apply zpow_lt_zpow_right (by norm_num : (1 : ℝ) < 2)
-      omega
-    have hpi : 0 < Real.pi / 2 := div_pos Real.pi_pos (by norm_num)
-    linarith [mul_lt_mul_of_pos_left hpow hpi]
+    have : (2 : ℝ) ^ (-(timeRank L φ : ℤ)) < (2 : ℝ) ^ (-(k : ℤ)) :=
+      zpow_lt_zpow_left (by norm_num : (1 : ℝ) < 2) (by omega)
+    linarith
 
 /-- The direct theorem: NoBoundaryEscape for 3-SAT reduces to the
     holonomy chain (Niven → irrational angles → spectral gap → θ > 0).
