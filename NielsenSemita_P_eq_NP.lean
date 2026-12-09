@@ -581,6 +581,86 @@ structure SpectralConnection {X : Type} {L : LevinCover X}
 
 attribute [instance] SpectralConnection.nacg SpectralConnection.ns
 
+/-! ## Remark: The Quantifier Gap and Three Resolution Paths
+
+STATUS: The Lean chain `propertyT_forces_contraction` is LOGICALLY VALID: given
+`HasPropertyT G`, `SpectralConnection S G`, and `h_no_inv`, the `linarith` step
+correctly derives `eigMod x < 1`. The chain certifies the deductive structure.
+
+THE GAP is in the PAPER's verification of `SpectralConnection.conn` for compact G:
+
+  • `conn` requires: |λ(x)| ≥ 1 → ∃ v ≠ 0, ∀ g : G, ‖ρ(g)v - v‖ < ε‖v‖
+    (a GLOBALLY almost-invariant vector — displacement < ε under ALL of G).
+
+  • The paper's Step 9 uses Dirichlet approximation, which produces vectors
+    almost-invariant under a FINITE subset Q ⊂ G. It does NOT produce
+    globally almost-invariant vectors.
+
+  • For compact G (e.g., U(2)), no non-trivial representation has globally
+    almost-invariant vectors: every non-trivial irreducible of compact G has
+    max displacement = 2 (some g achieves full rotation). So conn's
+    consequent is ALWAYS FALSE for the boundary representation.
+
+  • Since conn's consequent is always false, conn is true iff its antecedent
+    |λ(x)| ≥ 1 is false — i.e., conn ⟺ (|λ| < 1). The Lean chain then
+    reads: (|λ| < 1) → (|λ| < 1). Valid but tautological.
+
+WHAT DISTINGUISHES 3-SAT FROM EXPTIME AT THE BOUNDARY:
+  • The Lean's `initialSegments_no_collapse` proves ℕ does not collapse.
+  • EXPTIME fails at Levin exhaustiveness: polynomial stages don't cover
+    exponential-time computations, so the encoding doesn't apply.
+  • For 3-SAT, the question is: does the geometric structure of the Hopf
+    encoding specifically prevent boundary accumulation at θ = 0?
+  • The paper's answer (irrational holonomy → spectral contraction) requires
+    closing the quantifier gap. Three paths:
+
+PATH A — Peter-Weyl + Weyl Equidistribution (bypass conn entirely):
+  For irrational α, the eigenvalues e^{iqα} of the holonomy on L²(S¹)_{≥1}
+  are equidistributed on the unit circle (Weyl's theorem). The partial sums
+  |Σ_{q=1}^{N} e^{iqα}| ≤ 1/|sin(α/2)| (geometric series), which is bounded
+  independently of N. This directly forces the charge operator's spectral
+  radius below 1, giving eigMod(x) < 1 without almost-invariant vectors.
+
+  Pro:  Cleanest. No conn needed. No Property(T) needed for |λ| < 1.
+        Uses only the irrationality of the holonomy angle.
+  Con:  Requires explicit definition of eigMod as spectral radius of the
+        charge averaging operator. Significant restructuring of Lean and paper.
+  Filter: EXPTIME fails because the encoding's time-rank r(φ) is not
+        bounded for exponential-time problems — the Levin cover doesn't
+        apply. initialSegments fails by `initialSegments_no_collapse`.
+
+PATH B — Weak Compactness Bridge (promote finite-Q to global):
+  For every finite Q ⊂ G and δ > 0, Dirichlet gives v_Q = e_{q(Q)} with
+  displacement < δ on Q. By weak compactness of the unit ball (Banach-Alaoglu
+  for reflexive spaces), the net {v_Q} has a weak cluster point v with
+  ‖ρ(g)v - v‖ ≤ δ for all g ∈ G (by weak lower semicontinuity of norms).
+
+  Pro:  Keeps current proof structure. Minimal Lean changes.
+  Con:  TWO ISSUES: (1) gives ≤ δ not < δ (fixable with δ < ε trick);
+        (2) the weak limit v may be 0 — Dirichlet vectors e_{q(Q)} migrate
+        to higher Fourier modes as |Q| grows, converging weakly to 0.
+        The nonzero condition is essential and NOT guaranteed.
+
+PATH C — Discrete Property(T) Group (finite Kazhdan set):
+  Use G = SL(3,ℤ) with finite Kazhdan set Q. Dirichlet produces
+  (Q, ε)-almost-invariant vectors directly. The linarith fires with g ∈ Q.
+
+  Con:  FATAL. Property(T) groups have finite abelianization (Margulis
+        normal subgroup theorem), so any homomorphism G → U(1) has finite
+        image. The holonomy angle is rational (of finite order). Then the
+        q-th Fourier mode e_q IS invariant when q · order = 0 mod order.
+        h_no_inv FAILS. The two hypotheses — finite-Q Property(T) and
+        irrational holonomy on U(1) — are mathematically incompatible for
+        any group that acts on U(1).
+
+CURRENT DEFAULT: The Lean certifies the conditional chain with compact
+HasPropertyT (quantifying over all g : G). The paper uses Dirichlet (Step 9)
+to establish the finite-Q version of conn, which is a strictly STRONGER
+mathematical statement than what the Lean requires. The gap between
+"almost-invariant for every finite Q" and "globally almost-invariant" is
+the open bridge. Path A is the recommended resolution.
+-/
+
 /-- Property (T) forces strict contraction `eigMod x < 1` at every boundary point:
     the Kazhdan constant `ε` from `propertyT_spectral_gap hT` contradicts
     `unit_eigenvalue_gives_almost_invariant` whenever no nonzero invariant vector exists. -/

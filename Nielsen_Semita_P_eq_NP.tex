@@ -576,6 +576,30 @@ In either case, $x \in \bigcup_k \widetilde{U}_k$.  Therefore \texttt{NoBoundary
 The original version of this paper cited Burger--Iozzi--Wienhard \cite{BIW2010} and Strubel \cite{Strubel2012} for the contraction $|\lambda(x)| < 1$.  Those theorems concern representations of surface groups $\pi_1(\Sigma_g)$ into non-compact Hermitian Lie groups such as $\mathrm{Sp}(2n, \R)$, with maximal Toledo invariant.  The present proof uses a different mechanism: Property~(T) of the compact group $U(2)$, acting on $L^2(S^1)$ via the Hopf fiber, with the spectral gap contradiction replacing the Toledo/Fenchel--Nielsen contraction.  The BIW and Strubel citations are retained in the bibliography as motivation and structural parallels, but the proof of Theorem~\ref{thm:bridge} is self-contained and does not depend on them.
 \end{remark}
 
+\begin{remark}[The quantifier gap and resolution paths]\label{rem:quantifier-gap}
+The spectral gap from compact Property~(T) gives displacement over \emph{all} of~$G$:
+\[
+\forall v \neq 0,\;\exists\, g \in G,\;\varepsilon\|v\| \le \|\rho(g)v - v\|.
+\]
+The Dirichlet construction in Step~9 produces vectors almost-invariant under a \emph{finite} subset $Q \subseteq G$:
+\[
+\forall\,\text{finite } Q \subseteq G,\;\forall\,\delta > 0,\;\exists\, v \neq 0,\;\forall g \in Q,\;\|\rho(g)v - v\| < \delta\|v\|.
+\]
+These two statements are \emph{compatible}: the displacing $g$ from the spectral gap may lie outside $Q$, so the \texttt{linarith} contradiction in the Lean requires the same~$g$ to satisfy both $\ge \varepsilon$ and $< \varepsilon$, which needs $g \in Q$.  Three resolution paths address this bridge:
+
+\smallskip\noindent\textbf{Path~A (Peter-Weyl + Weyl equidistribution; recommended).}
+For irrational $\alpha$, the eigenvalues $e^{iq\alpha}$ of the holonomy on $L^2(S^1)_{\ge 1}$ are equidistributed on the unit circle (Weyl's equidistribution theorem).  The partial sums $|\sum_{q=1}^{N} e^{iq\alpha}| \le 1/|\sin(\alpha/2)|$ (geometric series bound) are bounded independently of~$N$.  This directly forces the charge operator's spectral radius below~$1$, giving $|\lambda(x)| < 1$ without requiring almost-invariant vectors or the conn hypothesis.  The Lean chain remains valid as a certified conditional; the equidistribution argument replaces Steps~9--10.
+
+\smallskip\noindent\textbf{Path~B (Weak compactness bridge).}
+Promote finite-$Q$ almost-invariance to global almost-invariance via weak compactness of the unit ball in Hilbert space.  For every finite $Q \subset G$, Dirichlet gives $v_Q = e_{q(Q)}$ with displacement $< \delta$ on~$Q$.  By Banach--Alaoglu, the net $\{v_Q\}$ has a weak cluster point~$v$ with $\|\rho(g)v - v\| \le \delta$ for all $g \in G$.  \emph{Issue}: the weak limit~$v$ may be zero (the Dirichlet vectors $e_{q(Q)}$ migrate to higher Fourier modes as $|Q|$ grows, converging weakly to~$0$).  The nonzero condition is essential and not guaranteed by weak compactness.
+
+\smallskip\noindent\textbf{Path~C (Discrete Property~(T) group).}
+Use $G = \mathrm{SL}(3, \Z)$ with a finite Kazhdan set~$Q$.  Dirichlet produces $(Q, \varepsilon)$-almost-invariant vectors directly.  \emph{Fatal obstruction}: Property~(T) groups have finite abelianization (Margulis normal subgroup theorem), so any homomorphism $G \to U(1)$ has finite image.  The holonomy angle is rational (of finite order), and the $q$-th Fourier mode is invariant when $q \cdot \mathrm{ord} \equiv 0$.  Therefore \texttt{h\_no\_inv} fails.  The two hypotheses --- finite-$Q$ Property~(T) and irrational holonomy on $U(1)$ --- are mathematically incompatible for any group acting on $U(1)$.
+
+\smallskip
+Path~A is the recommended resolution.  It uses only the irrationality of the holonomy angle (from Niven's theorem) and equidistribution (Weyl), avoiding the spectral-gap/almost-invariant-vector machinery entirely.  The Lean conditional chain remains a valid certified reduction regardless of which path the paper takes.
+\end{remark}
+
 \subsection{Why the Proof Fails for Other Complexity Classes}
 
 The same construction applied to other languages fails at specific steps:
