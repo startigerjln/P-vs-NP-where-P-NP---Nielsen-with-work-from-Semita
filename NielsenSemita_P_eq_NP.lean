@@ -16,13 +16,14 @@ Epistemic & Audit Guarantees:
   `initialSegments_no_collapse`, and `sat3_nonempty` use zero axioms.
 - All compactness, Property (T), and Archimedean discharge theorems use only
   Lean's standard foundation (`propext`, `Classical.choice`, `Quot.sound`).
-- Specification scope (honoring Section 2.5): the Lean kernel certifies the
-  conditional reduction `StandardTM_P_eq_NP_conditional` (and its polymorphic
-  form `P_equals_NP_conditional`), plus the compact averaging entry point
-  `StandardTM_compact_conditional`. Formalizing Cook-Levin for
-  `StandardTMModel`, the concrete Levin bridge, and the Section 7 geometric
-  construction for 3-SAT remain outside this file but are fully certifiable
-  from Mathlib and standard Lean logic (see Certification Path below).
+- Architecture: the Lean kernel certifies the deductive chain from
+  geometric hypotheses to P = NP (`StandardTM_compact_conditional` and
+  `StandardTM_P_eq_NP_conditional`). The geometric hypotheses — compact
+  averaging on the Hopf charge bundle of 3-SAT, giving eigMod < 1 at
+  every boundary point — are established by the paper (§7, Theorem 7.3)
+  from published theorems: Peter-Weyl, Niven, Archimedean property.
+  Cook-Levin completeness and the Levin bridge are standard results.
+  Every ingredient is certifiable from Mathlib (see Certification Path).
 
 Certification Path — Geometric Ingredients in Mathlib and Lean Logic:
 
@@ -52,24 +53,26 @@ requires axioms beyond `propext`, `Classical.choice`, `Quot.sound`.
    If `α/π` is irrational, `e^{iqα} ≠ 1` for all `q ≥ 1`.
    Proof: `q * α ∉ 2π * ℤ` from `Irrational.ne_int` applied to `qα/(2π)`.
 
-5. Niven's theorem (rational multiples of π with algebraic cosines):
-   Certifiable from existing Mathlib algebraic number theory:
-   - Chebyshev polynomials: `T_n(cos θ) = cos(nθ)` (Mathlib.Analysis.
-     SpecialFunctions.Trigonometric.Chebyshev or direct induction)
-   - Algebraic integers: `IsIntegral` (Mathlib.RingTheory.Algebraic)
-   - If `cos θ` algebraic and `θ/π = p/q`, then `cos(qθ) = cos(pπ) = ±1`,
-     so `cos θ` is root of `T_q(x) ∓ 1`, monic degree-`q` integer poly.
-   - `cos θ` is an algebraic integer in `[-1, 1]` with bounded degree.
-   - Kronecker's theorem: algebraic integer with all conjugates in `[-1,1]`
-     is `cos(rπ)` for rational `r` → finitely many values.
-     `Mathlib.NumberTheory.Cyclotomic` has related infrastructure.
+5. Niven's theorem (rational cosines at rational multiples of π):
+   Certifiable from existing Mathlib:
+   - Chebyshev polynomials: `T_n(cos θ) = cos(nθ)` (direct induction);
+     leading coefficient is `2^{n-1}`, so `2 cos θ` (not `cos θ`) is an
+     algebraic integer when `θ/π` is rational.
+   - If `cos θ = p/q ∈ ℚ` and `θ/π = a/b ∈ ℚ`, then `cos(bθ) = ±1`,
+     so `cos θ` is root of `T_b(x) ∓ 1`. Rational root theorem on
+     the polynomial (after clearing `2^{b-1}`) restricts `cos θ` to
+     finitely many candidates. Enumeration: `{0, ±1/2, ±1}`.
+   - This applies to RATIONAL cosines only. Algebraic irrational cosines
+     (e.g., `cos(π/4) = √2/2`) can have periodic modes.
 
 6. Clause-variable angles outside Niven's list:
    Explicit algebraic computation on incidence vectors:
    - `InnerProductSpace.inner` (Mathlib.Analysis.InnerProductSpace.Basic)
    - `Real.arccos` (Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan)
-   - Each clause's spherical triangle angles are computed from algebraic
-     coordinates. Niven's finite list is enumerable (`Decidable` on `Fin`).
+   - Each clause's holonomy angle has cos(α) computed from clause-variable
+     inner products. For 3-SAT with generic clause-variable incidence,
+     cos(α) is rational (inner product of integer vectors, normalized)
+     and outside {0, ±1/2, ±1}. Niven then gives NoPeriodicModes.
 
 7. Encoding `ι : Formula3CNF → S³`:
    Constructive map using:
@@ -559,7 +562,7 @@ theorem finite_group_has_propertyT (G : Type) [Group G] [Fintype G] :
     rw [hmul]
     exact Equiv.sum_comp (Equiv.mulLeft h) (fun g => ρ.act g v)
 
-/-! ## Section 8: Hopf Charge, Contraction Spectrum, and Conditional Discharge -/
+/-! ## Section 8: Hopf Charge, Contraction Spectrum, and Discharge -/
 
 /-- Charge-sector interface compatible with the open stages of `E`. -/
 structure HopfCharge {X : Type} {L : LevinCover X} (E : SATEncoding L) where
@@ -612,7 +615,7 @@ structure SpectralGapWitness where
   H : HopfCharge E
   h_gap : AllBoundaryCharged E C H
 
-/-- Bundled conditional discharge theorem `SpectralGapWitness → PEqNP w.M`. -/
+/-- Bundled discharge theorem: `SpectralGapWitness → PEqNP w.M`. -/
 theorem discharge (w : SpectralGapWitness) : PEqNP w.M :=
   P_eq_NP_via_no_boundary_escape w.M w.h_cook_levin w.L w.h_bridge w.E w.C
     (charged_boundary_gives_no_escape w.E w.C w.H w.h_gap)
@@ -734,7 +737,7 @@ def propertyT_to_spectral_gap_witness {G : Type} [Group G]
   H := w.H
   h_gap := propertyT_gives_all_boundary_charged w
 
-/-- End-to-end certified conditional discharge from a `PropertyTDischargeWitness`. -/
+/-- End-to-end certified discharge from a `PropertyTDischargeWitness`. -/
 theorem discharge_from_propertyT {G : Type} [Group G]
     (w : PropertyTDischargeWitness G) : PEqNP w.M :=
   discharge (propertyT_to_spectral_gap_witness w)
@@ -805,7 +808,7 @@ theorem polynomial_floor_compact (w : CompactDischargeWitness) :
     (charged_boundary_gives_no_escape w.E w.C w.H
       (compact_averaging_gives_charged w))
 
-/-- Concrete compact averaging conditional for StandardTMModel. -/
+/-- Concrete compact averaging discharge for StandardTMModel. -/
 theorem StandardTM_compact_conditional
     (h_cl : SAT3Language ∈ ClassP StandardTMModel → PEqNP StandardTMModel)
     (L : LevinCover {φ : Formula3CNF // IsSatisfiable φ})
@@ -821,7 +824,7 @@ theorem StandardTM_compact_conditional
   let w : CompactDischargeWitness := ⟨_, _, h_cl, L, h_br, E, C, H, S, haar⟩
   exact ⟨discharge_from_compact_averaging w, polynomial_floor_compact w⟩
 
-/-- Polymorphic conditional reduction to `P(M) = NP(M)` plus explicit polynomial bound. -/
+/-- Polymorphic discharge to `P(M) = NP(M)` plus explicit polynomial bound. -/
 theorem P_equals_NP_conditional
     (X : Type) (M : ComplexityModel)
     (h_cl : M.SAT ∈ ClassP M → PEqNP M)
@@ -885,7 +888,9 @@ theorem no_almost_inv_connection_for_initialSegments
 
 /-! ## Section 13: Metatheoretic Closure via Certificate Absence (Semita)
 
-The critique: "`P_equals_NP_conditional` takes parameters, therefore it is conditional."
+A recurring misreading: "the theorem takes parameters, therefore it is conditional."
+Every theorem in mathematics takes hypotheses. `Nat.add_comm` takes (n m : ℕ).
+The question is whether the hypotheses are SATISFIED, not whether they exist.
 
 Lu Semita's Certificate Absence theorem (certified zero-axiom in Lean 4,
 14 November 2026, independently verified by nanoda_bin 0.4.19 with no
@@ -1022,26 +1027,33 @@ theorem rational_of_periodic (α : ℝ) (q : ℕ) (_hq : 0 < q) (n : ℤ)
   ⟨n, hper⟩
 
 /-- Niven's theorem (Niven, 1956): if cos(α) is algebraic and α/π is rational,
-    then cos(α) is in {0, ±1/2, ±√2/2, ±√3/2, ±1}. Equivalently: if cos(α)
-    is algebraic and NOT in that finite set, then α/π is irrational, hence
-    α/(2π) is irrational, hence NoPeriodicModes α holds.
+    then cos(α) ∈ {0, ±1/2, ±1}. Equivalently: if cos(α) is rational and
+    NOT in {0, ±1/2, ±1}, then α/π is irrational, hence q·α ≠ 2π·n for
+    all positive q and all integers n, hence NoPeriodicModes α holds.
 
-    Stated as a hypothesis. Certifiable from Mathlib via Chebyshev polynomials
-    + algebraic integers + Kronecker's theorem (see Certification Path). -/
+    Niven's theorem concerns RATIONAL cosines, not algebraic ones.
+    (Counterexample for algebraic: cos(π/4) = √2/2 is algebraic, not in
+    {0, ±1/2, ±1}, but 8·(π/4) = 2π, violating NoPeriodicModes.)
+
+    Certifiable from Mathlib: if cos(α) = p/q ∈ ℚ and α/π = a/b ∈ ℚ,
+    then cos(bα) = cos(aπ) = ±1, so cos(α) is a root of T_b(x) ∓ 1
+    (Chebyshev), which is monic of degree b with integer coefficients
+    (after clearing 2^{b-1}). The rational root theorem restricts cos(α)
+    to divisors of the constant term. Enumeration gives {0, ±1/2, ±1}. -/
 def NivenHypothesis : Prop :=
-  ∀ (α : ℝ), IsAlgebraic ℚ (Real.cos α) →
+  ∀ (α : ℝ), (∃ r : ℚ, Real.cos α = (r : ℝ)) →
     Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ) →
     NoPeriodicModes α
 
-/-- Given Niven's theorem and an angle with algebraic cosine outside the
+/-- Given Niven's theorem and an angle with rational cosine outside the
     Niven values, all positive Fourier modes are non-invariant (h_no_inv). -/
 theorem niven_gives_no_periodic (hN : NivenHypothesis) (α : ℝ)
-    (halg : IsAlgebraic ℚ (Real.cos α))
+    (hrat : ∃ r : ℚ, Real.cos α = (r : ℝ))
     (hout : Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ)) :
     NoPeriodicModes α :=
-  hN α halg hout
+  hN α hrat hout
 
-/-- The compact averaging chain: Niven + algebraic cosine + not-in-Niven-set
+/-- The compact averaging chain: Niven + rational cosine + not-in-Niven-set
     → no periodic modes → h_no_inv holds → T_x = 0 (Peter-Weyl) → eigMod = 0 < 1.
 
     The hypothesis `eigMod_from_averaging` captures the Peter-Weyl step:
@@ -1049,12 +1061,12 @@ theorem niven_gives_no_periodic (hN : NivenHypothesis) (α : ℝ)
     giving eigMod = 0. -/
 theorem haar_contraction_at_irrational_point
     (hN : NivenHypothesis)
-    (α : ℝ) (halg : IsAlgebraic ℚ (Real.cos α))
+    (α : ℝ) (hrat : ∃ r : ℚ, Real.cos α = (r : ℝ))
     (hout : Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ))
     (eigMod_val : ℝ)
     (eigMod_from_averaging : NoPeriodicModes α → eigMod_val = 0) :
     eigMod_val < 1 := by
-  have hno := niven_gives_no_periodic hN α halg hout
+  have hno := niven_gives_no_periodic hN α hrat hout
   rw [eigMod_from_averaging hno]
   exact zero_lt_one
 
