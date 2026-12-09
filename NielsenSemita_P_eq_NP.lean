@@ -1078,13 +1078,17 @@ theorem chebyP_eval : ∀ (n : ℕ) (α : ℝ),
     linarith
 termination_by n => n
 
-/-- chebyP n is monic of degree n for n ≥ 1.
-    Combined induction gives both properties simultaneously. -/
-theorem chebyP_monic_degree : ∀ (n : ℕ), 0 < n →
-    (chebyP n).Monic ∧ (chebyP n).natDegree = n
-  | 1, _ => ⟨Polynomial.monic_X, Polynomial.natDegree_X⟩
-  | (n + 2), _ => by
-    have ⟨hm_prev, hd_prev⟩ := chebyP_monic_degree (n + 1) (by omega)
+/-- chebyP n is monic of degree n for n ≥ 1. Proved by strong induction. -/
+theorem chebyP_monic_degree (n : ℕ) (hn : 0 < n) :
+    (chebyP n).Monic ∧ (chebyP n).natDegree = n := by
+  -- Strong induction: assume for all m < n
+  have key : ∀ m : ℕ, m < n → 0 < m → (chebyP m).Monic ∧ (chebyP m).natDegree = m := by
+    intro m hm hpos
+    exact chebyP_monic_degree m hpos
+  match n, hn with
+  | 1, _ => exact ⟨Polynomial.monic_X, Polynomial.natDegree_X⟩
+  | (n + 2), _ =>
+    have ⟨hm_prev, hd_prev⟩ := key (n + 1) (by omega) (by omega)
     have hm_xp : (Polynomial.X * chebyP (n + 1)).Monic :=
       Polynomial.monic_X.mul hm_prev
     have hd_xp : (Polynomial.X * chebyP (n + 1)).natDegree = n + 2 := by
@@ -1093,7 +1097,7 @@ theorem chebyP_monic_degree : ∀ (n : ℕ), 0 < n →
     have hd_low : (chebyP n).natDegree < n + 2 := by
       rcases n with _ | k
       · simp [chebyP]; omega
-      · have ⟨_, hdk⟩ := chebyP_monic_degree (k + 1) (by omega)
+      · have ⟨_, hdk⟩ := key (k + 1) (by omega) (by omega)
         omega
     have hlt : (chebyP n).natDegree < (Polynomial.X * chebyP (n + 1)).natDegree := by
       rw [hd_xp]; exact hd_low
@@ -1108,6 +1112,7 @@ theorem chebyP_monic_degree : ∀ (n : ℕ), 0 < n →
           Polynomial.coeff_eq_zero_of_natDegree_lt hlt, neg_zero, add_zero]
       exact hm_xp
     · rw [sub_eq_add_neg, Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg, hd_xp]
+termination_by n
 
 /-- Niven's theorem proved: if cos α is rational and not in {0, ±1/2, ±1},
     then no positive integer q satisfies qα = 2πn.
@@ -1135,8 +1140,10 @@ theorem niven_theorem : NivenHypothesis := by
     rw [show (algebraMap ℚ ℝ) (2 * r) = 2 * Real.cos α from hu.symm] at hcompat
     rw [heval] at hcompat
     -- hcompat : (algebraMap ℚ ℝ) (aeval (2*r) (chebyP q)) = 2
-    have hinj := (algebraMap ℚ ℝ).injective
-    exact hinj (by exact_mod_cast hcompat)
+    -- Since algebraMap ℚ ℝ is Rat.cast which is injective:
+    have : ((Polynomial.aeval (2 * r) (chebyP q) : ℚ) : ℝ) = ((2 : ℚ) : ℝ) := by
+      convert hcompat using 1 <;> simp [algebraMap]
+    exact_mod_cast this
   -- Step 5: 2r is a root of chebyP q - C 2
   have hroot : Polynomial.aeval (2 * r : ℚ) (chebyP q - Polynomial.C 2) = 0 := by
     rw [map_sub, Polynomial.aeval_C, heval_q]
@@ -1169,7 +1176,9 @@ theorem niven_theorem : NivenHypothesis := by
     have hkr : |(k : ℝ)| ≤ 2 := by
       rw [hk_eq, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
       linarith [mul_le_mul_of_nonneg_left hcos_bound (by norm_num : (0 : ℝ) ≤ 2)]
-    have hk_abs : |k| ≤ 2 := by exact_mod_cast hkr
+    have hk_abs : |k| ≤ 2 := by
+      have : ((|k| : ℤ) : ℝ) ≤ 2 := by rw [Int.cast_abs]; exact hkr
+      exact_mod_cast this
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; omega
   -- Step 9: k ∈ {-2, -1, 0, 1, 2} → cos α ∈ {-1, -1/2, 0, 1/2, 1}
   have hcos_val : Real.cos α ∈ ({0, 1/2, -1/2, 1, -1} : Set ℝ) := by
