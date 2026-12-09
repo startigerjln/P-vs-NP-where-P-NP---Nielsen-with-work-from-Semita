@@ -219,12 +219,6 @@ The \texttt{LambdaClassStatement.lean} file \cite{Semita2026a} proves:
 \end{quote}
 The \texttt{transport} theorem shows that membership in the Lambda class is carried by the form, not established case by case. This is the formal basis for the structural filter that separates $3$-$\SAT$ from $\EXPTIME$-complete languages: the Cook--Levin clause structure has the requisite twin symmetry (the Lambda form), and $\EXPTIME$-complete encodings do not.
 
-\subsection{The Specification Gap}
-
-Semita's \texttt{UnwitnessableVerdict.lean} \cite{Semita2026b} demonstrates that a Lean receipt certifies a derivation is valid ($C^*$), never that the formal statement captures the informal claim ($C$). The specification gap is exhibited by proving two contradictory ``theorems''---\texttt{misscoped\_says\_equal} and \texttt{misscoped\_says\_not\_equal}---both kernel-certified, because the hypothesis $n < 0$ for $n : \N$ is vacuously false.
-
-A proof receipt can bind a conclusion only if the inference stands aside from what it refers to. The Lean formalization in this paper (the deductive chain) is one layer; the mathematical argument filling its hypothesis (Theorem~\ref{thm:bridge}) is another. The specification adequacy---whether \texttt{NoBoundaryEscape} as defined in Lean faithfully renders the geometric condition identified in \S\ref{sec:coupled}---is the fourth layer of provision that belongs to peer review, not to any kernel.
-
 \subsection{The Adopted Unit and Its Provision}
 
 The question $\Pcls = \NPcls$ rests on two adoptions that are not theorems \cite{Semita2026b}:
