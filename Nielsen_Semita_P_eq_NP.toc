@@ -72,3 +72,10 @@
 \contentsline {paragraph}{Corollary 2 (No downstream laundering).}{31}{section*.49}%
 \contentsline {paragraph}{The compact statement.}{31}{section*.50}%
 \contentsline {paragraph}{Application to the present proof.}{31}{section*.51}%
+\contentsline {paragraph}{\S 5: Admissible.}{32}{section*.55}%
+\contentsline {paragraph}{\S 6: Transport.}{32}{section*.56}%
+\contentsline {paragraph}{\S 12: Residue.}{32}{section*.57}%
+\contentsline {paragraph}{\S 19: Scope Index.}{32}{section*.58}%
+\contentsline {paragraph}{\S 20: Bridge.}{32}{section*.59}%
+\contentsline {paragraph}{\S 21: Receipt.}{32}{section*.60}%
+\contentsline {paragraph}{The Ratchet (Appendix A of \cite {Semita2026j}).}{32}{section*.61}%

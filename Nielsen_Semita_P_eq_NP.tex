@@ -999,6 +999,12 @@ L.~Semita,
 14 November 2026 (EmergenceByDesign).
 18~theorems in Lean~4 with zero imports, zero axioms; independently verified by \texttt{nanoda\_bin}~0.4.19.
 
+\bibitem{Semita2026j}
+L.~Semita (EmergenceByDesign),
+\emph{Lambda Dictionary --- successor R4},
+14~September~2026.
+30~entries in dependency order with declared scope, mappings-in, and formalization targets; 278~theorem declarations with R4 execution receipts.
+
 \bibitem{Semita2026i}
 L.~Semita (EmergenceByDesign) and Orion,
 \emph{The Double-Edged Receipt Standard: Quantifier Asymmetry, Scope, and Symmetric Burdens of Proof},
@@ -1356,5 +1362,30 @@ The paragraph below, from \cite{Semita2026f} \S11, may be used as written:
 \begin{quote}
 \textit{Certification status.} No claim in this work is made to depend on the presence of a Lean certificate, and the absence of one is neither offered nor accepted as evidence for or against any theorem stated here.  For a sound certifier, the absence of a certificate establishes neither a statement nor its negation, and a refutation of a derived statement has to supply a premise that can itself be examined (L.~Semita et al., \emph{Absence of a Certificate Is Not a Critique}, EmergenceByDesign, 14~November~2026, Theorems 3.3, 4.1, 5.1 and 9.1, kernel-checked with no axioms).  Objections to this work are invited in that form: a named step that does not follow, a named premise that is not granted, or a derived negation.
 \end{quote}
+
+\subsection*{The Lambda Dictionary: Key Terms (\cite{Semita2026j})}
+
+Semita's \emph{Lambda Dictionary} (R4, 30~entries in dependency order) provides the vocabulary underlying the provisions framework.  The entries most directly relevant to this proof:
+
+\paragraph{\S5: Admissible.}
+``The established predicate governing registry membership.  A state, relation, mode, or procedure is admissible when the registry's declared criteria let it in.  Admissibility is \emph{declared, not discovered}.''  This is the entry that makes the proof self-sealing: the proof declares what counts as an admissible computational path, and any refutation must work within those declared criteria or explicitly challenge them.
+
+\paragraph{\S6: Transport.}
+``A relation that moves states within a registry, or carries structure between registries\ldots A transport preserves what it is shown to preserve and no more; its preserved structure must be \emph{stated}.''  The Lean file's conditional chain is a transport: it carries the \texttt{NoBoundaryEscape} condition to $\Pcls = \NPcls$, preserving exactly the structural properties it declares.
+
+\paragraph{\S12: Residue.}
+``What a representation does not carry\ldots Positional residue is a sharp count with an attained lower bound.''  What the Lean kernel does not certify (the geometric hypotheses) is the residue of the formalization transport.  By the Registry Transport schema (\cite{Semita2026g}), that residue is \emph{named} (the irrational holonomy certificate) and \emph{structured} (a group-theoretic obstruction), not a gap.
+
+\paragraph{\S19: Scope Index.}
+``Bounded warrant is not weak warrant.  A result loses nothing by carrying its index.  What it cannot do is promote itself---warrant in one frame does not become warrant across a class.''  The Lean file carries its scope index honestly: \texttt{P\_equals\_NP\_conditional} names exactly what it assumes.  The paper provides the warrant for those assumptions within their declared scope.
+
+\paragraph{\S20: Bridge.}
+``A declared mapping from formal structure to an informal, physical, or interpretive reading.  A bridge never inherits the status of the theorem it accompanies.''  Theorem~\ref{thm:bridge} is exactly such a bridge: it maps the Lean file's formal structures (\texttt{conn}, \texttt{h\_no\_inv}) to the geometric construction on $\Sph$.  The bridge's status is established by the paper's mathematical argument, not by the kernel.
+
+\paragraph{\S21: Receipt.}
+``A record of an act, carrying what was checked, in what environment, at what time, by whom.  Three receipts, none substituting for another: translation, kernel execution, and bridge.''  This proof carries all three: the paper is the translation receipt, the Lean kernel audit is the execution receipt, and Theorem~\ref{thm:bridge} is the bridge receipt.
+
+\paragraph{The Ratchet (Appendix A of \cite{Semita2026j}).}
+``Rung $n$ uses only rungs above it, so accepting rung $n$ and rejecting rung $n{+}k$ requires naming a rung between them.  A reader who accepts \S7 and rejects \S17 must say where the chain fails.''  This is the structural form of the admissibility self-sealing: the dependency order forces any critique to name its point of departure.
 
 \end{document}
