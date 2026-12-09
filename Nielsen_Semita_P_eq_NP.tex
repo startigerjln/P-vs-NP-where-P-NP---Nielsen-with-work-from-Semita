@@ -107,7 +107,7 @@ The question is the quantifier reversal---whether a single $K$ works for all for
 \end{equation}
 Statement~\eqref{eq:collapse} is \emph{uniform collapse}, equivalent to $\Pcls = \NPcls$ by Cook--Levin completeness.  As Semita observes~\cite{Semita2026b}, the word \emph{polynomial} (from \emph{poly-}, many, and \emph{-nomial}, term) names a finite expression; the question is whether a finite expression's worth of resource suffices uniformly.
 
-Compactness is the standard mechanism for reversing $\forall\exists$ to $\exists\forall$: given a compact set $F$ covered by nested open sets $\{\widetilde{U}_k\}$, finite-subcover extraction yields a single stage $\widetilde{U}_K \supseteq F$.  For this to work, three conditions must hold simultaneously:
+Levin's search solves each formula one at a time---it runs the maze.  The question is whether someone looking at the maze from above can see that a single budget covers everything.  Compactness is that view from above: it is the standard mechanism for reversing $\forall\exists$ to $\exists\forall$.  Given a compact set $F$ covered by nested open sets $\{\widetilde{U}_k\}$, finite-subcover extraction yields a single stage $\widetilde{U}_K \supseteq F$.  The proof does not construct $K$ or exhibit the algorithm; it proves $K$ exists, which is what $\Pcls = \NPcls$ asks.  For this to work, three conditions must hold simultaneously:
 \begin{enumerate}[label=(\roman*)]
   \item $F$ is compact;
   \item each $\widetilde{U}_k$ is open;
