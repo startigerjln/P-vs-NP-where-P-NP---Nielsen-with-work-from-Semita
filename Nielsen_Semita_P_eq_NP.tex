@@ -357,6 +357,12 @@ Let $M$ be a complexity model satisfying:
 Then $\Pcls(M) = \NPcls(M)$.
 \end{corollary}
 
+\begin{remark}[What compactness does and does not say]\label{rem:compactness-precise}
+Compactness is not closedness and not finiteness.  Compactness is a \emph{covering property}: every open cover admits a finite subcover.  For $\Sph \subset \R^4$, Heine--Borel gives compactness (closed $+$ bounded).  The budget stages $\{\widetilde{U}_k\}$ are open; boundary coverage (\S\ref{sec:coupled}) ensures they cover~$F$; compactness extracts finitely many; nesting collapses them to $\widetilde{U}_K$ with $K = \max(k_1, \ldots, k_m)$; runtime $K(n+1)^K$ is polynomial.
+
+Scale is irrelevant: compactness prevents escape, not size.  No sequence can flee to a region uncovered by all stages, because every sequence on a compact space has a convergent subsequence whose limit is covered (boundary coverage) and whose nearby terms are therefore covered (openness).  The quantifier reversal $\forall\varphi\,\exists k \to \exists K\,\forall\varphi$ is a theorem of topology, not a modeling convenience.
+\end{remark}
+
 \begin{theorem}[Exact Boundary Obstruction, \texttt{boundary\_escape\_of\_no\_collapse}]\label{thm:obstruction}
 Let $\mathcal{L}$ be a Levin cover with $\neg\mathrm{UniformCollapse}(\mathcal{L})$. Then for \emph{every} topological encoding $E$ and \emph{every} compact closure $C = (F)$ of $\mathcal{L}$, there exists a genuine boundary point $x \in F$ such that
 \[
