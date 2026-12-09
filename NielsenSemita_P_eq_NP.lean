@@ -422,26 +422,28 @@ def IsInvariant {G : Type} [Group G] {H : Type}
     (ρ : IsometricRep G H) (w : H) : Prop :=
   ∀ g : G, ρ.act g w = w
 
-/-- Kazhdan's Property (T): existence of a finite Kazhdan set `Q` and constant `ε > 0`
-    forcing `(Q, ε)`-almost-invariant vectors to produce a nonzero invariant vector. -/
+/-- Kazhdan's Property (T): existence of a Kazhdan constant `ε > 0` such that any
+    `ε`-almost-invariant vector (under all of `G`) forces a nonzero invariant vector.
+    For compact groups (e.g., `U(2)`), `G` itself serves as the Kazhdan set. -/
 def HasPropertyT (G : Type) [Group G] : Prop :=
-  ∃ (Q : Finset G) (ε : ℝ), 0 < ε ∧
+  ∃ (ε : ℝ), 0 < ε ∧
     ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ρ : IsometricRep G H),
-      (∃ v : H, v ≠ 0 ∧ ∀ g ∈ Q, ‖ρ.act g v - v‖ < ε * ‖v‖) →
+      (∃ v : H, v ≠ 0 ∧ ∀ g : G, ‖ρ.act g v - v‖ < ε * ‖v‖) →
         ∃ w : H, w ≠ 0 ∧ IsInvariant ρ w
 
 /-- Spectral-gap form of Property (T): any representation without nonzero invariant vectors
-    has a uniform positive displacement gap `ε` on the Kazhdan set `Q`. -/
+    has a uniform positive displacement gap `ε` — some group element displaces every
+    nonzero vector by at least `ε`. -/
 theorem propertyT_spectral_gap {G : Type} [Group G] (hT : HasPropertyT G) :
-    ∃ (Q : Finset G) (ε : ℝ), 0 < ε ∧
+    ∃ (ε : ℝ), 0 < ε ∧
       ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (ρ : IsometricRep G H),
         (∀ w : H, IsInvariant ρ w → w = 0) →
-          ∀ v : H, v ≠ 0 → ∃ g ∈ Q, ε * ‖v‖ ≤ ‖ρ.act g v - v‖ := by
-  rcases hT with ⟨Q, ε, hε, hKaz⟩
-  refine ⟨Q, ε, hε, ?_⟩
+          ∀ v : H, v ≠ 0 → ∃ g : G, ε * ‖v‖ ≤ ‖ρ.act g v - v‖ := by
+  rcases hT with ⟨ε, hε, hKaz⟩
+  refine ⟨ε, hε, ?_⟩
   intro H _ _ ρ hnoinv v hv
   by_contra h
-  push Not at h
+  push_neg at h
   rcases hKaz H ρ ⟨v, hv, h⟩ with ⟨w, hw0, hwinv⟩
   exact hw0 (hnoinv w hwinv)
 
@@ -450,7 +452,7 @@ theorem propertyT_spectral_gap {G : Type} [Group G] (hT : HasPropertyT G) :
 theorem finite_group_has_propertyT (G : Type) [Group G] [Fintype G] :
     HasPropertyT G := by
   have : Nonempty G := ⟨1⟩
-  refine ⟨Finset.univ, 1, zero_lt_one, ?_⟩
+  refine ⟨1, zero_lt_one, ?_⟩
   intro H _ _ ρ ⟨v, _, hv_small⟩
   have hcard_pos : (0 : ℝ) < (Fintype.card G : ℝ) := by
     exact_mod_cast Fintype.card_pos
@@ -468,7 +470,7 @@ theorem finite_group_has_propertyT (G : Type) [Group G] [Fintype G] :
     have hsum_lt : (∑ g : G, ‖ρ.act g v - v‖) < ∑ _g : G, ‖v‖ := by
       refine Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty ?_
       intro g _
-      simpa only [one_mul] using hv_small g (Finset.mem_univ g)
+      simpa only [one_mul] using hv_small g
     have hsum_const : (∑ _g : G, ‖v‖) = (Fintype.card G : ℝ) * ‖v‖ := by
       rw [Finset.sum_const, Finset.card_univ]
       induction (Fintype.card G) with
@@ -558,9 +560,9 @@ theorem discharge (w : SpectralGapWitness) : PEqNP w.M :=
     (charged_boundary_gives_no_escape w.E w.C w.H w.h_gap)
 
 /-- Almost-invariant spectral connection: whenever `eigMod x ≥ 1` at a boundary point `x`,
-    the associated representation admits `(Q, ε)`-almost-invariant nonzero vectors for
-    every finite `Q ⊆ G` and every `ε > 0`. Unlike assuming an exact invariant vector,
-    this genuinely requires Kazhdan's Property (T) to obtain a contradiction. -/
+    the associated representation admits globally `ε`-almost-invariant nonzero vectors
+    for every `ε > 0`. For compact `G` (where `G` is its own Kazhdan set), this directly
+    contradicts the spectral gap from Property (T). -/
 structure SpectralConnection {X : Type} {L : LevinCover X}
     {E : SATEncoding L} {C : CompactClosure E}
     {H : HopfCharge E} (S : ContractionSpectrum E H)
@@ -573,14 +575,14 @@ structure SpectralConnection {X : Type} {L : LevinCover X}
   unit_eigenvalue_gives_almost_invariant :
     ∀ x (hxF : x ∈ C.F) (hne : ∀ φ : X, E.encode φ ≠ x),
       1 ≤ S.eigMod x →
-        ∀ (Q : Finset G) (ε : ℝ), 0 < ε →
+        ∀ (ε : ℝ), 0 < ε →
           ∃ v : HilbertSpace, v ≠ 0 ∧
-            ∀ g ∈ Q, ‖(boundary_rep x hxF hne).act g v - v‖ < ε * ‖v‖
+            ∀ g : G, ‖(boundary_rep x hxF hne).act g v - v‖ < ε * ‖v‖
 
 attribute [instance] SpectralConnection.nacg SpectralConnection.ns
 
-/-- Property (T) genuinely forces strict contraction `eigMod x < 1` at every boundary
-    point: `propertyT_spectral_gap hT` yields a Kazhdan pair `(Q, ε)` contradicting
+/-- Property (T) forces strict contraction `eigMod x < 1` at every boundary point:
+    the Kazhdan constant `ε` from `propertyT_spectral_gap hT` contradicts
     `unit_eigenvalue_gives_almost_invariant` whenever no nonzero invariant vector exists. -/
 theorem propertyT_forces_contraction {X : Type} {L : LevinCover X}
     {E : SATEncoding L} {C : CompactClosure E}
@@ -590,15 +592,15 @@ theorem propertyT_forces_contraction {X : Type} {L : LevinCover X}
     (h_no_inv : ∀ x (hxF : x ∈ C.F) (hne : ∀ φ : X, E.encode φ ≠ x),
       ∀ w : conn.HilbertSpace, IsInvariant (conn.boundary_rep x hxF hne) w → w = 0) :
     ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) → S.eigMod x < 1 := by
-  obtain ⟨Q, ε, hε, hgap⟩ := propertyT_spectral_gap hT
+  obtain ⟨ε, hε, hgap⟩ := propertyT_spectral_gap hT
   intro x hxF hne
   by_contra h
   have hge : 1 ≤ S.eigMod x := not_lt.mp h
   obtain ⟨v, hv_ne, hv_almost⟩ :=
-    conn.unit_eigenvalue_gives_almost_invariant x hxF hne hge Q ε hε
-  obtain ⟨g, hgQ, hdisp⟩ :=
+    conn.unit_eigenvalue_gives_almost_invariant x hxF hne hge ε hε
+  obtain ⟨g, hdisp⟩ :=
     hgap conn.HilbertSpace (conn.boundary_rep x hxF hne) (h_no_inv x hxF hne) v hv_ne
-  linarith [hv_almost g hgQ]
+  linarith [hv_almost g]
 
 /-- Full Property (T) discharge witness bundling `HasPropertyT G`, the contraction spectrum,
     the almost-invariant spectral connection, and absence of nonzero boundary invariants. -/

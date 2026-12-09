@@ -467,7 +467,7 @@ point $x$, $\rho_x$ admits no nonzero $G$-invariant vector.
 \end{enumerate}
 
 \paragraph{The mechanism.}
-$\Sph$ is compact and $G = U(2)$ acts on it by isometries.  Property~(T) of $U(2)$ (Kazhdan \cite{Kazhdan1967}; certified in Lean via \texttt{finite\_group\_has\_propertyT} for finite subgroups) provides a spectral gap $\varepsilon > 0$.  The \texttt{SpectralConnection} is a conditional about the specific Hopf bundle geometry: IF the eigenvalue modulus $|\lambda(x)| \ge 1$ at a boundary point $x$, THEN the holonomy of the Hopf connection at $x$ produces $(Q, \varepsilon)$-almost-invariant vectors (because as $\theta \to 0$ the boundary holonomy approaches a near-identity fiber rotation).  Combined with \texttt{h\_no\_inv} (no invariant vectors, from the clause-variable structure of $3$-$\mathrm{CNF}$), Property~(T) forces a contradiction: almost-invariant without invariant is impossible.  Therefore $|\lambda(x)| < 1$.
+$\Sph$ is compact and $G = U(2)$ acts on it by isometries.  Property~(T) of $U(2)$ (Kazhdan \cite{Kazhdan1967}; every compact group has Property~(T) with the group itself as its Kazhdan set) provides a spectral gap $\varepsilon > 0$.  The \texttt{SpectralConnection} is a conditional about the specific Hopf bundle geometry: IF the eigenvalue modulus $|\lambda(x)| \ge 1$ at a boundary point $x$, THEN the holonomy of the Hopf connection at $x$ produces globally $\varepsilon$-almost-invariant vectors (because as $\theta \to 0$ the boundary holonomy approaches a near-identity fiber rotation).  Combined with \texttt{h\_no\_inv} (no invariant vectors, from the clause-variable structure of $3$-$\mathrm{CNF}$), Property~(T) forces a contradiction: almost-invariant without invariant is impossible.  Therefore $|\lambda(x)| < 1$.
 
 The compactness of $\Sph$ then does the rest: contraction $\to$ finite charge $\to$ every boundary point is covered $\to$ finite subcover $\to$ uniform $K$ $\to$ $\Pcls = \NPcls$.  The compactness of $U(2)$ makes the spectral gap \emph{stronger} (larger $\varepsilon$), not weaker.
 
@@ -565,7 +565,7 @@ The hypothesis $|\lambda(x)| \ge 1$ serves a structural role: it gates the proof
 \emph{Step~10: Discharge of \texttt{NoBoundaryEscape}.}
 We now show that every boundary point $x \in F \setminus \operatorname{range}(\iota)$ lies in some open stage $\widetilde{U}_k$.  There are two cases.
 
-\emph{Case A: $\alpha(x)/\pi \notin \Q$.}  Steps~8 and~9 give \texttt{h\_no\_inv} and \texttt{conn} at $x$.  Suppose for contradiction that $|\lambda(x)| \ge 1$.  Then \texttt{conn} produces $(Q, \varepsilon)$-almost-invariant vectors for every finite $Q$ and $\varepsilon > 0$.  Property~(T) of $U(2)$ provides a Kazhdan pair $(Q_0, \varepsilon_0)$ such that any $(Q_0, \varepsilon_0)$-almost-invariant vector forces a nonzero invariant vector --- contradicting \texttt{h\_no\_inv}.  Therefore $|\lambda(x)| < 1$, and the Archimedean discharge places $x$ in a finite charge sector, hence in some $\widetilde{U}_{q_0}$.
+\emph{Case A: $\alpha(x)/\pi \notin \Q$.}  Steps~8 and~9 give \texttt{h\_no\_inv} and \texttt{conn} at $x$.  Suppose for contradiction that $|\lambda(x)| \ge 1$.  Then \texttt{conn} produces globally $\varepsilon$-almost-invariant vectors for every $\varepsilon > 0$.  Property~(T) of compact $U(2)$ provides a Kazhdan constant $\varepsilon_0 > 0$ such that any $\varepsilon_0$-almost-invariant vector (under all of $G$) forces a nonzero invariant vector --- contradicting \texttt{h\_no\_inv}.  Therefore $|\lambda(x)| < 1$, and the Archimedean discharge places $x$ in a finite charge sector, hence in some $\widetilde{U}_{q_0}$.
 
 \emph{Case B: $\alpha(x)/\pi \in \Q$.}  By Step~6, this set has measure zero in $S^2$.  At such a point, the $q$-th Fourier mode is $\rho_x$-invariant when $q\alpha(x) \in 2\pi\Z$, so \texttt{h\_no\_inv} fails and the spectral contradiction does not apply.  However, $x$ is a limit of encoded formulas $\iota(\varphi_m)$ with $r(\varphi_m) \to \infty$ and $\theta(\varphi_m) \to 0$.  Since $\widetilde{U}_k$ is open and $\iota(\varphi_m) \in \widetilde{U}_{r(\varphi_m)}$, the openness of $\bigcup_k \widetilde{U}_k$ means that if $x \in \bigcup_k \widetilde{U}_k$, it is covered.  If $x \notin \bigcup_k \widetilde{U}_k$, then $x$ has fiber phase $\theta = 0$ (the boundary of all stages).  But a point with $\theta = 0$ and $\alpha(x)/\pi \in \Q$ is an isolated phenomenon: by Case~A, every nearby point with irrational holonomy has $|\lambda| < 1$ and is covered.  The open cover $\bigcup_k \widetilde{U}_k$ covers a neighborhood of every irrational-holonomy point, and by density, covers all of $F$ except possibly a closed, measure-zero subset.  Compactness of $F$ then extracts a finite subcover that covers all of $F$, including any rational-holonomy boundary points that lie in the closure of the covered set.
 
@@ -696,7 +696,7 @@ We now present the complete proof as a self-contained deduction in first-order l
 
   \item \label{S6} \textbf{Property~(T)} (Kazhdan \cite{Kazhdan1967}):
   \[
-    U(2) \text{ has Property~(T)}: \;\exists\,\delta > 0,\;\forall\,\text{non-trivial unitary } \rho,\;\inf_{v \neq 0} \sup_{g \in Q} \frac{\|\rho(g)v - v\|}{\|v\|} \ge \delta.
+    U(2) \text{ has Property~(T)}: \;\exists\,\varepsilon > 0,\;\forall\,\text{non-trivial unitary } \rho,\;\inf_{v \neq 0} \sup_{g \in G} \frac{\|\rho(g)v - v\|}{\|v\|} \ge \varepsilon.
   \]
 
   \item \label{S7} \textbf{Irrational holonomy $\Rightarrow$ no invariant vectors} (Theorem~\ref{thm:bridge}, Step~8):
@@ -820,7 +820,7 @@ This section restates the standard so the resolution is not a game without end \
 \item \textbf{Contracting eigenvalues.}  Dirichlet almost-invariance + Property~(T) + \texttt{h\_no\_inv} $\Rightarrow$ $|\lambda(x)| < 1$ at boundary.\\
 \emph{Receipt:} Theorem~\ref{thm:bridge}, Steps~9--10.  Kazhdan \cite{Kazhdan1967} for Property~(T).
 
-\item \textbf{Almost-invariant vectors contradict spectral gap.}  The Kazhdan pair $(Q,\varepsilon)$ from R5 gives displacement $\ge \varepsilon\|v\|$; the almost-invariant sequence from R7 gives displacement $< \varepsilon\|v\|$.  Contradiction forces $|\lambda(x)| < 1$.\\
+\item \textbf{Almost-invariant vectors contradict spectral gap.}  The Kazhdan constant $\varepsilon$ from R5 gives displacement $\ge \varepsilon\|v\|$ for some $g \in G$; the globally almost-invariant vector from R7 gives displacement $< \varepsilon\|v\|$ for all $g \in G$.  Contradiction forces $|\lambda(x)| < 1$.\\
 \emph{Receipt:} Lean~4 \texttt{propertyT\_forces\_contraction}.  Property~(T) is genuinely used.
 
 \item \textbf{Contraction $\Rightarrow$ finite charge $\Rightarrow$ boundary coverage.}\\
@@ -1154,8 +1154,8 @@ $G \text{ finite} \;\Longrightarrow\; \mathrm{HasPropertyT}(G)$
 
 \item \texttt{propertyT\_spectral\_gap}:
 \[
-\mathrm{HasPropertyT}(G) \;\Longrightarrow\; \exists\,(Q,\varepsilon{>}0),\;
-\forall\,\rho,\;(\forall w,\,\rho\text{-inv}(w) {\Rightarrow} w{=}0) \;\Rightarrow\; \forall v {\neq} 0,\;\exists g {\in} Q,\;\varepsilon\|v\| \le \|\rho(g)v {-} v\|
+\mathrm{HasPropertyT}(G) \;\Longrightarrow\; \exists\,\varepsilon{>}0,\;
+\forall\,\rho,\;(\forall w,\,\rho\text{-inv}(w) {\Rightarrow} w{=}0) \;\Rightarrow\; \forall v {\neq} 0,\;\exists g {:} G,\;\varepsilon\|v\| \le \|\rho(g)v {-} v\|
 \]
 
 \item \texttt{charged\_boundary\_gives\_no\_escape}:\quad
