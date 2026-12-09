@@ -27,7 +27,7 @@
 \contentsline {section}{\numberline {8}Lean~4 Verification Audit}{17}{section.8}%
 \contentsline {paragraph}{Exact Scope of the Lean Certificate.}{17}{section*.5}%
 \contentsline {paragraph}{The Specification Provision (Semita).}{17}{section*.6}%
-\contentsline {section}{\numberline {9}Formal Deductive Chain in Symbolic Logic}{18}{section.9}%
+\contentsline {section}{\numberline {9}Formal Deductive Chain in Symbolic Logic}{17}{section.9}%
 \contentsline {section}{\numberline {10}Resolution of the Clay Problem, with Provisions Restored}{20}{section.10}%
 \contentsline {paragraph}{The chain, with receipts.}{20}{section*.7}%
 \contentsline {paragraph}{Anti-circularity.}{21}{section*.8}%
@@ -35,7 +35,7 @@
 \contentsline {section}{\numberline {11}Conclusion}{21}{section.11}%
 \contentsline {paragraph}{The polynomial floor.}{22}{section*.10}%
 \contentsline {paragraph}{The core argument chain.}{22}{section*.11}%
-\contentsline {section}{\numberline {12}Metatheoretic Closure via Certificate Absence}{23}{section.12}%
+\contentsline {section}{\numberline {12}Metatheoretic Closure via Certificate Absence}{22}{section.12}%
 \contentsline {subsection}{\numberline {12.1}The Absence Theorem}{23}{subsection.12.1}%
 \contentsline {subsection}{\numberline {12.2}Application to the Parametric Form}{23}{subsection.12.2}%
 \contentsline {subsection}{\numberline {12.3}A Checker Cannot Originate}{23}{subsection.12.3}%
