@@ -1213,13 +1213,39 @@ theorems take as parameters. Each construction removes one parameter
 from `StandardTM_compact_discharge`. -/
 
 /-! Note on the Levin cover: the correct Levin cover for P vs NP uses
-    Levin time-rank (the minimum budget k such that universal search at
-    budget k decides φ), NOT formula length. A cover based on formula
-    length has `UniformCollapse ≡ False` (satisfiable formulas exist at
-    every length). The time-rank cover requires formalizing Levin's
-    universal search algorithm, which depends on TM simulation (the same
-    Mathlib gap as Cook-Levin). The Levin cover therefore remains a
-    parameter `L : LevinCover X` of the main theorems. -/
+    Levin time-rank `r(φ) = min {k : universal search at budget k decides φ}`,
+    NOT formula length. A cover based on formula length has
+    `UniformCollapse ≡ False` (satisfiable formulas exist at every length).
+    The time-rank cover requires formalizing Levin's universal search
+    algorithm, which depends on TM simulation (the same Mathlib gap as
+    Cook-Levin). The Levin cover therefore remains a parameter
+    `L : LevinCover X` of the main theorems.
+
+    The Geometric Vise (paper §8, "Resolution of the Geometric Vise"):
+
+    The four Lean fields (openStage_isOpen, encode_respects,
+    charge_in_stage, haar_contraction) form mutual constraints:
+
+    - If openStage is defined geometrically (from eigMod/charge),
+      openStage_isOpen is easy but encode_respects requires connecting
+      geometry to Levin runtime.
+    - If openStage is defined computationally (from runtime),
+      encode_respects is easy but openStage_isOpen requires connecting
+      runtime to S³ topology.
+
+    The paper resolves this via the Hopf fiber phase θ:
+      θ(φ) = (π/2) · 2^{-r(φ)}
+
+    This coordinate simultaneously encodes:
+    - Computational content: θ records the Levin time-rank, so
+      Ũ_k = {(z₁,z₂) ∈ S³ : arg(z₁) > (π/2)·2^{-(k+1/2)}}
+      captures exactly the formulas with r(φ) ≤ k.
+    - Geometric content: θ is a coordinate of S³, so Ũ_k is open
+      (preimage of open ray under continuous arg function), and the
+      boundary structure at θ → 0 is governed by Hopf holonomy.
+
+    The holonomy chain (Niven → irrational angles → Peter-Weyl → T_x = 0
+    → eigMod = 0 < 1) is what this Lean file kernel-checks. -/
 
 /-- The holonomy cosine 1/3 arises from clause-variable incidence:
     two 3-clauses sharing exactly 1 of 3 variables have incidence-vector

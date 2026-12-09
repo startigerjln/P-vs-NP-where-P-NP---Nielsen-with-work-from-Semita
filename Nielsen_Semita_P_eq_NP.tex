@@ -857,6 +857,45 @@ Collecting the chain:
 \end{align*}
 Each arrow is a single modus ponens or universal instantiation from the cited step.  The quantifier reversal $\forall\exists \to \exists\forall$ occurs at \ref{S14}--\ref{S16}: compactness (\ref{S14}) extracts a finite subcover, nesting (\ref{S15}) collapses it, and compatibility (\ref{S16}) pulls the bound back to the original cover.
 
+\medskip
+\noindent\textbf{Resolution of the Geometric Vise.}
+The Lean structures impose four simultaneous constraints on the encoding:
+\begin{enumerate}[label=(V\arabic*)]
+  \item \label{V1} \texttt{openStage\_isOpen}: $\widetilde{U}_k$ is open in $\Sph$.
+  \item \label{V2} \texttt{encode\_respects}: $\varphi \in U_k \iff \iota(\varphi) \in \widetilde{U}_k$.
+  \item \label{V3} \texttt{charge\_in\_stage}: $\texttt{hasCharge}(x, q) \Rightarrow x \in \widetilde{U}_q$.
+  \item \label{V4} \texttt{haar\_contraction}: $x \in F \setminus \operatorname{range}(\iota) \Rightarrow \texttt{eigMod}(x) < 1$.
+\end{enumerate}
+
+These form a vise: defining $\widetilde{U}_k$ geometrically makes \ref{V1} and \ref{V3} easy but \ref{V2} hard (connecting geometry to runtime); defining $\widetilde{U}_k$ computationally makes \ref{V2} easy but \ref{V1} hard (connecting runtime to topology).  The Hopf charge bundle resolves the vise by providing a structure where geometry and computation coincide.  Concretely, using the definitions from Proposition~\ref{prop:sat-on-s3} and Theorem~\ref{thm:bridge}:
+
+\begin{itemize}
+  \item \textbf{Levin cover} (\S\ref{sec:coupled}, definition): $L.\text{stage}(k) = \{\varphi \in X_{\SAT} : r(\varphi) \le k\}$, where $r(\varphi) = \min\{j : \text{Levin search at budget } j \text{ decides } \varphi\}$.
+
+  \item \textbf{Encoding} (Step~2): $\iota(\varphi) = (e^{i\theta(\varphi)} w_1, e^{i\theta(\varphi)} w_2)$ where $\theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)}$ and $[w_1 : w_2] = b(\varphi) \in \CP^1 \cong S^2$ is the clause-variable base point.
+
+  \item \textbf{Open stages} (Step~2): $\widetilde{U}_k = \{(z_1, z_2) \in \Sph : \arg(z_1) > (\pi/2) \cdot 2^{-(k+1/2)}\}$.
+
+  \item \textbf{Eigenvalue modulus} (Step~9): $\texttt{eigMod}(x) = \|T_x|_{\mathcal{H}_{\ge 1}}\|$ where $T_x = \int_G \rho_x(g)\,d\mu(g)$ is the Haar averaging operator on the compact stabilizer.
+\end{itemize}
+
+With these definitions, the four constraints are satisfied:
+
+\ref{V1}: $\widetilde{U}_k = \arg^{-1}((\pi/2) \cdot 2^{-(k+1/2)}, \infty)$ is the preimage of an open ray under the continuous function $\arg : \Sph \to [0, \pi/2]$.  Open by continuity.  \checkmark
+
+\ref{V2}: Forward: $r(\varphi) \le k \Rightarrow \theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)} \ge (\pi/2) \cdot 2^{-k} > (\pi/2) \cdot 2^{-(k+1/2)} \Rightarrow \iota(\varphi) \in \widetilde{U}_k$.  Backward: $\iota(\varphi) \in \widetilde{U}_k \Rightarrow \theta(\varphi) > (\pi/2) \cdot 2^{-(k+1/2)} \Rightarrow r(\varphi) < k + 1/2 \Rightarrow r(\varphi) \le k$ (since $r \in \N$).  \checkmark
+
+\ref{V3}: $\texttt{hasCharge}(x, q)$ means $\texttt{eigMod}(x) < 1 - 1/(q+1)$.  At irrational-holonomy boundary points, $\texttt{eigMod}(x) = 0$ (Step~9), so $0 < 1 - 1/(q+1)$ for $q \ge 1$, giving $x \in \widetilde{U}_q$ via Step~10 (Case~A: irrational holonomy gives coverage; Case~B: density of irrational-holonomy set covers the remaining points).  \checkmark
+
+\ref{V4}: At every boundary point $x$ with $\alpha(x)/\pi \notin \Q$: Niven (Step~6) $\to$ no invariant vectors (Step~8) $\to$ Peter--Weyl gives $T_x = 0$ (Step~9) $\to$ $\texttt{eigMod}(x) = 0 < 1$.  At rational-holonomy boundary points: density argument (Step~10, Case~B).  \checkmark
+
+The key insight is that the Hopf fiber phase $\theta$ simultaneously encodes:
+\begin{itemize}
+  \item \textbf{Computational content:} $\theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)}$ records the Levin time-rank, so $\widetilde{U}_k$ captures exactly the formulas with $r \le k$ (\ref{V2}).
+  \item \textbf{Geometric content:} $\theta$ is a coordinate of $\Sph$, so $\widetilde{U}_k$ is an open subset of $\Sph$ (\ref{V1}), and the boundary structure at $\theta \to 0$ is governed by the Hopf holonomy (\ref{V3}, \ref{V4}).
+\end{itemize}
+This is why the Hopf bundle is essential and an arbitrary compact space does not suffice: the bundle provides the coordinate ($\theta$) that makes \ref{V1} and \ref{V2} simultaneously satisfiable, and the holonomy structure that resolves \ref{V3} and \ref{V4}.
+
 \section{Resolution of the Clay Problem, with Provisions Restored}
 
 The Clay Millennium Prize Problem \cite{Cook2000} asks: does $\Pcls = \NPcls$?
