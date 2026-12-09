@@ -145,6 +145,43 @@ Full discharge & \texttt{discharge} & Proved: \texttt{SpectralGapWitness} $\to$ 
 \label{tab:status}
 \end{table}
 
+\section{Topological Encodings and the Cantor Profile Space}
+
+\begin{definition}[Topological Encoding and Compact Closure]
+Let $\mathcal{L} = \{U_k\}$ be a Levin cover on $X$.
+\begin{itemize}
+  \item A \emph{topological encoding} $E = (S, \tau, \iota, \{\widetilde{U}_k\})$ of $\mathcal{L}$ consists of a topological space $(S, \tau)$, an encoding map $\iota : X \to S$, and a family of subsets $\widetilde{U}_k \subseteq S$ such that:
+  \begin{enumerate}[label=(\arabic*)]
+    \item each $\widetilde{U}_k$ is open in $(S, \tau)$;
+    \item $\widetilde{U}_k \subseteq \widetilde{U}_{k+1}$ for all $k \in \N$;
+    \item for every $k \in \N$ and $\varphi \in X$, $\varphi \in U_k \iff \iota(\varphi) \in \widetilde{U}_k$.
+  \end{enumerate}
+  \item A \emph{compact closure} $C = (F)$ for $E$ is a compact subset $F \subseteq S$ satisfying $\iota(\varphi) \in F$ for all $\varphi \in X$.
+  \item The encoding satisfies \emph{closure coverage} (\texttt{CoversClosure}) if $F \subseteq \bigcup_{k \in \N} \widetilde{U}_k$.
+  \item The encoding satisfies \emph{pointwise boundary non-escape} (\texttt{NoBoundaryEscape}) if
+  \begin{equation}\label{eq:nobdy}
+    \forall x \in F,\quad \bigl(\forall \varphi \in X,\;\iota(\varphi) \neq x\bigr) \;\Longrightarrow\; \exists k \in \N,\; x \in \widetilde{U}_k.
+  \end{equation}
+\end{itemize}
+\end{definition}
+
+Condition \eqref{eq:nobdy} does \emph{not} assume a single uniform bound $K$. Every boundary point $x \in F \setminus \operatorname{range}(\iota)$ is only required to belong to some individual open stage $\widetilde{U}_{k(x)}$ depending on $x$.
+
+\paragraph{Canonical Model: The Cantor Profile Space.}
+Every Levin cover admits a canonical compact encoding into the Cantor space $\{0,1\}^{\N}$ equipped with the product topology, by mapping each $\varphi \in X$ to its \emph{budget profile}
+\[
+  \iota(\varphi) = \bigl(\mathbf{1}_{U_0}(\varphi),\,\mathbf{1}_{U_1}(\varphi),\,\mathbf{1}_{U_2}(\varphi),\,\dots\bigr) \in \{0,1\}^{\N},
+\]
+with clopen stages $\widetilde{U}_k = \{p \in \{0,1\}^{\N} : p_k = 1\}$ and compact closure $F = \cl{\iota(X)}$. By exhaustiveness and nesting, each actual profile $\iota(\varphi)$ is a step sequence $0^r 1^\omega$, leaving a unique point of $\{0,1\}^{\N}$ uncovered by $\bigcup_k \widetilde{U}_k$: the all-zero profile $0^\omega$. A basic open neighborhood of $0^\omega$ is given by a finite index set $I \subset \N$:
+\[
+  V_I = \{p \in \{0,1\}^{\N} : \forall k \in I,\; p_k = 0\}.
+\]
+For any nonempty finite $I$, let $K = \max(I)$. By monotonicity (Lemma~\ref{lem:mono}), an actual formula profile enters $V_I$ if and only if $\varphi \notin U_K$:
+\begin{equation}\label{eq:neighborhood}
+  V_I \cap \iota(X) = \emptyset \;\Longleftrightarrow\; \forall \varphi \in X,\;\varphi \in U_{\max(I)}.
+\end{equation}
+Thus $0^\omega \notin \cl{\iota(X)}$ holds if and only if some basic neighborhood $V_I$ of $0^\omega$ contains no actual formula profile, in which case its largest index $K = \max(I)$ is immediately the winning uniform budget.
+
 \section{Foundations from the Provisions Framework (Semita)}
 
 This section lifts the foundational structures from Semita's provisions framework \cite{Semita2026b}, its accompanying Lean~4 formalization, the T5 paper on P vs NP as a tail predicate \cite{Semita2026c}, and the 512-page musings that originated the program \cite{Semita2026d}. The barrier skeleton is built on Identity Cut and Seam \cite{Semita2026e}.
@@ -291,43 +328,6 @@ The chain is now explicit both in the paper and in the Lean formalization:
 \]
 The Levin stage index \emph{is} the time bound. Compactness synthesizes the uniform $K$, and $K$ \emph{is} the polynomial time bound for all of $\SAT$. The radius is time.
 \end{remark}
-
-\section{Topological Encodings and the Cantor Profile Space}
-
-\begin{definition}[Topological Encoding and Compact Closure]
-Let $\mathcal{L} = \{U_k\}$ be a Levin cover on $X$.
-\begin{itemize}
-  \item A \emph{topological encoding} $E = (S, \tau, \iota, \{\widetilde{U}_k\})$ of $\mathcal{L}$ consists of a topological space $(S, \tau)$, an encoding map $\iota : X \to S$, and a family of subsets $\widetilde{U}_k \subseteq S$ such that:
-  \begin{enumerate}[label=(\arabic*)]
-    \item each $\widetilde{U}_k$ is open in $(S, \tau)$;
-    \item $\widetilde{U}_k \subseteq \widetilde{U}_{k+1}$ for all $k \in \N$;
-    \item for every $k \in \N$ and $\varphi \in X$, $\varphi \in U_k \iff \iota(\varphi) \in \widetilde{U}_k$.
-  \end{enumerate}
-  \item A \emph{compact closure} $C = (F)$ for $E$ is a compact subset $F \subseteq S$ satisfying $\iota(\varphi) \in F$ for all $\varphi \in X$.
-  \item The encoding satisfies \emph{closure coverage} (\texttt{CoversClosure}) if $F \subseteq \bigcup_{k \in \N} \widetilde{U}_k$.
-  \item The encoding satisfies \emph{pointwise boundary non-escape} (\texttt{NoBoundaryEscape}) if
-  \begin{equation}\label{eq:nobdy}
-    \forall x \in F,\quad \bigl(\forall \varphi \in X,\;\iota(\varphi) \neq x\bigr) \;\Longrightarrow\; \exists k \in \N,\; x \in \widetilde{U}_k.
-  \end{equation}
-\end{itemize}
-\end{definition}
-
-Condition \eqref{eq:nobdy} does \emph{not} assume a single uniform bound $K$. Every boundary point $x \in F \setminus \operatorname{range}(\iota)$ is only required to belong to some individual open stage $\widetilde{U}_{k(x)}$ depending on $x$.
-
-\paragraph{Canonical Model: The Cantor Profile Space.}
-Every Levin cover admits a canonical compact encoding into the Cantor space $\{0,1\}^{\N}$ equipped with the product topology, by mapping each $\varphi \in X$ to its \emph{budget profile}
-\[
-  \iota(\varphi) = \bigl(\mathbf{1}_{U_0}(\varphi),\,\mathbf{1}_{U_1}(\varphi),\,\mathbf{1}_{U_2}(\varphi),\,\dots\bigr) \in \{0,1\}^{\N},
-\]
-with clopen stages $\widetilde{U}_k = \{p \in \{0,1\}^{\N} : p_k = 1\}$ and compact closure $F = \cl{\iota(X)}$. By exhaustiveness and nesting, each actual profile $\iota(\varphi)$ is a step sequence $0^r 1^\omega$, leaving a unique point of $\{0,1\}^{\N}$ uncovered by $\bigcup_k \widetilde{U}_k$: the all-zero profile $0^\omega$. A basic open neighborhood of $0^\omega$ is given by a finite index set $I \subset \N$:
-\[
-  V_I = \{p \in \{0,1\}^{\N} : \forall k \in I,\; p_k = 0\}.
-\]
-For any nonempty finite $I$, let $K = \max(I)$. By monotonicity (Lemma~\ref{lem:mono}), an actual formula profile enters $V_I$ if and only if $\varphi \notin U_K$:
-\begin{equation}\label{eq:neighborhood}
-  V_I \cap \iota(X) = \emptyset \;\Longleftrightarrow\; \forall \varphi \in X,\;\varphi \in U_{\max(I)}.
-\end{equation}
-Thus $0^\omega \notin \cl{\iota(X)}$ holds if and only if some basic neighborhood $V_I$ of $0^\omega$ contains no actual formula profile, in which case its largest index $K = \max(I)$ is immediately the winning uniform budget.
 
 \section{Main Formalized Theorems}
 
