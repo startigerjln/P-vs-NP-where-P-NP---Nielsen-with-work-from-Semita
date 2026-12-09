@@ -1,80 +1,80 @@
-\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
-\contentsline {paragraph}{Epistemic Scope and Verification Status.}{4}{section*.2}%
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
+\contentsline {paragraph}{Epistemic Scope and Verification Status.}{3}{section*.2}%
 \contentsline {section}{\numberline {2}Foundations from the Provisions Framework (Semita)}{4}{section.2}%
 \contentsline {subsection}{\numberline {2.1}The Logical Form}{4}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Neither Verdict Has a Finite Witness}{5}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}The Barrier Skeleton}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.2}Neither Verdict Has a Finite Witness}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}The Barrier Skeleton}{4}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}The Lambda Class Closure}{5}{subsection.2.4}%
 \contentsline {subsection}{\numberline {2.5}The Specification Gap}{5}{subsection.2.5}%
-\contentsline {subsection}{\numberline {2.6}The Adopted Unit and Its Provision}{6}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.6}The Adopted Unit and Its Provision}{5}{subsection.2.6}%
 \contentsline {subsection}{\numberline {2.7}The Four Layers of Provision}{6}{subsection.2.7}%
 \contentsline {subsection}{\numberline {2.8}Finding versus Adoption}{6}{subsection.2.8}%
-\contentsline {subsection}{\numberline {2.9}The Question and Its Metaquestion Coincide}{7}{subsection.2.9}%
-\contentsline {subsection}{\numberline {2.10}How This Paper Lifts from the Provisions}{7}{subsection.2.10}%
+\contentsline {subsection}{\numberline {2.9}The Question and Its Metaquestion Coincide}{6}{subsection.2.9}%
+\contentsline {subsection}{\numberline {2.10}How This Paper Lifts from the Provisions}{6}{subsection.2.10}%
 \contentsline {section}{\numberline {3}Complexity Preliminaries and Levin Covers}{7}{section.3}%
 \contentsline {section}{\numberline {4}Topological Encodings and the Cantor Profile Space}{8}{section.4}%
-\contentsline {paragraph}{Canonical Model: The Cantor Profile Space.}{9}{section*.3}%
+\contentsline {paragraph}{Canonical Model: The Cantor Profile Space.}{8}{section*.3}%
 \contentsline {section}{\numberline {5}Main Formalized Theorems}{9}{section.5}%
-\contentsline {section}{\numberline {6}Anti-Circularity Controls and Structural Barriers}{10}{section.6}%
+\contentsline {section}{\numberline {6}Anti-Circularity Controls and Structural Barriers}{9}{section.6}%
 \contentsline {subsection}{\numberline {6.1}The \texttt {initialSegments} Control on $\mathbb {N}$}{10}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Time Hierarchy, Relativization, and $\Pi _2^0$ Independence}{10}{subsection.6.2}%
-\contentsline {section}{\numberline {7}Proof of Boundary Non-Escape via the Hopf Charge Bundle}{11}{section.7}%
+\contentsline {section}{\numberline {7}Proof of Boundary Non-Escape via the Hopf Charge Bundle}{10}{section.7}%
 \contentsline {subsection}{\numberline {7.1}The Hopf Charge Bundle}{11}{subsection.7.1}%
 \contentsline {subsection}{\numberline {7.2}SAT Is on $S^3$: The Cook--Levin Encoding}{11}{subsection.7.2}%
 \contentsline {subsection}{\numberline {7.3}The Coupled Spectral-Gap Obligation (Tier~III, Open)}{12}{subsection.7.3}%
 \contentsline {paragraph}{The mechanism.}{12}{section*.4}%
 \contentsline {subsection}{\numberline {7.4}Why the Proof Fails for Other Complexity Classes}{13}{subsection.7.4}%
-\contentsline {subsection}{\numberline {7.5}The Lambda Principle as the Distinguishing Mechanism}{14}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.5}The Lambda Principle as the Distinguishing Mechanism}{13}{subsection.7.5}%
 \contentsline {section}{\numberline {8}Lean~4 Verification Audit}{14}{section.8}%
 \contentsline {paragraph}{Exact Scope of the Lean Certificate.}{14}{section*.5}%
 \contentsline {paragraph}{The Specification Provision (Semita).}{15}{section*.6}%
 \contentsline {section}{\numberline {9}Formal Deductive Chain in Symbolic Logic}{15}{section.9}%
 \contentsline {section}{\numberline {10}Resolution of the Clay Problem, with Provisions Restored}{17}{section.10}%
-\contentsline {paragraph}{The chain, with receipts.}{18}{section*.7}%
+\contentsline {paragraph}{The chain, with receipts.}{17}{section*.7}%
 \contentsline {paragraph}{Anti-circularity.}{18}{section*.8}%
 \contentsline {paragraph}{The standard, restated.}{18}{section*.9}%
-\contentsline {section}{\numberline {11}Conclusion}{19}{section.11}%
-\contentsline {paragraph}{The polynomial floor.}{19}{section*.10}%
+\contentsline {section}{\numberline {11}Conclusion}{18}{section.11}%
+\contentsline {paragraph}{The polynomial floor.}{18}{section*.10}%
 \contentsline {paragraph}{The core argument chain.}{19}{section*.11}%
-\contentsline {section}{\numberline {12}Metatheoretic Closure via Certificate Absence}{20}{section.12}%
-\contentsline {subsection}{\numberline {12.1}The Absence Theorem}{20}{subsection.12.1}%
+\contentsline {section}{\numberline {12}Metatheoretic Closure via Certificate Absence}{19}{section.12}%
+\contentsline {subsection}{\numberline {12.1}The Absence Theorem}{19}{subsection.12.1}%
 \contentsline {subsection}{\numberline {12.2}Application to the Parametric Form}{20}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}A Checker Cannot Originate}{21}{subsection.12.3}%
-\contentsline {subsection}{\numberline {12.4}The SAT Topology Closes the Gap}{21}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.3}A Checker Cannot Originate}{20}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}The SAT Topology Closes the Gap}{20}{subsection.12.4}%
 \contentsline {subsection}{\numberline {12.5}The Rejection Standard}{21}{subsection.12.5}%
-\contentsline {subsection}{\numberline {12.6}Admissibility Self-Sealing}{22}{subsection.12.6}%
+\contentsline {subsection}{\numberline {12.6}Admissibility Self-Sealing}{21}{subsection.12.6}%
 \contentsline {paragraph}{Formalization and Review Note.}{24}{section*.14}%
 \contentsline {paragraph}{Acknowledgments.}{24}{section*.15}%
 \contentsline {paragraph}{Note.}{24}{section*.16}%
 \contentsline {section}{\numberline {A}Complete Lean~4 + Mathlib Formalization}{24}{appendix.A}%
 \contentsline {subsection}{\numberline {A.1}Certified Deductive Chain in Symbolic Logic}{24}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}Source Code}{26}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.2}Source Code}{25}{subsection.A.2}%
 \contentsline {section}{\numberline {B}Semita on Lean Certification: Key Propositions}{26}{appendix.B}%
 \contentsline {paragraph}{Lemma 2.1 (the doubly-blind frame; Tier I).}{28}{section*.27}%
 \contentsline {paragraph}{Theorem 3.4 (the self-referential seam; Tier II).}{28}{section*.28}%
 \contentsline {paragraph}{Corollary F$^5$ (circumscription obstruction; Tier II).}{28}{section*.29}%
-\contentsline {paragraph}{The priced specification (\cite {Semita2026c}, \S 7).}{29}{section*.30}%
-\contentsline {paragraph}{Falsification surfaces (\cite {Semita2026c}, \S 9).}{29}{section*.31}%
+\contentsline {paragraph}{The priced specification (\cite {Semita2026c}, \S 7).}{28}{section*.30}%
+\contentsline {paragraph}{Falsification surfaces (\cite {Semita2026c}, \S 9).}{28}{section*.31}%
 \contentsline {paragraph}{Application to the present proof.}{29}{section*.32}%
 \contentsline {paragraph}{TranslationWithResidue (Theorem M, \cite {Semita2026g}).}{29}{section*.34}%
 \contentsline {paragraph}{Application to the present proof.}{29}{section*.35}%
 \contentsline {paragraph}{The refinement order (Theorems O--P$'$, \cite {Semita2026g}).}{29}{section*.36}%
-\contentsline {paragraph}{Metalevel discipline (\cite {Semita2026g}, \S 12).}{30}{section*.37}%
-\contentsline {paragraph}{Theorem 10 (\texttt {not\_peer\_of\_bare\_rejection}).}{30}{section*.39}%
+\contentsline {paragraph}{Metalevel discipline (\cite {Semita2026g}, \S 12).}{29}{section*.37}%
+\contentsline {paragraph}{Theorem 10 (\texttt {not\_peer\_of\_bare\_rejection}).}{29}{section*.39}%
 \contentsline {paragraph}{Theorem 12 (\texttt {bare\_rejection\_refutes\_nothing}).}{30}{section*.40}%
 \contentsline {paragraph}{Theorem 21 (\texttt {defective\_rejection\_does\_not\_establish\_validity}).}{30}{section*.41}%
 \contentsline {paragraph}{Theorem 22 (\texttt {bare\_rejection\_coexists\_with\_a\_false\_claim}).}{30}{section*.42}%
 \contentsline {paragraph}{Theorem 24 (\texttt {one\_standard\_both\_sides}).}{30}{section*.43}%
 \contentsline {paragraph}{Application to the present proof.}{30}{section*.44}%
 \contentsline {paragraph}{R0 (No unreceipted load-bearing edge).}{30}{section*.46}%
-\contentsline {paragraph}{Theorem 1 (Double-Edged Receipt Theorem).}{31}{section*.47}%
-\contentsline {paragraph}{Corollary 1 (Skepticism is not a negative receipt).}{31}{section*.48}%
-\contentsline {paragraph}{Corollary 2 (No downstream laundering).}{31}{section*.49}%
-\contentsline {paragraph}{The compact statement.}{31}{section*.50}%
+\contentsline {paragraph}{Theorem 1 (Double-Edged Receipt Theorem).}{30}{section*.47}%
+\contentsline {paragraph}{Corollary 1 (Skepticism is not a negative receipt).}{30}{section*.48}%
+\contentsline {paragraph}{Corollary 2 (No downstream laundering).}{30}{section*.49}%
+\contentsline {paragraph}{The compact statement.}{30}{section*.50}%
 \contentsline {paragraph}{Application to the present proof.}{31}{section*.51}%
-\contentsline {paragraph}{\S 5: Admissible.}{32}{section*.55}%
-\contentsline {paragraph}{\S 6: Transport.}{32}{section*.56}%
-\contentsline {paragraph}{\S 12: Residue.}{32}{section*.57}%
+\contentsline {paragraph}{\S 5: Admissible.}{31}{section*.55}%
+\contentsline {paragraph}{\S 6: Transport.}{31}{section*.56}%
+\contentsline {paragraph}{\S 12: Residue.}{31}{section*.57}%
 \contentsline {paragraph}{\S 19: Scope Index.}{32}{section*.58}%
 \contentsline {paragraph}{\S 20: Bridge.}{32}{section*.59}%
 \contentsline {paragraph}{\S 21: Receipt.}{32}{section*.60}%
