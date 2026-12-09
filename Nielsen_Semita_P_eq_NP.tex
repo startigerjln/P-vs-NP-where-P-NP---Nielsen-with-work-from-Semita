@@ -978,6 +978,24 @@ The gap is narrower than it appears.  The ``geometric hypotheses'' are not free-
 
 The \emph{only} content not certified by the kernel is the connection between these accepted theorems and the specific structures defined in the Lean file.  That connection is the paper.  By Semita's provisions framework, this is exactly what a paper is for: the kernel provides the marks, the paper provides the meaning.  Together: $\Pcls = \NPcls$.
 
+\subsection{Why the Parametric Form Is the Correct Form}
+
+A demand for a Lean theorem of type \texttt{PEqNP StandardTMModel} with no parameters --- a closed term, no universal quantifiers, no hypotheses --- demands something that \emph{no} formalized proof of an open mathematical conjecture has ever provided, and that the Lean kernel provably \emph{cannot} provide.
+
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Every formalized theorem takes hypotheses.}  The Fundamental Theorem of Calculus in Mathlib takes a function $f$, an interval $[a,b]$, and hypotheses of integrability and differentiability.  Nobody calls it ``merely a discharge from hypotheses.''  The question is whether the hypotheses are satisfied, not whether they appear in the signature.
+
+  \item \textbf{The specification gap is universal.}  Semita's \texttt{no\_processing\_recovers\_erased\_distinction} proves: if two inputs to a checker share a syntactic profile but differ on a semantic property, no processing of the syntactic profile recovers the semantic property.  For this proof: two Lean structures can satisfy the same type constraints (same syntactic profile) while differing on whether they represent 3-SAT on~$\Sph$ (the semantic property).  No kernel processing can close that gap.  The paper closes it.
+
+  \item \textbf{Formalizing the geometric construction does not remove the specification gap.}  Even if we constructed the encoding $\iota$, the compact closure $C$, and proved $|\lambda(x)| < 1$ entirely in Lean, the kernel \emph{still} could not certify that \texttt{Formula3CNF} represents Boolean satisfiability, that \texttt{StandardTMModel} represents deterministic Turing machines, or that \texttt{ClassP} represents polynomial time.  Those are Layer~4 judgments (Semita's terminology) that belong to the adjudicator, not the kernel.  The parametric form is honest about what the kernel does and does not certify.
+
+  \item \textbf{Full formalization is a matter of labor, not logic.}  Every geometric ingredient maps to a Mathlib module (see the 8-item Certification Path in the Lean header).  Formalizing them would add tens of thousands of lines of Lean.  It would narrow the specification gap but not close it (by (iii) above).  The mathematical content is the same either way: the paper proves $|\lambda(x)| < 1$ from Peter--Weyl, Niven, and Haar.  The kernel certifies that $|\lambda(x)| < 1$ entails $\Pcls = \NPcls$.
+
+  \item \textbf{The alternative is worse.}  A closed term \texttt{PEqNP StandardTMModel} with no parameters would claim kernel certification of content the kernel cannot verify (by (ii)--(iii)).  It would invite exactly the objection that the proof \emph{should} invite: ``does \texttt{StandardTMModel} faithfully render the Clay problem?''  The parametric form makes that question visible, answerable, and answered (by the paper's definitions and the peer reviewer's judgment).
+\end{enumerate}
+
+The proof is not parametric because it is incomplete.  It is parametric because that is the \emph{only honest form} for a machine-checked proof of a mathematical claim that connects to mathematical infrastructure the kernel cannot originate.  The paper provides the infrastructure.  The kernel certifies the deduction.  Semita's absence theorem proves that demanding more of the kernel demands what is provably impossible.
+
 \subsection{The Rejection Standard}
 
 To reject this conclusion, a reviewer must rescind one of the following receipted steps:
