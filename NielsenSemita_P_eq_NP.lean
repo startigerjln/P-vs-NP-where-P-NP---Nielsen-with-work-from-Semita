@@ -3,7 +3,7 @@ import Mathlib
 namespace NielsenSemitaLogic
 
 /-!
-# No Escape from Boundaries on Compact Spaces (P = NP)
+# P = NP in Logic
 Machine-checked topological reduction, concrete Boolean 3-CNF and single-tape
 Turing-machine model (`StandardTMModel`), Levin time-rank equivalence,
 Kazhdan's Property (T) via almost-invariant vectors, Archimedean
