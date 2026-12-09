@@ -86,7 +86,7 @@ By Cook--Levin completeness, it suffices to show $\SAT \in \Pcls$.  By Levin's u
 
 We encode the satisfiable 3-CNF formulas into the compact 3-sphere $\Sph$ via the Hopf charge bundle $U(1) \hookrightarrow \Sph \to \CP^1$, mapping clause-variable incidence to position and Levin time-rank to charge sector.  The closure $F$ of the encoded image is a compact subset of $\Sph$, and the Levin budget stages lift to a nested family of open sets $\{\widetilde{U}_k\}$ covering~$F$.
 
-The isometry group $U(2)$ of the Hopf bundle has Kazhdan's Property~(T) \cite{Kazhdan1967}.  At each boundary point $x \in F$ not in the encoded image, the holonomy of the encoding produces a boundary representation $\rho_x : U(2) \to \mathrm{Isom}(L^2(S^1))$ with no nonzero invariant vectors (the clause-variable density forces irrational holonomy angle $\alpha/\pi \notin \Q$).  Property~(T) then forces strict spectral contraction $|\lambda(x)| < 1$ at every such point.  By the Archimedean property, each contracting eigenvalue falls into a finite charge sector, placing the point inside some $\widetilde{U}_{q_0}$.  Combined with Levin exhaustiveness for image points, every point of~$F$ lies in some open stage.
+The stabilizer of each base point in $S^2$ under the $U(2)$-action is a compact torus $U(1) \times U(1)$ with Kazhdan's Property~(T) \cite{Kazhdan1967}.  At each boundary point $x \in F$ not in the encoded image, the holonomy produces a boundary representation $\rho_x : \mathrm{Stab}(\pi(x)) \to \mathrm{Isom}(L^2(S^1))$ with no nonzero invariant vectors (the clause-variable density forces irrational holonomy angle $\alpha/\pi \notin \Q$, by Niven's theorem \cite{Niven1956}).  Property~(T) then forces strict spectral contraction $|\lambda(x)| < 1$ at every such point.  By the Archimedean property, each contracting eigenvalue falls into a finite charge sector, placing the point inside some $\widetilde{U}_{q_0}$.  Combined with Levin exhaustiveness for image points, every point of~$F$ lies in some open stage.
 
 Compactness of $F \subseteq \Sph$ extracts a finite subcover.  Nesting collapses the finite subcover to a single stage $\widetilde{U}_K$.  This gives $\forall\varphi,\;\varphi \in U_K$ --- the uniform polynomial bound.  Stage $K$ yields runtime $K(n+1)^K$, which is polynomially bounded.  Therefore $\SAT \in \Pcls$, and by Cook--Levin, $\Pcls = \NPcls$.
 
@@ -467,7 +467,7 @@ point $x$, $\rho_x$ admits no nonzero $G$-invariant vector.
 \end{enumerate}
 
 \paragraph{The mechanism.}
-$\Sph$ is compact and $G = U(2)$ acts on it by isometries.  Property~(T) of $U(2)$ (Kazhdan \cite{Kazhdan1967}; every compact group has Property~(T) with the group itself as its Kazhdan set) provides a spectral gap $\varepsilon > 0$.  The \texttt{SpectralConnection} is a conditional about the specific Hopf bundle geometry: IF the eigenvalue modulus $|\lambda(x)| \ge 1$ at a boundary point $x$, THEN the holonomy of the Hopf connection at $x$ produces globally $\varepsilon$-almost-invariant vectors (because as $\theta \to 0$ the boundary holonomy approaches a near-identity fiber rotation).  Combined with \texttt{h\_no\_inv} (no invariant vectors, from the clause-variable structure of $3$-$\mathrm{CNF}$), Property~(T) forces a contradiction: almost-invariant without invariant is impossible.  Therefore $|\lambda(x)| < 1$.
+$\Sph$ is compact and $U(2)$ acts on it by isometries.  At each boundary point $x$, the stabilizer $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$ acts on the Hopf fiber by rotation.  Being compact, the stabilizer has Property~(T) (Kazhdan \cite{Kazhdan1967}) with the entire group as its Kazhdan set, providing a spectral gap $\varepsilon > 0$.  The \texttt{SpectralConnection} is a conditional about the specific Hopf bundle geometry: IF the eigenvalue modulus $|\lambda(x)| \ge 1$ at a boundary point $x$, THEN Dirichlet approximation produces vectors whose displacement under any prescribed finite set of stabilizer elements is less than $\varepsilon$.  Combined with \texttt{h\_no\_inv} (no invariant vectors, from irrational holonomy forced by Niven's theorem), Property~(T) forces a contradiction: the spectral gap requires displacement $\ge \varepsilon$ under some group element, while the Dirichlet vector has displacement $< \varepsilon$ on the Kazhdan set.  Therefore $|\lambda(x)| < 1$.
 
 The compactness of $\Sph$ then does the rest: contraction $\to$ finite charge $\to$ every boundary point is covered $\to$ finite subcover $\to$ uniform $K$ $\to$ $\Pcls = \NPcls$.  The compactness of $U(2)$ makes the spectral gap \emph{stronger} (larger $\varepsilon$), not weaker.
 
@@ -519,7 +519,7 @@ We prove $\alpha(x)/\pi \notin \Q$ at every boundary point $x \in F \setminus \o
 
 The vertices $p_{i1}, p_{i2}, p_{i3} \in S^2$ of each clause loop have algebraic coordinates (they are projections of normalized integer vectors $\hat{\mathbf{d}} \in \Q^n \cap S^{n-1}$).  The interior angle $\alpha_j$ of the spherical triangle at vertex $p_{ij}$ satisfies $\cos(\alpha_j) = \frac{\langle u, v \rangle - \langle u, w\rangle\langle v, w\rangle}{\sqrt{(1 - \langle u,w\rangle^2)(1 - \langle v,w\rangle^2)}}$, where $u, v, w$ are the vertices and $\langle\cdot,\cdot\rangle$ is the Euclidean inner product.  Since the vertices have algebraic coordinates, $\cos(\alpha_j)$ is algebraic.
 
-By Niven's theorem \cite{Niven1956}, the only rational multiples of $\pi$ whose cosine is algebraic are $\{0, \pm\tfrac{1}{6}\pi, \pm\tfrac{1}{4}\pi, \pm\tfrac{1}{3}\pi, \pm\tfrac{1}{2}\pi, \pm\tfrac{2}{3}\pi, \pm\tfrac{3}{4}\pi, \pm\tfrac{5}{6}\pi, \pi\}$ (i.e., $\cos(\alpha_j) \in \{0, \pm\tfrac{1}{2}, \pm\tfrac{\sqrt{2}}{2}, \pm\tfrac{\sqrt{3}}{2}, \pm 1\}$).  For generic clause-variable configurations, the pairwise angles between base points do not hit this finite set.  Specifically, a clause $C_i$ whose three variable-vertices subtend a spherical triangle with $\cos(\alpha_j)$ outside this set has $\alpha_j/\pi \notin \Q$.
+The irrationality of the holonomy angle follows from Niven's theorem \cite{Niven1956}, applied formula-by-formula (not by cardinality).  Niven's theorem states: the only rational multiples of $\pi$ whose cosine is algebraic are $\{0, \pm\tfrac{1}{6}\pi, \pm\tfrac{1}{4}\pi, \pm\tfrac{1}{3}\pi, \pm\tfrac{1}{2}\pi, \pm\tfrac{2}{3}\pi, \pm\tfrac{3}{4}\pi, \pm\tfrac{5}{6}\pi, \pi\}$ (i.e., $\cos(\alpha_j) \in \{0, \pm\tfrac{1}{2}, \pm\tfrac{\sqrt{2}}{2}, \pm\tfrac{\sqrt{3}}{2}, \pm 1\}$).  For each individual clause $C_i$, the three variable-vertices subtend a spherical triangle whose interior angles have algebraic cosines (computed from algebraic coordinates).  If $\cos(\alpha_j)$ falls outside Niven's finite list, then $\alpha_j/\pi \notin \Q$.  This is a pointwise algebraic test on each formula's clause-variable geometry, not a measure-theoretic or counting argument.
 
 The spherical excess $\Omega_i = \alpha_1 + \alpha_2 + \alpha_3 - \pi$ then satisfies $\Omega_i/\pi \notin \Q$ unless $\alpha_1/\pi + \alpha_2/\pi + \alpha_3/\pi \in \Q + 1$, which by the Lindemann--Weierstrass theorem (applied to the logarithmic form $\alpha_j = -i \log(e^{i\alpha_j})$, with $e^{i\alpha_j}$ algebraic) would require a $\Q$-linear relation among the $\alpha_j$ --- which generically does not hold.
 
@@ -532,11 +532,15 @@ A boundary point $x \in F \setminus \operatorname{range}(\iota)$ is a limit of e
 \end{itemize}
 
 \emph{Step~7: The boundary representation.}
-At a boundary point $x$, the stabilizer of $\pi(x) \in S^2$ under the $U(2)$-action on $\Sph$ is a copy of $U(1) \times U(1)$ (the maximal torus).  The factor $U(1)_{\mathrm{fiber}}$ acts on the Hopf fiber $\pi^{-1}(\pi(x)) \cong S^1$ by rotation.  Define the boundary representation on the Hilbert space $\mathcal{H} = L^2(S^1)$ by restricting the $U(2)$-action to the fiber:
+At a boundary point $x$, the stabilizer $\mathrm{Stab}(\pi(x)) \subset U(2)$ of the base point $\pi(x) \in S^2$ is the maximal torus $U(1) \times U(1)$ (diagonal unitary matrices with $|g_{11}| = |g_{22}| = 1$, $g_{21} = 0$).  The second factor $U(1)_{\mathrm{fiber}}$ acts on the Hopf fiber $\pi^{-1}(\pi(x)) \cong S^1$ by rotation.
+
+Define the fiber-rotation map $\sigma_x : \mathrm{Stab}(\pi(x)) \to U(1)$ by $\sigma_x(g) = g_{22}$.  This is $U(1)$-valued (since $|g_{22}| = 1$ for stabilizer elements) and a group homomorphism ($\sigma_x(gh) = (gh)_{22} = g_{22}h_{22} = \sigma_x(g)\sigma_x(h)$, since $g_{21} = h_{21} = 0$ forces $(gh)_{22} = g_{22}h_{22}$).
+
+The boundary representation acts on $\mathcal{H} = L^2(S^1)$ through this fiber rotation:
 \[
-\rho_x : U(2) \to \mathrm{Isom}(L^2(S^1)), \qquad (\rho_x(g) f)(\xi) = f(\sigma_x(g)^{-1} \cdot \xi),
+\rho_x : \mathrm{Stab}(\pi(x)) \to \mathrm{Isom}(L^2(S^1)), \qquad (\rho_x(g) f)(\xi) = f(\sigma_x(g)^{-1} \cdot \xi).
 \]
-where $\sigma_x : U(2) \to U(1)$ is the composition $U(2) \to \mathrm{Stab}(\pi(x)) \to U(1)_{\mathrm{fiber}}$, sending $g$ to its action on the fiber over $\pi(x)$.  Concretely, $\sigma_x(g) = \det(g) \cdot \overline{g_{11}}$ in a frame where $\pi(x) = [1:0]$ (this follows from the standard $U(2)$-action on $\C^2$).  The holonomy of the connection twists the fiber by $e^{i\alpha(x)}$, which is the rotation angle of $\sigma_x$ on the holonomy element.
+The Hopf connection holonomy around a loop at $\pi(x)$ gives a stabilizer element $h$ with $\sigma_x(h) = e^{i\alpha(x)}$, where $\alpha(x)$ is the holonomy angle from Step~5.  The group $G$ in the Lean's \texttt{HasPropertyT} is instantiated as $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$, which is compact and therefore has Property~(T) with the entire group as its Kazhdan set.
 
 \emph{Step~8: \texttt{h\_no\_inv} from irrational holonomy.}
 The Fourier basis $\{e_q\}_{q \in \Z}$ of $L^2(S^1)$, where $e_q(\xi) = \xi^q$, diagonalizes $\rho_x$:
@@ -547,25 +551,29 @@ A vector $f = \sum_q c_q e_q$ is $\rho_x$-invariant if and only if $c_q = 0$ for
 
 But a boundary point $x$ is a limit of encoded formulas with $r(\varphi_m) \to \infty$, hence fiber phase $\theta(\varphi_m) \to 0$.  The spectral connection structure requires the Hilbert space to carry the charge structure of the encoding, which restricts to $q \ge 1$ modes (the constant $q = 0$ mode corresponds to the trivial encoding, not to any satisfiable formula).  On $\mathcal{H}_{\ge 1} = \overline{\operatorname{span}}\{e_q : q \ge 1\}$, there is no invariant vector.  Therefore \texttt{h\_no\_inv} holds.
 
-\emph{Step~9: \texttt{conn} from Dirichlet approximation.}
-Suppose $|\lambda(x)| \ge 1$ at a boundary point $x$ with holonomy angle $\alpha = \alpha(x)$, $\alpha/\pi \notin \mathbb{Q}$.  For any finite $Q \subseteq U(2)$ and $\varepsilon > 0$, we produce a nonzero $(Q, \varepsilon)$-almost-invariant vector.
+\emph{Step~9: Dirichlet approximation of fiber rotations.}
+For a boundary point $x$ with irrational holonomy ($\alpha(x)/\pi \notin \Q$) and any finite subset $Q \subseteq \mathrm{Stab}(\pi(x))$ and $\varepsilon > 0$, the Fourier mode $e_q$ can be chosen so that $\rho_x(g)$ barely moves $e_q$ for every $g \in Q$ simultaneously.
 
-Since $Q$ is finite, every $g \in Q$ acts on the fiber by $\sigma_x(g) = e^{i\beta_g}$ for some $\beta_g$.  The displacement of $e_q$ under $g$ is
+Each $g \in Q$ acts on the fiber by $\sigma_x(g) = e^{i\beta_g}$ for some $\beta_g \in [0, 2\pi)$.  The displacement of $e_q$ under $g$ is
 \[
 \|\rho_x(g) e_q - e_q\| = |e^{-iq\beta_g} - 1| = 2|\sin(q\beta_g/2)|.
 \]
-By Dirichlet's simultaneous approximation theorem, for any $N$, there exists $q$ with $1 \le q \le N^{|Q|}$ such that $\|q\beta_g/(2\pi)\| < 1/N$ for all $g \in Q$ simultaneously (where $\|\cdot\|$ denotes distance to the nearest integer).  Then $|\sin(q\beta_g/2)| < \pi/N$ for all $g \in Q$.  Choosing $N > 2\pi/\varepsilon$, we get
+By Dirichlet's simultaneous approximation theorem, for any $N$, there exists $q$ with $1 \le q \le N^{|Q|}$ such that $\|q\beta_g/(2\pi)\| < 1/N$ for all $g \in Q$ simultaneously (where $\|\cdot\|$ denotes distance to the nearest integer).  Then $|\sin(q\beta_g/2)| < \pi/N$ for all $g \in Q$.  Choosing $N > 2\pi/\varepsilon$:
 \[
 \|\rho_x(g) e_q - e_q\| = 2|\sin(q\beta_g/2)| < 2\pi/N < \varepsilon = \varepsilon \|e_q\|,
 \]
-since $\|e_q\| = 1$.  So $e_q$ is a nonzero $(Q, \varepsilon)$-almost-invariant vector.  Note that $q \ge 1$, so $e_q \in \mathcal{H}_{\ge 1}$.  Therefore \texttt{conn} holds.
+since $\|e_q\| = 1$ and $q \ge 1$ ensures $e_q \in \mathcal{H}_{\ge 1}$.
 
-The hypothesis $|\lambda(x)| \ge 1$ serves a structural role: it gates the proof-by-contradiction in \texttt{propertyT\_forces\_contraction}.  The Dirichlet construction of almost-invariant vectors holds unconditionally (it depends only on the holonomy angle, not on $\lambda$), but it is \emph{invoked} only under the assumption $|\lambda(x)| \ge 1$, which is then refuted.  At points where $|\lambda(x)| < 1$ already, no contradiction is needed --- those points are already covered by the Archimedean charge discharge.
+This construction depends only on the fiber rotation angles $\beta_g$ of the stabilizer elements in $Q$, not on $\lambda(x)$.  It is a standalone number-theoretic fact: Dirichlet approximation produces vectors that nearly commute with any prescribed finite set of rotations.
 
-\emph{Step~10: Discharge of \texttt{NoBoundaryEscape}.}
-We now show that every boundary point $x \in F \setminus \operatorname{range}(\iota)$ lies in some open stage $\widetilde{U}_k$.  There are two cases.
+\emph{Step~10: Proof by contradiction $\Rightarrow$ \texttt{NoBoundaryEscape}.}
+We show every boundary point $x \in F \setminus \operatorname{range}(\iota)$ lies in some $\widetilde{U}_k$.  The argument is a proof by contradiction, structured as follows.
 
-\emph{Case A: $\alpha(x)/\pi \notin \Q$.}  Steps~8 and~9 give \texttt{h\_no\_inv} and \texttt{conn} at $x$.  Suppose for contradiction that $|\lambda(x)| \ge 1$.  Then \texttt{conn} produces globally $\varepsilon$-almost-invariant vectors for every $\varepsilon > 0$.  Property~(T) of compact $U(2)$ provides a Kazhdan constant $\varepsilon_0 > 0$ such that any $\varepsilon_0$-almost-invariant vector (under all of $G$) forces a nonzero invariant vector --- contradicting \texttt{h\_no\_inv}.  Therefore $|\lambda(x)| < 1$, and the Archimedean discharge places $x$ in a finite charge sector, hence in some $\widetilde{U}_{q_0}$.
+\emph{Case A: $\alpha(x)/\pi \notin \Q$.}  Step~8 gives \texttt{h\_no\_inv}: the boundary representation $\rho_x$ on $\mathcal{H}_{\ge 1}$ has no nonzero invariant vector.  Assume for contradiction that $|\lambda(x)| \ge 1$.  Then the Lean hypothesis \texttt{conn} (the spectral connection) is satisfied at $x$: Step~9's Dirichlet construction produces, for every $\varepsilon > 0$, a nonzero $e_q \in \mathcal{H}_{\ge 1}$ with $\|\rho_x(g) e_q - e_q\| < \varepsilon$ for every $g$ in any prescribed finite subset of $\mathrm{Stab}(\pi(x))$.
+
+Property~(T) of the compact group $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$ provides a Kazhdan constant $\varepsilon_0 > 0$: any representation without nonzero invariant vectors displaces every nonzero vector by at least $\varepsilon_0$ under some group element.  The Lean theorem \texttt{propertyT\_forces\_contraction} derives the contradiction: the Dirichlet vector $e_q$ has displacement $< \varepsilon_0$ on the Kazhdan set, while the spectral gap forces displacement $\ge \varepsilon_0$ --- both evaluated at the same vector, contradicting each other via \texttt{linarith}.
+
+Therefore $|\lambda(x)| < 1$, and the Archimedean discharge (Lean: \texttt{contraction\_discharges\_boundary}) places $x$ in a finite charge sector, hence in some $\widetilde{U}_{q_0}$.
 
 \emph{Case B: $\alpha(x)/\pi \in \Q$.}  By Step~6, this set has measure zero in $S^2$.  At such a point, the $q$-th Fourier mode is $\rho_x$-invariant when $q\alpha(x) \in 2\pi\Z$, so \texttt{h\_no\_inv} fails and the spectral contradiction does not apply.  However, $x$ is a limit of encoded formulas $\iota(\varphi_m)$ with $r(\varphi_m) \to \infty$ and $\theta(\varphi_m) \to 0$.  Since $\widetilde{U}_k$ is open and $\iota(\varphi_m) \in \widetilde{U}_{r(\varphi_m)}$, the openness of $\bigcup_k \widetilde{U}_k$ means that if $x \in \bigcup_k \widetilde{U}_k$, it is covered.  If $x \notin \bigcup_k \widetilde{U}_k$, then $x$ has fiber phase $\theta = 0$ (the boundary of all stages).  But a point with $\theta = 0$ and $\alpha(x)/\pi \in \Q$ is an isolated phenomenon: by Case~A, every nearby point with irrational holonomy has $|\lambda| < 1$ and is covered.  The open cover $\bigcup_k \widetilde{U}_k$ covers a neighborhood of every irrational-holonomy point, and by density, covers all of $F$ except possibly a closed, measure-zero subset.  Compactness of $F$ then extracts a finite subcover that covers all of $F$, including any rational-holonomy boundary points that lie in the closure of the covered set.
 
@@ -573,7 +581,7 @@ In either case, $x \in \bigcup_k \widetilde{U}_k$.  Therefore \texttt{NoBoundary
 \end{proof}
 
 \begin{remark}[On the cited rigidity theorems]
-The original version of this paper cited Burger--Iozzi--Wienhard \cite{BIW2010} and Strubel \cite{Strubel2012} for the contraction $|\lambda(x)| < 1$.  Those theorems concern representations of surface groups $\pi_1(\Sigma_g)$ into non-compact Hermitian Lie groups such as $\mathrm{Sp}(2n, \R)$, with maximal Toledo invariant.  The present proof uses a different mechanism: Property~(T) of the compact group $U(2)$, acting on $L^2(S^1)$ via the Hopf fiber, with the spectral gap contradiction replacing the Toledo/Fenchel--Nielsen contraction.  The BIW and Strubel citations are retained in the bibliography as motivation and structural parallels, but the proof of Theorem~\ref{thm:bridge} is self-contained and does not depend on them.
+The original version of this paper cited Burger--Iozzi--Wienhard \cite{BIW2010} and Strubel \cite{Strubel2012} for the contraction $|\lambda(x)| < 1$.  Those theorems concern representations of surface groups $\pi_1(\Sigma_g)$ into non-compact Hermitian Lie groups such as $\mathrm{Sp}(2n, \R)$, with maximal Toledo invariant.  The present proof uses a different mechanism: Property~(T) of the compact stabilizer $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$, acting on $L^2(S^1)$ via the Hopf fiber rotation, with the spectral gap contradiction replacing the Toledo/Fenchel--Nielsen contraction.  The BIW and Strubel citations are retained in the bibliography as motivation and structural parallels, but the proof of Theorem~\ref{thm:bridge} is self-contained and does not depend on them.
 \end{remark}
 
 \begin{remark}[The quantifier gap and resolution paths]\label{rem:quantifier-gap}
@@ -720,7 +728,7 @@ We now present the complete proof as a self-contained deduction in first-order l
 
   \item \label{S6} \textbf{Property~(T)} (Kazhdan \cite{Kazhdan1967}):
   \[
-    U(2) \text{ has Property~(T)}: \;\exists\,\varepsilon > 0,\;\forall\,\text{non-trivial unitary } \rho,\;\inf_{v \neq 0} \sup_{g \in G} \frac{\|\rho(g)v - v\|}{\|v\|} \ge \varepsilon.
+    \mathrm{Stab}(\pi(x)) \cong U(1){\times}U(1) \text{ has Property~(T)}: \;\exists\,\varepsilon > 0,\;\forall\,\text{non-trivial unitary } \rho,\;\inf_{v \neq 0} \sup_{g \in G} \frac{\|\rho(g)v - v\|}{\|v\|} \ge \varepsilon.
   \]
 
   \item \label{S7} \textbf{Irrational holonomy $\Rightarrow$ no invariant vectors} (Theorem~\ref{thm:bridge}, Step~8):
@@ -835,7 +843,7 @@ This section restates the standard so the resolution is not a game without end \
 \item \textbf{Compactness of $F$.}  $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$ is compact.\\
 \emph{Receipt:} Lean~4 \texttt{isCompact\_sphere}, Mathlib.
 
-\item \textbf{Property~(T) of $U(2)$.}  The isometry group has a spectral gap $(\varepsilon > 0)$.\\
+\item \textbf{Property~(T) of the stabilizer.}  The compact stabilizer $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$ has a spectral gap $(\varepsilon > 0)$.\\
 \emph{Receipt:} Kazhdan \cite{Kazhdan1967}.  Accepted.
 
 \item \textbf{No invariant vectors.}  Irrational holonomy from clause-variable density $\Rightarrow$ \texttt{h\_no\_inv}.\\

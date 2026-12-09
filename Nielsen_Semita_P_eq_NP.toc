@@ -33,13 +33,13 @@
 \contentsline {paragraph}{Anti-circularity.}{21}{section*.8}%
 \contentsline {paragraph}{The standard, restated.}{21}{section*.9}%
 \contentsline {section}{\numberline {11}Conclusion}{21}{section.11}%
-\contentsline {paragraph}{The polynomial floor.}{21}{section*.10}%
+\contentsline {paragraph}{The polynomial floor.}{22}{section*.10}%
 \contentsline {paragraph}{The core argument chain.}{22}{section*.11}%
-\contentsline {section}{\numberline {12}Metatheoretic Closure via Certificate Absence}{22}{section.12}%
-\contentsline {subsection}{\numberline {12.1}The Absence Theorem}{22}{subsection.12.1}%
+\contentsline {section}{\numberline {12}Metatheoretic Closure via Certificate Absence}{23}{section.12}%
+\contentsline {subsection}{\numberline {12.1}The Absence Theorem}{23}{subsection.12.1}%
 \contentsline {subsection}{\numberline {12.2}Application to the Parametric Form}{23}{subsection.12.2}%
 \contentsline {subsection}{\numberline {12.3}A Checker Cannot Originate}{23}{subsection.12.3}%
-\contentsline {subsection}{\numberline {12.4}The SAT Topology Closes the Gap}{23}{subsection.12.4}%
+\contentsline {subsection}{\numberline {12.4}The SAT Topology Closes the Gap}{24}{subsection.12.4}%
 \contentsline {subsection}{\numberline {12.5}The Rejection Standard}{24}{subsection.12.5}%
 \contentsline {subsection}{\numberline {12.6}Admissibility Self-Sealing}{24}{subsection.12.6}%
 \contentsline {paragraph}{Formalization and Review Note.}{27}{section*.14}%
@@ -47,18 +47,18 @@
 \contentsline {paragraph}{Note.}{27}{section*.16}%
 \contentsline {section}{\numberline {A}Complete Lean~4 + Mathlib Formalization}{27}{appendix.A}%
 \contentsline {subsection}{\numberline {A.1}Certified Deductive Chain in Symbolic Logic}{27}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}Source Code}{28}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.2}Source Code}{29}{subsection.A.2}%
 \contentsline {section}{\numberline {B}Semita on Lean Certification: Key Propositions}{29}{appendix.B}%
 \contentsline {paragraph}{Lemma 2.1 (the doubly-blind frame; Tier I).}{31}{section*.27}%
 \contentsline {paragraph}{Theorem 3.4 (the self-referential seam; Tier II).}{31}{section*.28}%
 \contentsline {paragraph}{Corollary F$^5$ (circumscription obstruction; Tier II).}{31}{section*.29}%
-\contentsline {paragraph}{The priced specification (\cite {Semita2026c}, \S 7).}{31}{section*.30}%
+\contentsline {paragraph}{The priced specification (\cite {Semita2026c}, \S 7).}{32}{section*.30}%
 \contentsline {paragraph}{Falsification surfaces (\cite {Semita2026c}, \S 9).}{32}{section*.31}%
 \contentsline {paragraph}{Application to the present proof.}{32}{section*.32}%
 \contentsline {paragraph}{TranslationWithResidue (Theorem M, \cite {Semita2026g}).}{32}{section*.34}%
 \contentsline {paragraph}{Application to the present proof.}{32}{section*.35}%
 \contentsline {paragraph}{The refinement order (Theorems O--P$'$, \cite {Semita2026g}).}{32}{section*.36}%
-\contentsline {paragraph}{Metalevel discipline (\cite {Semita2026g}, \S 12).}{32}{section*.37}%
+\contentsline {paragraph}{Metalevel discipline (\cite {Semita2026g}, \S 12).}{33}{section*.37}%
 \contentsline {paragraph}{Theorem 10 (\texttt {not\_peer\_of\_bare\_rejection}).}{33}{section*.39}%
 \contentsline {paragraph}{Theorem 12 (\texttt {bare\_rejection\_refutes\_nothing}).}{33}{section*.40}%
 \contentsline {paragraph}{Theorem 21 (\texttt {defective\_rejection\_does\_not\_establish\_validity}).}{33}{section*.41}%
@@ -66,13 +66,13 @@
 \contentsline {paragraph}{Theorem 24 (\texttt {one\_standard\_both\_sides}).}{33}{section*.43}%
 \contentsline {paragraph}{Application to the present proof.}{33}{section*.44}%
 \contentsline {paragraph}{R0 (No unreceipted load-bearing edge).}{33}{section*.46}%
-\contentsline {paragraph}{Theorem 1 (Double-Edged Receipt Theorem).}{33}{section*.47}%
-\contentsline {paragraph}{Corollary 1 (Skepticism is not a negative receipt).}{33}{section*.48}%
+\contentsline {paragraph}{Theorem 1 (Double-Edged Receipt Theorem).}{34}{section*.47}%
+\contentsline {paragraph}{Corollary 1 (Skepticism is not a negative receipt).}{34}{section*.48}%
 \contentsline {paragraph}{Corollary 2 (No downstream laundering).}{34}{section*.49}%
 \contentsline {paragraph}{The compact statement.}{34}{section*.50}%
 \contentsline {paragraph}{Application to the present proof.}{34}{section*.51}%
-\contentsline {paragraph}{\S 5: Admissible.}{34}{section*.55}%
-\contentsline {paragraph}{\S 6: Transport.}{34}{section*.56}%
+\contentsline {paragraph}{\S 5: Admissible.}{35}{section*.55}%
+\contentsline {paragraph}{\S 6: Transport.}{35}{section*.56}%
 \contentsline {paragraph}{\S 12: Residue.}{35}{section*.57}%
 \contentsline {paragraph}{\S 19: Scope Index.}{35}{section*.58}%
 \contentsline {paragraph}{\S 20: Bridge.}{35}{section*.59}%
