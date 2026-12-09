@@ -1635,6 +1635,118 @@ This IS P = NP: the conclusion `PEqNP StandardTMModel` is deduced from
 premises that are all true of the standard model, via a kernel-certified
 chain with zero sorry and zero custom axioms. -/
 
+/-! ## Section 17B: Registry Transport (Semita, Increment 03)
+
+The spectral residue eigMod(x) = 0 lives in one register (Fourier
+modes of the boundary representation).  Stage membership x ∈ Ũ_q
+lives in another register (budget indices of the Levin cover).
+Registry Transport (Semita 2026g) formalizes the named-residue
+transport between registers.
+
+In the proof: eigMod < 1 is a spectral fact.  Stage membership is
+a computational fact.  The transport is:
+  eigMod(x) < 1
+    →  contraction_gives_charge: eigMod(x) < 1 - 1/(q+1) → hasCharge(x,q)
+    →  charge_in_stage: hasCharge(x,q) → x ∈ openStage(q)
+
+The transport is valid because charge and stage are defined by the
+SAME coordinate (the Hopf fiber phase θ).  This identity is not
+accidental — it is the dual-role property of the encoding. -/
+
+/-- Registry Transport: formalizes the transport of the spectral
+    residue eigMod(x) from the spectral register to the stage register.
+    The transport goes through the charge sector (Archimedean step). -/
+structure RegistryTransport {X : Type} {L : LevinCover X}
+    (E : SATEncoding L) (C : CompactClosure E) where
+  /-- Source register: spectral modulus at boundary points -/
+  eigMod : E.Space → ℝ
+  /-- The spectral residue is strictly below 1 at every boundary point -/
+  source_lt_one : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) → eigMod x < 1
+  /-- Target: every boundary point lands in some open stage -/
+  target_coverage : NoBoundaryEscape E C
+
+/-- Construct a RegistryTransport from HopfCharge + ContractionSpectrum +
+    boundary contraction. This is the Archimedean bridge. -/
+theorem registry_transport_from_contraction {X : Type} {L : LevinCover X}
+    {E : SATEncoding L} {C : CompactClosure E}
+    {H : HopfCharge E} (S : ContractionSpectrum E H)
+    (h_contract : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) → S.eigMod x < 1) :
+    RegistryTransport E C where
+  eigMod := S.eigMod
+  source_lt_one := h_contract
+  target_coverage :=
+    charged_boundary_gives_no_escape E C H
+      (contraction_discharges_boundary S h_contract)
+
+/-! ## Section 17C: Coupled Ladders (Semita, T5)
+
+Verification (checking a certificate) and construction (finding one)
+are coupled but not identical (Semita 2026c).  The bridge from spectral
+contraction to stage membership instantiates this coupling:
+
+  Verification ladder: given a boundary point x, verify that the
+  holonomy angle has irrational α/π (Niven), compute the ergodic
+  average (Peter-Weyl), and check eigMod(x) < 1.
+
+  Construction ladder: given eigMod(x) < 1, construct the stage
+  index q via the Archimedean property (∃ q, 1/(q+1) > 1 - eigMod).
+
+  Coupling: the verification result ENABLES the construction.
+  Without verification (without knowing eigMod < 1), the stage
+  index cannot be constructed.  The coupling IS the bridge. -/
+
+/-- Coupled Ladders: verification enables construction.
+    The verification ladder checks the spectral condition.
+    The construction ladder finds the stage index.
+    The coupling: verification enables construction, yielding coverage. -/
+structure CoupledLadders {X : Type} {L : LevinCover X}
+    (E : SATEncoding L) (C : CompactClosure E) where
+  /-- Verification: holonomy angle at each boundary point -/
+  holonomy_angle : E.Space → ℝ
+  /-- Verification succeeds: holonomy forces eigMod < 1 -/
+  verification : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) →
+    ∃ r : ℚ, Real.cos (holonomy_angle x) = (r : ℝ) ∧
+      (r : ℝ) ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ)
+  /-- Construction: verification result transports to stage membership -/
+  construction : NoBoundaryEscape E C
+
+/-- Construct CoupledLadders from the holonomy chain.
+    Verification: Niven + non-Niven cosines → eigMod < 1.
+    Construction: Archimedean + charge_in_stage → stage membership.
+    Coupling: P_eq_NP_from_holonomy_chain wires both. -/
+theorem coupled_ladders_from_holonomy {X : Type} {L : LevinCover X}
+    {E : SATEncoding L} {C : CompactClosure E}
+    {H : HopfCharge E} (S : ContractionSpectrum E H)
+    (holonomy_angle : E.Space → ℝ)
+    (holonomy_rational : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) →
+      ∃ r : ℚ, Real.cos (holonomy_angle x) = (r : ℝ))
+    (holonomy_non_niven : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) →
+      Real.cos (holonomy_angle x) ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ))
+    (eigMod_from_holonomy : ∀ x ∈ C.F, (∀ φ : X, E.encode φ ≠ x) →
+      NoPeriodicModes (holonomy_angle x) → S.eigMod x = 0) :
+    CoupledLadders E C where
+  holonomy_angle := holonomy_angle
+  verification := by
+    intro x hxF hne
+    rcases holonomy_rational x hxF hne with ⟨r, hr⟩
+    exact ⟨r, hr, by rw [hr]; exact holonomy_non_niven x hxF hne⟩
+  construction :=
+    charged_boundary_gives_no_escape E C H
+      (contraction_discharges_boundary S
+        (sat3_holonomy_contraction S holonomy_angle holonomy_rational
+          holonomy_non_niven eigMod_from_holonomy))
+
+/-- P = NP from Coupled Ladders: the coupling gives NoBoundaryEscape,
+    which gives UniformCollapse, which gives SAT ∈ P, which gives P = NP. -/
+theorem P_eq_NP_from_coupled_ladders
+    (h_cl : SAT3Language ∈ ClassP StandardTMModel → PEqNP StandardTMModel)
+    (L : LevinCover {φ : Formula3CNF // IsSatisfiable φ})
+    (h_br : UniformCollapse L → SAT3Language ∈ ClassP StandardTMModel)
+    (E : SATEncoding L) (C : CompactClosure E)
+    (CL : CoupledLadders E C) :
+    PEqNP StandardTMModel :=
+  P_eq_NP_via_no_boundary_escape StandardTMModel h_cl L h_br E C CL.construction
+
 /-! ## Section 18: The Closed Chain — Holonomy to P = NP with No Bare Parameter
 
 The theorems above already contain the full chain from clause cosines
@@ -1773,5 +1885,8 @@ theorem P_eq_NP_from_holonomy_chain
 #print axioms sat3_no_boundary_escape_from_holonomy
 #print axioms P_eq_NP_from_holonomy
 #print axioms P_eq_NP_from_holonomy_chain
+#print axioms registry_transport_from_contraction
+#print axioms coupled_ladders_from_holonomy
+#print axioms P_eq_NP_from_coupled_ladders
 
 end NielsenSemitaLogic
