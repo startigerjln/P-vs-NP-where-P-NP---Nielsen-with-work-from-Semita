@@ -1219,7 +1219,7 @@ from `StandardTM_compact_discharge`. -/
 def sat_levin_cover : LevinCover {φ : Formula3CNF // IsSatisfiable φ} where
   stage k := {x | x.val.length ≤ k}
   nested _ _ hx := Nat.le_succ_of_le hx
-  exhaustive x := ⟨x.val.length, le_refl _⟩
+  exhaustive x := ⟨x.val.length, show x.val.length ≤ x.val.length from le_refl _⟩
 
 /-- The holonomy cosine 1/3 arises from clause-variable incidence:
     two 3-clauses sharing exactly 1 of 3 variables have incidence-vector
@@ -1227,10 +1227,8 @@ def sat_levin_cover : LevinCover {φ : Formula3CNF // IsSatisfiable φ} where
     {0, ±1/2, ±1}, so Niven's theorem (proved above) applies. -/
 theorem one_third_not_in_niven_set :
     (1/3 : ℝ) ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ) := by
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-  push_neg
-  constructor <;> [norm_num; constructor <;> [norm_num; constructor <;>
-    [norm_num; constructor <;> [norm_num; norm_num]]]]
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-- The holonomy cosine 2/3 arises from clause-variable incidence:
     two 3-clauses sharing exactly 2 of 3 variables have incidence-vector
@@ -1238,10 +1236,8 @@ theorem one_third_not_in_niven_set :
     {0, ±1/2, ±1}, so Niven's theorem applies. -/
 theorem two_thirds_not_in_niven_set :
     (2/3 : ℝ) ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ) := by
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-  push_neg
-  constructor <;> [norm_num; constructor <;> [norm_num; constructor <;>
-    [norm_num; constructor <;> [norm_num; norm_num]]]]
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+  exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-- Niven applied at cos α = 1/3: no periodic modes, eigMod = 0 < 1.
     This is the holonomy computation for clauses sharing 1 variable. -/
