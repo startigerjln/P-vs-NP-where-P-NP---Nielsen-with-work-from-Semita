@@ -1078,40 +1078,37 @@ theorem chebyP_eval : ∀ (n : ℕ) (α : ℝ),
     linarith
 termination_by n => n
 
-/-- chebyP n is monic of degree n for n ≥ 1. Proved by strong induction. -/
+/-- chebyP n is monic of degree n for n ≥ 1. -/
 theorem chebyP_monic_degree (n : ℕ) (hn : 0 < n) :
     (chebyP n).Monic ∧ (chebyP n).natDegree = n := by
-  -- Strong induction: assume for all m < n
-  have key : ∀ m : ℕ, m < n → 0 < m → (chebyP m).Monic ∧ (chebyP m).natDegree = m := by
-    intro m hm hpos
-    exact chebyP_monic_degree m hpos
   match n, hn with
   | 1, _ => exact ⟨Polynomial.monic_X, Polynomial.natDegree_X⟩
   | (n + 2), _ =>
-    have ⟨hm_prev, hd_prev⟩ := key (n + 1) (by omega) (by omega)
+    have ⟨hm_prev, hd_prev⟩ := chebyP_monic_degree (n + 1) (by omega)
     have hm_xp : (Polynomial.X * chebyP (n + 1)).Monic :=
       Polynomial.monic_X.mul hm_prev
     have hd_xp : (Polynomial.X * chebyP (n + 1)).natDegree = n + 2 := by
       have := Polynomial.Monic.natDegree_mul Polynomial.monic_X hm_prev
       rw [Polynomial.natDegree_X, hd_prev] at this; linarith
+    -- For natDegree of chebyP n: use direct recursive call (n < n+2 for termination)
     have hd_low : (chebyP n).natDegree < n + 2 := by
-      rcases n with _ | k
-      · simp [chebyP]; omega
-      · have ⟨_, hdk⟩ := key (k + 1) (by omega) (by omega)
+      by_cases hn0 : n = 0
+      · subst hn0; simp [chebyP]
+      · have ⟨_, hdk⟩ := chebyP_monic_degree n (by omega)
         omega
     have hlt : (chebyP n).natDegree < (Polynomial.X * chebyP (n + 1)).natDegree := by
       rw [hd_xp]; exact hd_low
     have hlt_neg : (-chebyP n).natDegree < (Polynomial.X * chebyP (n + 1)).natDegree := by
       rw [Polynomial.natDegree_neg]; exact hlt
     simp only [chebyP]
-    constructor
-    · show (Polynomial.X * chebyP (n + 1) - chebyP n).leadingCoeff = 1
+    exact ⟨by
+      show (Polynomial.X * chebyP (n + 1) - chebyP n).leadingCoeff = 1
       rw [sub_eq_add_neg, Polynomial.leadingCoeff,
           Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg,
           Polynomial.coeff_add, Polynomial.coeff_neg,
           Polynomial.coeff_eq_zero_of_natDegree_lt hlt, neg_zero, add_zero]
-      exact hm_xp
-    · rw [sub_eq_add_neg, Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg, hd_xp]
+      exact hm_xp,
+    by rw [sub_eq_add_neg, Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg, hd_xp]⟩
 termination_by n
 
 /-- Niven's theorem proved: if cos α is rational and not in {0, ±1/2, ±1},
