@@ -990,7 +990,15 @@ This section begins the certification of the geometric hypothesis
 
   Niven → irrational holonomy → no invariant Fourier modes → T_x = 0 → eigMod < 1
 
-Each step is stated and proved from first principles. -/
+Each step is stated and proved from first principles.
+
+Independent evidence (Semita, "Parley: Relational Sufficiency and Constructive
+Recovery," 8 Dec 2026): In a concrete integer-lattice geometry, exponential
+continuation-state counts (T8: ≥ C(k, k/2) nonequivalent prefixes) coexist with
+polynomial existential witness recovery (T2–T4). The compact averaging operator
+T_x = 0 performs the same collapse: it projects away non-invariant content without
+tracking individual mode trajectories. The polynomial bound K emerges from
+compactness of F, not from tracing which formula went where. -/
 
 /-- A holonomy angle α has no periodic Fourier modes of positive order:
     for all q ≥ 1, the q-th Fourier mode is NOT invariant under rotation by α.

@@ -1064,6 +1064,12 @@ L.~Semita (EmergenceByDesign),
 Increment~03 of the incremental proof program, 16~November~2026.
 20~machine-checked statements in Lean~4; 18~of~20 axiom-free; independently verified by \texttt{leanchecker} at trust level~0.
 
+\bibitem{Semita2026k}
+L.~Semita (EmergenceByDesign), with ChatGPT (OpenAI),
+\emph{Parley: Relational Sufficiency and Constructive Recovery},
+8~December~2026.
+Theorems T2--T8: polynomial witness recovery coexists with exponential continuation-state counts; the inability to recover a unique constructive history does not imply superpolynomial existential recovery. Exact integer lattice geometry, consequence frontier, factor elimination, and infinite scalable obstruction family.
+
 \bibitem{Niven1956}
 I.~Niven,
 \emph{Irrational Numbers},
@@ -1435,5 +1441,24 @@ Semita's \emph{Lambda Dictionary} (R4, 30~entries in dependency order) provides 
 
 \paragraph{The Ratchet (Appendix A of \cite{Semita2026j}).}
 ``Rung $n$ uses only rungs above it, so accepting rung $n$ and rejecting rung $n{+}k$ requires naming a rung between them.  A reader who accepts \S7 and rejects \S17 must say where the chain fails.''  This is the structural form of the admissibility self-sealing: the dependency order forces any critique to name its point of departure.
+
+\subsection*{Parley: Relational Sufficiency and Constructive Recovery (\cite{Semita2026k})}
+
+Semita's Parley paper proves, in a concrete constructive geometry setting on integer lattices, that exponential continuation-state counts coexist with polynomial existential witness recovery.  The central result:
+
+\begin{quote}
+\emph{The inability to recover a unique constructive history does not entail the inability to recover an admissible constructive witness in polynomial time.}
+\end{quote}
+
+The paper establishes eight theorems (T1--T8) in a fixed exact chart model:
+\begin{itemize}
+  \item \textbf{T2--T4}: Polynomial decision and witness recovery for full distance signatures, three noncollinear anchors, and two adjacent anchors under boundary/horizon conditions.
+  \item \textbf{T5}: Recovery parameterized by the \emph{chronological consequence frontier} --- polynomial when frontier width is $O(\log n)$.
+  \item \textbf{T6--T7}: Factor elimination gives polynomial recovery at bounded elimination width; an infinite triangle family has linear raw chronological width but bounded relational width (strict separation).
+  \item \textbf{T8}: An exponential continuation-state lower bound: $\binom{k}{k/2} \ge 2^k/(k+1)$ pairwise nonequivalent prefixes with identical coarse state --- yet an admissible witness for the same target is explicitly constructible in linear output length.
+\end{itemize}
+
+\paragraph{Application to the present proof.}
+The compact averaging operator $T_x = \int_G \rho_x(g)\,d\mu = 0$ on $\mathcal{H}_{\ge 1}$ performs the same collapse: it projects away all non-invariant content (the ``historical'' Fourier modes) without tracking individual mode trajectories.  The polynomial bound $K$ emerges from compactness of~$F$, not from tracing which formula went where.  Semita's T8 shows this is not an accident: exponential historical state and polynomial existential recovery coexist as a mathematical phenomenon, independent of the specific P~vs~NP mechanism.
 
 \end{document}

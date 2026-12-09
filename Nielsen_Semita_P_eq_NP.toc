@@ -44,7 +44,7 @@
 \contentsline {subsection}{\numberline {12.6}Admissibility Self-Sealing}{24}{subsection.12.6}%
 \contentsline {paragraph}{Formalization and Review Note.}{26}{section*.14}%
 \contentsline {paragraph}{Acknowledgments.}{26}{section*.15}%
-\contentsline {paragraph}{Note.}{26}{section*.16}%
+\contentsline {paragraph}{Note.}{27}{section*.16}%
 \contentsline {section}{\numberline {A}Complete Lean~4 + Mathlib Formalization}{27}{appendix.A}%
 \contentsline {subsection}{\numberline {A.1}Certified Deductive Chain in Symbolic Logic}{27}{subsection.A.1}%
 \contentsline {subsection}{\numberline {A.2}Source Code}{28}{subsection.A.2}%
@@ -78,3 +78,4 @@
 \contentsline {paragraph}{\S 20: Bridge.}{35}{section*.59}%
 \contentsline {paragraph}{\S 21: Receipt.}{35}{section*.60}%
 \contentsline {paragraph}{The Ratchet (Appendix A of \cite {Semita2026j}).}{35}{section*.61}%
+\contentsline {paragraph}{Application to the present proof.}{35}{section*.63}%
