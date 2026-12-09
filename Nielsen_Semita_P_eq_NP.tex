@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.97in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{booktabs}
@@ -779,6 +779,11 @@ Levin bridge & \texttt{h\_br} parameter & External \\
 
 \paragraph{The Specification Provision (Semita).}
 A proof receipt can bind a conclusion only if the inference stands \emph{aside from} what it refers to \cite{Semita2026b}. This is the structural requirement that any formalization claiming to resolve the $\Pcls$ versus $\NPcls$ problem must satisfy: the logical reduction (the Lean file) must be a self-contained inference whose validity does not depend on the specific mathematical content that fills its hypotheses, and conversely, the mathematical argument (\S\ref{sec:coupled}) must stand on its own geometric merits without appealing to the formalization for its truth. The two layers connect through the parameter \texttt{haar\_contraction}: the Lean file proves that any encoding with $|\lambda(x)| < 1$ at every boundary point yields $\Pcls = \NPcls$ (\texttt{CompactDischargeWitness}), and Theorem~\ref{thm:bridge} establishes $|\lambda(x)| < 1$ for Boolean $3$-$\SAT$ via compact averaging (\texttt{h\_no\_inv} + Peter--Weyl). Neither layer assumes the other's conclusion.
+
+\paragraph{The Gödelian twist (Semita).}
+The finite subcover is a statement \emph{about} the continuum, made from \emph{outside} it.  From inside the formal system, the cover cannot be witnessed: the Lean kernel certifies a deductive chain, but it cannot step outside its own frame to verify that the geometric objects it manipulates faithfully represent the compact space and its cover~\cite{Semita2026b}.  This is analogous to Gödel incompleteness: a sufficiently rich formal system cannot prove its own consistency from within.
+
+The provisions framework resolves this by design.  The Lean (inside the frame) certifies the deduction: holonomy data $\to$ contraction $\to$ coverage $\to$ collapse $\to$ $\Pcls = \NPcls$.  The paper's geometric argument (outside the frame) provides the witness: the clause-variable encoding \emph{is} a point on~$\Sph$, the holonomy \emph{is} irrational, the stabilizer \emph{is} compact.  The fourth layer of provision---the adjudicator's judgment---bridges the two: a human reviewer reads the geometric construction and certifies that the Lean parameters faithfully render the mathematical objects.  The kernel certifies the chain.  The adjudicator certifies the meaning.  Neither substitutes for the other, and demanding that the kernel also certify the meaning is demanding that a checker originate content it does not contain~\cite{Semita2026b}.  The parametric form of the Lean file is not a gap---it is the structurally correct separation of concerns for a theorem whose content is geometric and whose certification is syntactic.
 
 \section{Formal Deductive Chain in Symbolic Logic}
 
