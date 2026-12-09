@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  8 DEC 2026 18:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  8 DEC 2026 18:23
 entering extended mode
 **Nielsen_Semita_P_eq_NP.tex
 (./Nielsen_Semita_P_eq_NP.tex
@@ -390,24 +390,24 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 (./Nielsen_Semita_P_eq_NP.aux)
 \openout1 = `Nielsen_Semita_P_eq_NP.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 76.
-LaTeX Font Info:    ... okay on input line 76.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 78.
+LaTeX Font Info:    ... okay on input line 78.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -484,33 +484,24 @@ e
 \makeMPintoPDFobject=\count313
 \everyMPtoPDFconversion=\toks33
 )
-Package hyperref Info: Link coloring ON on input line 76.
+Package hyperref Info: Link coloring ON on input line 78.
  (./Nielsen_Semita_P_eq_NP.out) (./Nielsen_Semita_P_eq_NP.out)
 \@outlinefile=\write3
 \openout3 = `Nielsen_Semita_P_eq_NP.out'.
 
 \c@lstlisting=\count314
-LaTeX Font Info:    Trying to load font information for U+msa on input line 79.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 81.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 79.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 81.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-! Undefined control sequence.
-l.87 ...ional holonomy angle $\alpha/\pi \notin \Q
-                                                  $).  Property~(T) then for...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
 (./Nielsen_Semita_P_eq_NP.toc [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}])
@@ -518,7 +509,7 @@ and I'll forget about whatever was undefined.
 \openout4 = `Nielsen_Semita_P_eq_NP.toc'.
 
  [2]
-Overfull \hbox (104.26118pt too wide) in paragraph at lines 126--145
+Overfull \hbox (104.26118pt too wide) in paragraph at lines 128--147
  [][] 
  []
 
@@ -526,21 +517,21 @@ Overfull \hbox (104.26118pt too wide) in paragraph at lines 126--145
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [3]
-Overfull \hbox (46.61026pt too wide) in paragraph at lines 174--175
+Overfull \hbox (46.61026pt too wide) in paragraph at lines 176--177
 \OT1/cmr/m/n/10.95 dif-fer must read the two worlds dif-fer-ently (\OT1/cmtt/m/
 n/10.95 a[]correct[]method[]must[]tell[]the[]worlds[]apart\OT1/cmr/m/n/10.95 ).
  
  []
 
 [4] [5]
-Overfull \hbox (4.63861pt too wide) in paragraph at lines 210--211
+Overfull \hbox (4.63861pt too wide) in paragraph at lines 212--213
 \OT1/cmr/m/n/10.95 da-tion. Layer (4)---whether the def-i-ni-tions \OT1/cmtt/m/
 n/10.95 PEqNP\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 NoBoundaryEscape\OT1/cmr/
 m/n/10.95 , and \OT1/cmtt/m/n/10.95 SpectralGapWitness
  []
 
 [6] [7] [8]
-Overfull \hbox (53.47157pt too wide) in paragraph at lines 341--342
+Overfull \hbox (53.47157pt too wide) in paragraph at lines 343--344
 []\OT1/cmr/m/n/10.95 Since $\OML/cmm/m/it/10.95 F$ \OT1/cmr/m/n/10.95 is com-pa
 ct and $\OMS/cmsy/m/n/10.95 f[]g[]$ \OT1/cmr/m/n/10.95 is an open cover of $\OM
 L/cmm/m/it/10.95 F$\OT1/cmr/m/n/10.95 , Math-lib's \OT1/cmtt/m/n/10.95 IsCompac
@@ -548,176 +539,183 @@ t.elim[]finite[]subcover
  []
 
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 381.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 383.
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 381.
+(hyperref)                removing `math shift' on input line 383.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 381.
+(hyperref)                removing `math shift' on input line 383.
 
 [9]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 394.
+(hyperref)                removing `math shift' on input line 396.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\Pi' on input line 394.
+(hyperref)                removing `\Pi' on input line 396.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 394.
+(hyperref)                removing `subscript' on input line 396.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 394.
+(hyperref)                removing `superscript' on input line 396.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 394.
+(hyperref)                removing `math shift' on input line 396.
 
 [10]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 421.
+(hyperref)                removing `math shift' on input line 423.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 421.
+(hyperref)                removing `superscript' on input line 423.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 421.
+(hyperref)                removing `math shift' on input line 423.
 
 [11]
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 460.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 462.
  [12]
-Overfull \hbox (75.89294pt too wide) in paragraph at lines 488--490
-[]\OT1/cmr/m/it/10.95 Step 4: Prop-erty (T) con-tra-dic-tion. \OT1/cmr/m/n/10.9
-5 Steps 2 and 3 sat-isfy the hy-pothe-ses of \OT1/cmtt/m/n/10.95 propertyT[]for
-ces[]contraction\OT1/cmr/m/n/10.95 :
- []
-
-
-Overfull \hbox (29.25761pt too wide) in paragraph at lines 501--502
-\OT1/cmr/m/n/10.95 Ev-ery vec-tor is in-vari-ant. The Lean the-o-rem \OT1/cmtt/
-m/n/10.95 no[]almost[]inv[]connection[]for[]initialSegments
+Overfull \hbox (38.61748pt too wide) in paragraph at lines 506--508
+[]\OT1/cmr/m/it/10.95 Step 4: Com-pact clo-sure. \OT1/cmr/m/n/10.95 Let $\OML/c
+mm/m/it/10.95 F \OT1/cmr/m/n/10.95 = [] \OMS/cmsy/m/n/10.95 ^^R \OML/cmm/m/it/1
+0.95 S[]$\OT1/cmr/m/n/10.95 . Since $\OML/cmm/m/it/10.95 S[]$ \OT1/cmr/m/n/10.9
+5 is com-pact (Math-lib: \OT1/cmtt/m/n/10.95 isCompact[]sphere\OT1/cmr/m/n/10.9
+5 )
  []
 
 [13]
-Overfull \hbox (21.48636pt too wide) in paragraph at lines 519--520
+Overfull \hbox (81.48958pt too wide) in paragraph at lines 555--557
+[]\OT1/cmr/m/it/10.95 Step 10: Prop-erty (T) con-tra-dic-tion. \OT1/cmr/m/n/10.
+95 Steps 8 and 9 sat-isfy the hy-pothe-ses of \OT1/cmtt/m/n/10.95 propertyT[]fo
+rces[]contraction\OT1/cmr/m/n/10.95 :
+ []
+
+[14]
+Overfull \hbox (21.48636pt too wide) in paragraph at lines 580--581
 \OT1/cmtt/m/n/10.95 s3[]is[]compact\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 bou
 ndary[]escape[]of[]no[]collapse\OT1/cmr/m/n/10.95 , and \OT1/cmtt/m/n/10.95 ini
 tialSegments[]boundary[]escape\OT1/cmr/m/n/10.95 :
  []
 
 
-Overfull \hbox (31.11174pt too wide) in paragraph at lines 519--520
+Overfull \hbox (31.11174pt too wide) in paragraph at lines 580--581
 \OT1/cmr/m/n/10.95 de-pend solely on Lean's stan-dard log-i-cal foun-da-tion (\
 OT1/cmtt/m/n/10.95 propext\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 Classical.ch
 oice\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 Quot.sound\OT1/cmr/m/n/10.95 ). 
  []
 
 
-Overfull \hbox (18.80684pt too wide) in paragraph at lines 524--537
+Overfull \hbox (18.80684pt too wide) in paragraph at lines 585--598
  []\OT1/cmr/bx/n/10.95 Exact Scope of the Lean Cer-tifi-cate.[] \OT1/cmr/m/n/10
 .95 The file de-fines con-crete Boolean 3-CNF (\OT1/cmtt/m/n/10.95 SAT3Language
 \OT1/cmr/m/n/10.95 )
  []
 
 
-Overfull \hbox (1.58908pt too wide) in paragraph at lines 524--537
+Overfull \hbox (1.58908pt too wide) in paragraph at lines 585--598
 \OT1/cmr/m/n/10.95 di-tional dis-charge the-o-rems \OT1/cmtt/m/n/10.95 discharg
 e[]from[]propertyT \OT1/cmr/m/n/10.95 and \OT1/cmtt/m/n/10.95 StandardTM[]P[]eq
 []NP[]conditional
  []
 
 
-Overfull \hbox (58.09607pt too wide) in paragraph at lines 541--567
+Overfull \hbox (58.09607pt too wide) in paragraph at lines 602--628
  [][] 
  []
 
-[14] [15] [16]
-Overfull \hbox (17.02731pt too wide) in paragraph at lines 749--751
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[15] [16]
+Overfull \hbox (34.92778pt too wide) detected at line 694
+\OMS/cmsy/m/n/10.95 j\OML/cmm/m/it/10.95 ^^U\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/1
+0.95 x\OT1/cmr/m/n/10.95 )\OMS/cmsy/m/n/10.95 j ^^U \OT1/cmr/m/n/10.95 1  []  [
+]  []  []  []  \OMS/cmsy/m/n/10.95 ?  \OT1/cmr/m/n/10.95 =[]\OMS/cmsy/m/n/10.95
+ )  j\OML/cmm/m/it/10.95 ^^U\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 x\OT1/cmr/m
+/n/10.95 )\OMS/cmsy/m/n/10.95 j \OML/cmm/m/it/10.95 < \OT1/cmr/m/n/10.95 1\OML/
+cmm/m/it/10.95 :
+ []
+
+[17] [18]
+Overfull \hbox (17.02731pt too wide) in paragraph at lines 810--812
 \OT1/cmr/m/it/10.95 Receipt: \OT1/cmr/m/n/10.95 Lean 4 \OT1/cmtt/m/n/10.95 cont
 raction[]discharges[]boundary\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 charged[]
 boundary[]gives[]no[]escape\OT1/cmr/m/n/10.95 . 
  []
 
-[17]
-Overfull \hbox (57.48155pt too wide) in paragraph at lines 752--754
+
+Overfull \hbox (57.48155pt too wide) in paragraph at lines 813--815
 \OT1/cmr/m/it/10.95 Receipt: \OT1/cmr/m/n/10.95 Lean 4 \OT1/cmtt/m/n/10.95 no[]
 boundary[]escape[]gives[]collapse\OT1/cmr/m/n/10.95 , Math-lib \OT1/cmtt/m/n/10
 .95 IsCompact.elim[]finite[]subcover\OT1/cmr/m/n/10.95 . 
  []
 
 
-Overfull \hbox (12.77965pt too wide) in paragraph at lines 764--765
+Overfull \hbox (12.77965pt too wide) in paragraph at lines 825--826
  []\OT1/cmr/bx/n/10.95 Anti-circularity.[] \OT1/cmr/m/n/10.95 The same mech-a-n
 ism cor-rectly fails where col-lapse is known to fail: $[]$-
  []
 
-
-Overfull \hbox (1.96397pt too wide) in paragraph at lines 772--773
+[19]
+Overfull \hbox (1.96397pt too wide) in paragraph at lines 833--834
 []\OT1/cmr/m/n/10.95 Compactness trans-forms the quan-ti-fier reversal---turnin
 g Levin's point-wise search $\OMS/cmsy/m/n/10.95 8\OML/cmm/m/it/10.95 ' \OMS/cm
 sy/m/n/10.95 9\OML/cmm/m/it/10.95 k;  ' \OMS/cmsy/m/n/10.95 2
  []
 
-[18]
-Overfull \hbox (46.23756pt too wide) in paragraph at lines 787--788
+
+Overfull \hbox (46.23756pt too wide) in paragraph at lines 848--849
 []\OT1/cmr/m/n/10.95 Finite charge $\OMS/cmsy/m/n/10.95 )$ \OT1/cmr/m/n/10.95 p
 oint is in some stage $\OMS/cmsy/m/n/10.95 )$ \OT1/cmtt/m/n/10.95 NoBoundaryEsc
 ape \OT1/cmr/m/n/10.95 (\OT1/cmtt/m/n/10.95 charged[]boundary[]gives[]no[]escap
 e\OT1/cmr/m/n/10.95 ,
  []
 
-[19]
-Overfull \hbox (11.94049pt too wide) in paragraph at lines 817--818
+[20]
+Overfull \hbox (11.94049pt too wide) in paragraph at lines 878--879
 []\OT1/cmr/m/n/10.95 The ker-nel cer-ti-fied the \OT1/cmr/m/it/10.95 de-duc-tiv
 e chain\OT1/cmr/m/n/10.95 : given the pa-ram-e-ters $(\OML/cmm/m/it/10.95 M; L;
  E; C; H; S; G; h[]; []\OT1/cmr/m/n/10.95 )$,
  []
 
-
-Overfull \hbox (20.24503pt too wide) in paragraph at lines 834--835
+[21]
+Overfull \hbox (20.24503pt too wide) in paragraph at lines 895--896
 \OT1/cmr/m/n/10.95 The gap is nar-rower than it ap-pears. The ``ge-o-met-ric hy
 -pothe-ses'' are not free-floating assumptions---
  []
 
-[20]
-Overfull \hbox (47.98582pt too wide) in paragraph at lines 868--869
+[22]
+Overfull \hbox (47.98582pt too wide) in paragraph at lines 928--929
 []\OT1/cmr/bx/n/10.95 Controls\OT1/cmr/m/n/10.95 : \OT1/cmtt/m/n/10.95 initialS
 egments[]no[]collapse \OT1/cmr/m/n/10.95 and \OT1/cmtt/m/n/10.95 no[]almost[]in
 v[]connection[]for[]initialSegments
  []
 
 
-Overfull \hbox (9.24445pt too wide) in paragraph at lines 868--869
+Overfull \hbox (9.24445pt too wide) in paragraph at lines 928--929
 \OT1/cmr/m/n/10.95 for-mal-ize what dis-qual-i-fies an in-ad-mis-si-ble en-cod-
 ing --- the same sieve that re-jects $[]$,
  []
 
-! Undefined control sequence.
-l.874 ...my angle $\alpha$ with $\alpha/\pi \in \Q
-                                                  $, contradicting the irrat...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-[21] [22] [23]
-Overfull \hbox (6.21733pt too wide) in paragraph at lines 1007--1008
+[23] [24]
+Overfull \hbox (6.21733pt too wide) in paragraph at lines 1067--1068
  []\OT1/cmr/bx/n/10.95 Acknowledgments.[] \OT1/cmr/m/n/10.95 The au-thors re-ce
 ived feed-back and L[]T[]X as-sis-tance from Claude Opus 4.6
  []
 
-
-Overfull \hbox (0.57271pt too wide) in paragraph at lines 1061--1063
+[25]
+Overfull \hbox (0.57271pt too wide) in paragraph at lines 1121--1123
 []\OT1/cmtt/m/n/10.95 boundary[]escape[]of[]no[]collapse\OT1/cmr/m/n/10.95 : $\
 OMS/cmsy/m/n/10.95 : []  \OT1/cmr/m/n/10.95 =[]\OMS/cmsy/m/n/10.95 )  9\OML/cmm
 /m/it/10.95 x[]F;  \OT1/cmr/m/n/10.95 (\OMS/cmsy/m/n/10.95 8\OML/cmm/m/it/10.95
@@ -726,8 +724,8 @@ OMS/cmsy/m/n/10.95 : []  \OT1/cmr/m/n/10.95 =[]\OMS/cmsy/m/n/10.95 )  9\OML/cmm
 k;  x[][]$ 
  []
 
-[24]
-Overfull \hbox (61.57654pt too wide) detected at line 1077
+
+Overfull \hbox (61.57654pt too wide) detected at line 1137
 []\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 G\OT1/cmr/m/n/10.95 )  =[]\OMS/cmsy/m
 /n/10.95 )  9 \OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 Q; "[]\OT1/cmr/m/n/10.95 
 0)\OML/cmm/m/it/10.95 ;  \OMS/cmsy/m/n/10.95 8 \OML/cmm/m/it/10.95 ^^Z;  \OT1/c
@@ -741,13 +739,13 @@ m/it/10.95 v[]v\OMS/cmsy/m/n/10.95 k
  []
 
 
-Overfull \hbox (2.25603pt too wide) in paragraph at lines 1079--1081
+Overfull \hbox (2.25603pt too wide) in paragraph at lines 1139--1141
 []\OT1/cmtt/m/n/10.95 charged[]boundary[]gives[]no[]escape\OT1/cmr/m/n/10.95 : 
 $[]  =[]\OMS/cmsy/m/n/10.95 )  []$ 
  []
 
 
-Overfull \hbox (53.72209pt too wide) in paragraph at lines 1085--1087
+Overfull \hbox (53.72209pt too wide) in paragraph at lines 1145--1147
 []\OT1/cmtt/m/n/10.95 polynomial[]provisions\OT1/cmr/m/n/10.95 : $[]  =[]\OMS/c
 msy/m/n/10.95 )  9\OML/cmm/m/it/10.95 K;  \OT1/cmr/m/n/10.95 (\OMS/cmsy/m/n/10.
 95 8\OML/cmm/m/it/10.95 ';  '[]U[]\OT1/cmr/m/n/10.95 )  \OMS/cmsy/m/n/10.95 ^  
@@ -756,66 +754,62 @@ msy/m/n/10.95 )  9\OML/cmm/m/it/10.95 K;  \OT1/cmr/m/n/10.95 (\OMS/cmsy/m/n/10.
  []
 
 
-Overfull \hbox (41.73254pt too wide) in paragraph at lines 1099--1101
+Overfull \hbox (41.73254pt too wide) in paragraph at lines 1159--1161
 []\OT1/cmtt/m/n/10.95 no[]witness[]for[]initialSegments\OT1/cmr/m/n/10.95 : $\O
 MS/cmsy/m/n/10.95 : 9 \OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 E; C; H\OT1/cmr/m
 /n/10.95 )\OML/cmm/m/it/10.95 ;  []\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 E; C
 ; H\OT1/cmr/m/n/10.95 )[]$ 
  []
 
-
-Overfull \hbox (49.94777pt too wide) in paragraph at lines 1137--1138
+[26]
+Overfull \hbox (49.94777pt too wide) in paragraph at lines 1197--1198
 []\OT1/cmtt/m/n/10.95 StandardTM[]P[]eq[]NP[]conditional\OT1/cmr/m/n/10.95 : co
 n-crete spe-cial-iza-tion to \OT1/cmtt/m/n/10.95 StandardTMModel \OT1/cmr/m/n/1
 0.95 with \OT1/cmtt/m/n/10.95 SAT3Language 
  []
 
-[25] [26]
-Overfull \hbox (14.75899pt too wide) in paragraph at lines 1211--1212
+[27] [28]
+Overfull \hbox (14.75899pt too wide) in paragraph at lines 1271--1272
 \OT1/cmr/m/n/10.95 prov-ing two con-tra-dic-tory ``theorems''---\OT1/cmtt/m/n/1
 0.95 misscoped[]says[]equal \OT1/cmr/m/n/10.95 and \OT1/cmtt/m/n/10.95 misscope
 d[]says[]not[]equal\OT1/cmr/m/n/10.95 ---
  []
 
-[27]
-Overfull \hbox (11.03278pt too wide) in paragraph at lines 1241--1242
+[29]
+Overfull \hbox (11.03278pt too wide) in paragraph at lines 1301--1302
  []\OT1/cmr/bx/n/10.95 Falsification sur-faces ([[]], \TS1/cmr/bx/n/10.95 §\OT1
 /cmr/bx/n/10.95 9).[] \OT1/cmr/m/n/10.95 To de-feat T5, ex-hibit one of: (F1$[]
 $) an er-ror in B$[]$/C$[]$/D$[]$/3.4;
  []
 
-[28]
-Overfull \hbox (72.18274pt too wide) in paragraph at lines 1254--1255
+
+Overfull \hbox (72.18274pt too wide) in paragraph at lines 1314--1315
  []\OT1/cmr/bx/n/10.95 Application to the present proof.[] \OT1/cmr/m/n/10.95 T
 he Lean file's con-di-tional chain is ex-actly a \OT1/cmtt/m/n/10.95 Translatio
 nWithResidue\OT1/cmr/m/n/10.95 :
  []
 
-[29] [30]
-Overfull \hbox (28.31978pt too wide) in paragraph at lines 1308--1309
+[30] [31]
+Overfull \hbox (28.31978pt too wide) in paragraph at lines 1368--1369
 \OT1/cmr/m/n/10.95 si-bil-ity self-sealing prin-ci-ple for-mal-ized in \OT1/cmt
 t/m/n/10.95 admissibility[]self[]sealing \OT1/cmr/m/n/10.95 and \OT1/cmtt/m/n/1
 0.95 holonomy[]certificate\OT1/cmr/m/n/10.95 :
  []
 
-[31] [32] (./Nielsen_Semita_P_eq_NP.aux)
+[32] [33] (./Nielsen_Semita_P_eq_NP.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package rerunfilecheck Info: File `Nielsen_Semita_P_eq_NP.out' has not changed.
 
-(rerunfilecheck)             Checksum: 40176FE5AA3AE452DEAA795C25800E76;9214.
+(rerunfilecheck)             Checksum: C53B0451DCAB183721B0B0145D9C3D72;8845.
  ) 
 Here is how much of TeX's memory you used:
- 13508 strings out of 476106
- 204096 string characters out of 5793933
- 1942975 words of memory out of 5000000
- 35046 multiletter control sequences out of 15000+600000
+ 13504 strings out of 476106
+ 204052 string characters out of 5793933
+ 1946975 words of memory out of 5000000
+ 35045 multiletter control sequences out of 15000+600000
  578951 words of font info for 114 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  75i,18n,79p,1136b,633s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -843,16 +837,17 @@ cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss17.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texli
-ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1
-/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/symbols/msbm10.pfb>
-Output written on Nielsen_Semita_P_eq_NP.pdf (32 pages, 483680 bytes).
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/symbols/msbm10.pfb>
+Output written on Nielsen_Semita_P_eq_NP.pdf (33 pages, 506654 bytes).
 PDF statistics:
- 1002 PDF objects out of 1200 (max. 8388607)
- 859 compressed objects within 9 object streams
- 287 named destinations out of 1000 (max. 500000)
- 313 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1009 PDF objects out of 1200 (max. 8388607)
+ 863 compressed objects within 9 object streams
+ 284 named destinations out of 1000 (max. 500000)
+ 305 words of extra memory for PDF output out of 10000 (max. 10000000)
 

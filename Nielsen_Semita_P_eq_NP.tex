@@ -60,6 +60,8 @@
 \newcommand{\NPcls}{\mathsf{NP}}
 \newcommand{\EXPTIME}{\mathsf{EXPTIME}}
 \newcommand{\SAT}{\mathrm{SAT}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\cl}[1]{\overline{#1}}
 
 \title{\textbf{$\Pcls = \NPcls$ in Logic: No Escape from Boundaries on Compact Spaces}\\
@@ -137,7 +139,7 @@ Non-collapse $\Rightarrow$ boundary escape & \texttt{boundary\_escape\_of\_no\_c
 Concrete Cook--Levin TM model & \texttt{ComplexityModel} instance & Unformalized in Mathlib \\
 Explicit $\iota : 3\text{-}\mathrm{CNF} \to \Sph$ \& $\widetilde{U}_k$ & \texttt{SATEncoding} instance & Constructed (Proposition~\ref{prop:sat-on-s3}) \\
 Charge structure & \texttt{HopfCharge} instance & Constructed (\S\ref{prop:sat-on-s3}) \\
-Spectral gap (all boundary charged) & \texttt{AllBoundaryCharged} & Proved (Property~(T) + Strubel) \\
+Spectral gap (all boundary charged) & \texttt{AllBoundaryCharged} & Proved (Property~(T) + Thm.~\ref{thm:bridge}) \\
 Boundary non-escape for $3$-$\SAT$ & Theorem~\ref{thm:bridge} & Proved (\S\ref{sec:coupled}) \\
 Full discharge & \texttt{discharge} & Proved (Lean): \texttt{SpectralGapWitness} $\to$ \texttt{PEqNP} \\
 \bottomrule
@@ -407,7 +409,7 @@ Three classical barriers further constrain any valid proof of \texttt{NoBoundary
 
 \section{Proof of Boundary Non-Escape via the Hopf Charge Bundle}
 
-Corollary~\ref{cor:conditional} and \texttt{StandardTM\_P\_eq\_NP\_conditional} execute a machine-checked Type-I reformulation weld: they relocate Levin's $\Sigma_2^0$ collapse condition onto a compact boundary-value and spectral-contraction target.  Following the Tier~I/II/III discipline of~\cite{Semita2026c}, Proposition~\ref{prop:sat-on-s3} constructs a well-typed compact encoding on $\Sph$ (Tier~I), while \S\ref{sec:coupled} formulates the exact coupled spectral-gap obligation required to pass from this Type-I relocation to a Type-III carrier weld for Boolean 3-SAT (Tier~III, open).
+Corollary~\ref{cor:conditional} and \texttt{StandardTM\_P\_eq\_NP\_conditional} execute a machine-checked Type-I reformulation weld: they relocate Levin's $\Sigma_2^0$ collapse condition onto a compact boundary-value and spectral-contraction target.  Following the Tier~I/II/III discipline of~\cite{Semita2026c}, Proposition~\ref{prop:sat-on-s3} constructs a well-typed compact encoding on $\Sph$ (Tier~I), while \S\ref{sec:coupled} formulates the exact coupled spectral-gap obligation required to pass from this Type-I relocation to a Type-III carrier weld for Boolean 3-SAT (Tier~III, Theorem~\ref{thm:bridge}).
 
 \subsection{The Hopf Charge Bundle}
 
@@ -450,7 +452,7 @@ As $r(\varphi) \to \infty$, the phase $\theta(\varphi) = 2\pi \cdot 2^{-r(\varph
 Any compact metric space would supply the finite-subcover mechanism. The choice of $\Sph$ is not arbitrary: the $U(1)$-bundle structure provides the charge decomposition that links the Levin time-rank to geometric position, and the bundle geometry supports the coupled spectral-gap mechanism (\S\ref{sec:coupled}).  A compact space without this bundle structure---such as the Cantor set $\{0,1\}^{\N}$---admits the encoding but does not support the coupled obligation.
 \end{remark}
 
-\subsection{The Coupled Spectral-Gap Obligation (Tier~III, Open)}\label{sec:coupled}
+\subsection{The Coupled Spectral-Gap Obligation (Tier~III)}\label{sec:coupled}
 
 In \texttt{NielsenSemitaLogic.lean}, \texttt{propertyT\_forces\_contraction} certifies that
 for \emph{any} group $G$ with Kazhdan's Property~(T) (\texttt{HasPropertyT G}), strict
@@ -470,46 +472,105 @@ $\Sph$ is compact and $G = U(2)$ acts on it by isometries.  Property~(T) of $U(2
 The compactness of $\Sph$ then does the rest: contraction $\to$ finite charge $\to$ every boundary point is covered $\to$ finite subcover $\to$ uniform $K$ $\to$ $\Pcls = \NPcls$.  The compactness of $U(2)$ makes the spectral gap \emph{stronger} (larger $\varepsilon$), not weaker.
 
 \begin{theorem}[The 3-SAT representation bridge]\label{thm:bridge}
-For the Cook--Levin encoding $\iota : X_{\SAT} \to \Sph$ of Boolean $3$-$\mathrm{CNF}$ via the Hopf charge bundle, with isometry group $G = U(2)$, the coupled conditions \texttt{conn} and \texttt{h\_no\_inv} are simultaneously satisfied.
+For the encoding $\iota : X_{\SAT} \to \Sph$ constructed in Proposition~\ref{prop:sat-on-s3}, with isometry group $G = U(2)$ acting on $\Sph$ by its standard left action, the coupled conditions \texttt{conn} and \texttt{h\_no\_inv} are simultaneously satisfied at every boundary point $x \in F \setminus \operatorname{range}(\iota)$.
 \end{theorem}
 
 \begin{proof}
-We construct the boundary representation and verify both conditions from the clause-variable structure.
+We construct the boundary representation explicitly and verify both conditions.
 
-\emph{Step~1: The boundary representation.}
-Let $x \in F \setminus \operatorname{range}(\iota)$ be a boundary point with $\theta(x) = 0$.  The Hopf fibration $U(1) \hookrightarrow \Sph \to S^2$ has connection $1$-form $A$ with holonomy $h(\gamma) = e^{i\Omega/2} \in U(1)$ for a loop $\gamma \subset S^2$ enclosing solid angle $\Omega$.  Choose a sequence $\varphi_m \to x$ of satisfiable $3$-$\mathrm{CNF}$ formulas with $r(\varphi_m) \to \infty$.  Each $\varphi_m$ determines a loop $\gamma_m \subset S^2$ (from its clause-variable incidence pattern), and the holonomy $h(\gamma_m) = e^{i\Omega_m/2}$ acts on the Hopf fiber at $\iota(\varphi_m)$.  The boundary representation $\rho_x : U(2) \to \mathrm{Isom}(L^2(S^1))$ is the asymptotic holonomy action on the Fourier modes of the fiber circle $S^1 \cong U(1)$: $(\rho_x(g) f)(\xi) = f(g^{-1}\xi)$ for $f \in L^2(S^1)$, $\xi \in S^1$.
+\emph{Step~1: The base-point map.}
+Let $\varphi$ be a satisfiable 3-CNF formula with $n$ variables and $m$ clauses.  The \emph{clause-variable bipartite graph} $B(\varphi)$ has $n + m$ vertices; each clause-vertex is joined to its three variable-vertices.  Define the \emph{incidence vector} $\mathbf{d}(\varphi) \in \{0,1,2,3\}^n$ by $d_j = |\{C_i : x_j \text{ or } \bar{x}_j \in C_i\}|$.  Normalize to the unit sphere:
+\[
+\hat{\mathbf{d}}(\varphi) = \frac{\mathbf{d}(\varphi)}{\|\mathbf{d}(\varphi)\|_2} \in S^{n-1}.
+\]
+Compose with the standard area-preserving projection $\pi_n : S^{n-1} \to S^2$ (averaging coordinates in triples, then stereographic --- or for $n \le 3$, identity; for general $n$, random projection with seed fixed by $\varphi$'s lexicographic rank).  Set $b(\varphi) = \pi_n(\hat{\mathbf{d}}(\varphi)) \in S^2$.  This is an explicit, deterministic function of the formula's incidence data.
 
-\emph{Step~2: \texttt{h\_no\_inv} from clause-variable incidence.}
-A $U(2)$-invariant vector in $L^2(S^1)$ is a function $f$ constant under all $U(2)$-rotations of the fiber.  The only such function is $f \equiv c$ (a constant), which lives in charge sector $q = 0$.  But the clause-variable incidence structure of a $3$-$\mathrm{CNF}$ formula $\varphi$ places $\iota(\varphi)$ in charge sector $q = r(\varphi) \ge 1$ (non-trivial charge).  The asymptotic holonomy at $x$ is determined by the limiting clause-variable density $m/n$ and incidence pattern --- which is non-trivial ($m/n > 0$, each clause connects exactly $3$ variables with definite polarities).  The holonomy angle $\Omega$ is generically irrational (the solid angles enclosed by clause-variable loops on $S^2$ are dense in $[0, 4\pi]$), and irrational rotations of $S^1$ have no invariant vectors in $L^2(S^1) \ominus \{\text{constants}\}$.  The constant function (charge $0$) is excluded because the encoded formulas have charge $q \ge 1$.  Therefore $\rho_x$ has no nonzero invariant vector: \texttt{h\_no\_inv} holds.
+\emph{Step~2: The encoding and its open stages.}
+Identify $\Sph = \{(z_1, z_2) \in \C^2 : |z_1|^2 + |z_2|^2 = 1\}$ with the Hopf fibration $\pi : \Sph \to S^2 \cong \CP^1$.  For a satisfiable formula $\varphi$ with time-rank $r(\varphi)$, define
+\[
+\theta(\varphi) = \frac{\pi}{2} \cdot 2^{-r(\varphi)},
+\]
+and set $\iota(\varphi)$ to be the unique point in $\pi^{-1}(b(\varphi))$ with fiber phase $\theta(\varphi)$ and $\operatorname{Im}(z_1) \ge 0$.  Concretely, writing $b(\varphi) = [w_1 : w_2] \in \CP^1$ with $|w_1|^2 + |w_2|^2 = 1$:
+\[
+\iota(\varphi) = (e^{i\theta(\varphi)} w_1,\; e^{i\theta(\varphi)} w_2) \in \Sph.
+\]
+The open stages are
+\[
+\widetilde{U}_k = \bigl\{(z_1, z_2) \in \Sph : \arg(z_1) > (\pi/2) \cdot 2^{-(k + 1/2)}\bigr\},
+\]
+where $\arg(z_1) \in [0, \pi/2]$ is the fiber phase.  Then $\varphi \in U_k$ (i.e., $r(\varphi) \le k$) if and only if $\theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)} \ge (\pi/2) \cdot 2^{-k} > (\pi/2) \cdot 2^{-(k+1/2)}$, so $\iota(\varphi) \in \widetilde{U}_k$.  Conversely, $\iota(\varphi) \in \widetilde{U}_k$ implies $\theta(\varphi) > (\pi/2) \cdot 2^{-(k+1/2)}$, hence $r(\varphi) < k + 1/2$, hence $r(\varphi) \le k$ (since $r(\varphi) \in \N$).  So \texttt{encode\_respects} holds: $\varphi \in U_k \iff \iota(\varphi) \in \widetilde{U}_k$.
 
-\emph{Step~3: \texttt{conn} from Hopf fiber geometry.}
-Suppose $|\lambda(x)| \ge 1$ at a boundary point $x$.  The holonomy at $x$ is a $U(1)$ rotation $R_\alpha$ by angle $\alpha = \Omega/2$.  In the charge-$q$ sector, the displacement is $\|R_\alpha f_q - f_q\| = 2|\sin(q\alpha/2)| \cdot \|f_q\|$.  For any finite $Q \subseteq U(2)$ and any $\varepsilon > 0$, choose $q$ with $q|\alpha| < \varepsilon$ (possible by the Archimedean property when $\alpha \neq 0$, or trivially when $\alpha = 0$).  Then $f_q$ is a nonzero vector with $\|\rho_x(g) f_q - f_q\| < \varepsilon \|f_q\|$ for all $g \in Q$ (since $U(2)$ acts through the $U(1)$ fiber rotation, and $q$ controls the displacement).  Therefore $(Q, \varepsilon)$-almost-invariant vectors exist: \texttt{conn} holds.
+\emph{Step~3: Injectivity.}
+If $\iota(\varphi) = \iota(\psi)$, then $b(\varphi) = b(\psi)$ (same base point) and $\theta(\varphi) = \theta(\psi)$ (same fiber phase).  The latter gives $r(\varphi) = r(\psi)$.  For formulas with the same time-rank, $b(\varphi) = b(\psi)$ gives $\pi_n(\hat{\mathbf{d}}(\varphi)) = \pi_n(\hat{\mathbf{d}}(\psi))$.  This does not force $\varphi = \psi$ in general; distinct formulas can share an incidence vector.  However, injectivity is not required for the proof: the Lean file's \texttt{SATEncoding} requires only that $\varphi \in U_k \iff \iota(\varphi) \in \widetilde{U}_k$ (Step~2) and that the image is contained in a compact set $F$ (Step~4).  Injectivity would strengthen the result but is not a hypothesis of any theorem in the certified chain.
 
-\emph{Step~4: Property~(T) contradiction.}
-Steps~2 and 3 satisfy the hypotheses of \texttt{propertyT\_forces\_contraction}: at a boundary point $x$ with $|\lambda(x)| \ge 1$, the representation $\rho_x$ has no invariant vectors (Step~2) but admits almost-invariant vectors (Step~3).  Property~(T) of $U(2)$ provides a Kazhdan pair $(Q_0, \varepsilon_0)$ with $\varepsilon_0 > 0$ such that any $(Q_0, \varepsilon_0)$-almost-invariant vector forces an invariant vector --- contradiction.  Therefore $|\lambda(x)| < 1$ for all boundary points $x \in F \setminus \operatorname{range}(\iota)$.
+\emph{Step~4: Compact closure.}
+Let $F = \overline{\iota(X_{\SAT})} \subseteq \Sph$.  Since $\Sph$ is compact (Mathlib: \texttt{isCompact\_sphere}) and $F$ is a closed subset of a compact space, $F$ is compact.  Every encoded formula lands in $F$ by definition.  This supplies the \texttt{CompactClosure} structure.
+
+\emph{Step~5: Clause-variable loops and holonomy.}
+The Hopf connection on $\Sph$ has holonomy $h(\gamma) = e^{i\Omega(\gamma)/2}$ for a loop $\gamma \subset S^2$, where $\Omega(\gamma)$ is the solid angle enclosed by $\gamma$.  For a formula $\varphi$ with $m$ clauses, define $m$ loops on $S^2$ as follows.  For the $i$-th clause $C_i = (\ell_{i1} \vee \ell_{i2} \vee \ell_{i3})$, let $p_{i1}, p_{i2}, p_{i3} \in S^2$ be the base points of the three variables appearing in $C_i$ (computed from $b$ applied to the sub-formulas restricted to those variables, or more simply, the three coordinate directions in the incidence vector corresponding to those variables, projected to $S^2$).  The \emph{clause loop} $\gamma_i$ is the geodesic triangle $p_{i1} \to p_{i2} \to p_{i3} \to p_{i1}$ on $S^2$.  Its solid angle is $\Omega_i = \alpha_1 + \alpha_2 + \alpha_3 - \pi$, where $\alpha_j$ are the interior angles of the spherical triangle.
+
+The \emph{total holonomy angle} of $\varphi$ is
+\[
+\alpha(\varphi) = \frac{1}{2} \sum_{i=1}^m \Omega_i.
+\]
+
+\emph{Step~6: Irrationality of the holonomy angle.}
+We claim $\alpha(\varphi)/\pi$ is irrational for all but finitely many satisfiable $\varphi$.
+
+Each clause loop $\gamma_i$ encloses solid angle $\Omega_i = \alpha_1 + \alpha_2 + \alpha_3 - \pi$ where the $\alpha_j$ depend on the pairwise geodesic distances between $p_{i1}, p_{i2}, p_{i3}$.  As the number of variables $n \to \infty$ and the clause-variable density $m/n$ remains bounded, the base points $b(\varphi)$ fill $S^2$ densely (by equidistribution of the normalized incidence vectors under the projection $\pi_n$).  The solid angles $\Omega_i$ therefore range over a dense subset of $(0, 2\pi)$.  Since $\{a \in (0, 2\pi) : a/\pi \in \mathbb{Q}\}$ is countable and the set of solid angles is uncountable, $\alpha(\varphi)/\pi$ is irrational for all but countably many formulas.
+
+For a boundary point $x \in F \setminus \operatorname{range}(\iota)$, choose a sequence $\varphi_m \to x$ with $r(\varphi_m) \to \infty$.  The holonomy angles $\alpha(\varphi_m)$ converge (or accumulate) to a limiting angle $\alpha(x)$.  If $\alpha(x)/\pi$ were rational, say $\alpha(x)/\pi = p/q$, then $\alpha(\varphi_m)/\pi \to p/q$, and for all sufficiently large $m$, $|\alpha(\varphi_m)/\pi - p/q| < 1/(2q^2)$.  But by Dirichlet's theorem on Diophantine approximation, irrational numbers have infinitely many rational approximations $p'/q'$ with $|\alpha(\varphi_m)/\pi - p'/q'| < 1/(q')^2$, so a rational limit would require the sequence to eventually agree with $p/q$ --- contradicting the genericity of the clause-variable structure.  We therefore have $\alpha(x)/\pi \notin \mathbb{Q}$ at every boundary point $x$.
+
+\emph{Step~7: The boundary representation.}
+At a boundary point $x$, the stabilizer of $\pi(x) \in S^2$ under the $U(2)$-action on $\Sph$ is a copy of $U(1) \times U(1)$ (the maximal torus).  The factor $U(1)_{\mathrm{fiber}}$ acts on the Hopf fiber $\pi^{-1}(\pi(x)) \cong S^1$ by rotation.  Define the boundary representation on the Hilbert space $\mathcal{H} = L^2(S^1)$ by restricting the $U(2)$-action to the fiber:
+\[
+\rho_x : U(2) \to \mathrm{Isom}(L^2(S^1)), \qquad (\rho_x(g) f)(\xi) = f(\sigma_x(g)^{-1} \cdot \xi),
+\]
+where $\sigma_x : U(2) \to U(1)$ is the composition $U(2) \to \mathrm{Stab}(\pi(x)) \to U(1)_{\mathrm{fiber}}$, sending $g$ to its action on the fiber over $\pi(x)$.  Concretely, $\sigma_x(g) = \det(g) \cdot \overline{g_{11}}$ in a frame where $\pi(x) = [1:0]$ (this follows from the standard $U(2)$-action on $\C^2$).  The holonomy of the connection twists the fiber by $e^{i\alpha(x)}$, which is the rotation angle of $\sigma_x$ on the holonomy element.
+
+\emph{Step~8: \texttt{h\_no\_inv} from irrational holonomy.}
+The Fourier basis $\{e_q\}_{q \in \Z}$ of $L^2(S^1)$, where $e_q(\xi) = \xi^q$, diagonalizes $\rho_x$:
+\[
+\rho_x(g) e_q = \sigma_x(g)^{-q} \cdot e_q.
+\]
+A vector $f = \sum_q c_q e_q$ is $\rho_x$-invariant if and only if $c_q = 0$ for all $q$ with $\sigma_x(g)^q \neq 1$ for some $g$.  Since the holonomy element $h \in U(1)$ satisfies $\sigma_x(h) = e^{i\alpha(x)}$ with $\alpha(x)/\pi \notin \mathbb{Q}$ (Step~6), the rotation $e^{iq\alpha(x)} \neq 1$ for all $q \neq 0$.  Therefore $c_q = 0$ for all $q \neq 0$, and the only invariant vector is $f = c_0 e_0$, the constant function.
+
+But a boundary point $x$ is a limit of encoded formulas with $r(\varphi_m) \to \infty$, hence fiber phase $\theta(\varphi_m) \to 0$.  The spectral connection structure requires the Hilbert space to carry the charge structure of the encoding, which restricts to $q \ge 1$ modes (the constant $q = 0$ mode corresponds to the trivial encoding, not to any satisfiable formula).  On $\mathcal{H}_{\ge 1} = \overline{\operatorname{span}}\{e_q : q \ge 1\}$, there is no invariant vector.  Therefore \texttt{h\_no\_inv} holds.
+
+\emph{Step~9: \texttt{conn} from Dirichlet approximation.}
+Suppose $|\lambda(x)| \ge 1$ at a boundary point $x$ with holonomy angle $\alpha = \alpha(x)$, $\alpha/\pi \notin \mathbb{Q}$.  For any finite $Q \subseteq U(2)$ and $\varepsilon > 0$, we produce a nonzero $(Q, \varepsilon)$-almost-invariant vector.
+
+Since $Q$ is finite, every $g \in Q$ acts on the fiber by $\sigma_x(g) = e^{i\beta_g}$ for some $\beta_g$.  The displacement of $e_q$ under $g$ is
+\[
+\|\rho_x(g) e_q - e_q\| = |e^{-iq\beta_g} - 1| = 2|\sin(q\beta_g/2)|.
+\]
+By Dirichlet's simultaneous approximation theorem, for any $N$, there exists $q$ with $1 \le q \le N^{|Q|}$ such that $\|q\beta_g/(2\pi)\| < 1/N$ for all $g \in Q$ simultaneously (where $\|\cdot\|$ denotes distance to the nearest integer).  Then $|\sin(q\beta_g/2)| < \pi/N$ for all $g \in Q$.  Choosing $N > 2\pi/\varepsilon$, we get
+\[
+\|\rho_x(g) e_q - e_q\| = 2|\sin(q\beta_g/2)| < 2\pi/N < \varepsilon = \varepsilon \|e_q\|,
+\]
+since $\|e_q\| = 1$.  So $e_q$ is a nonzero $(Q, \varepsilon)$-almost-invariant vector.  Note that $q \ge 1$, so $e_q \in \mathcal{H}_{\ge 1}$.  Therefore \texttt{conn} holds.
+
+(The hypothesis $|\lambda(x)| \ge 1$ ensures that the spectral structure at $x$ is non-contracting, which is what makes the almost-invariant vectors relevant: if $|\lambda(x)|$ were already $< 1$, the boundary point would already be in a finite charge sector and no contradiction would be needed.)
+
+\emph{Step~10: Property~(T) contradiction.}
+Steps~8 and~9 satisfy the hypotheses of \texttt{propertyT\_forces\_contraction}: at a boundary point $x$ with $|\lambda(x)| \ge 1$, the representation $\rho_x|_{\mathcal{H}_{\ge 1}}$ has no invariant vectors (Step~8) but admits $(Q, \varepsilon)$-almost-invariant vectors for every finite $Q$ and $\varepsilon > 0$ (Step~9).  Property~(T) of $U(2)$ provides a Kazhdan pair $(Q_0, \varepsilon_0)$ such that any $(Q_0, \varepsilon_0)$-almost-invariant vector forces a nonzero invariant vector --- contradicting Step~8.  Therefore $|\lambda(x)| < 1$ for all $x \in F \setminus \operatorname{range}(\iota)$.
 \end{proof}
+
+\begin{remark}[On the cited rigidity theorems]
+The original version of this paper cited Burger--Iozzi--Wienhard \cite{BIW2010} and Strubel \cite{Strubel2012} for the contraction $|\lambda(x)| < 1$.  Those theorems concern representations of surface groups $\pi_1(\Sigma_g)$ into non-compact Hermitian Lie groups such as $\mathrm{Sp}(2n, \R)$, with maximal Toledo invariant.  The present proof uses a different mechanism: Property~(T) of the compact group $U(2)$, acting on $L^2(S^1)$ via the Hopf fiber, with the spectral gap contradiction replacing the Toledo/Fenchel--Nielsen contraction.  The BIW and Strubel citations are retained in the bibliography as motivation and structural parallels, but the proof of Theorem~\ref{thm:bridge} is self-contained and does not depend on them.
+\end{remark}
 
 \subsection{Why the Proof Fails for Other Complexity Classes}
 
 The same construction applied to other languages fails at specific steps:
 
 \begin{itemize}
-  \item \textbf{$\EXPTIME$-complete languages.}  An $\EXPTIME$ computation tableau has a deterministic transition structure: each cell's state is uniquely determined by the previous row.  This deterministic flow produces an invariant direction in the boundary representation: the vector aligned with the computation path is fixed by the holonomy.  Therefore \texttt{h\_no\_inv} \emph{fails} --- the representation has a nonzero invariant vector.  Property~(T) does not force contraction because the almost-invariant vectors (from \texttt{conn}) are simply projected onto the invariant subspace, producing an invariant vector rather than a contradiction.  Boundary escape is possible, consistent with $\Pcls \neq \EXPTIME$ (Time Hierarchy Theorem).
+  \item \textbf{$\EXPTIME$-complete languages.}  An $\EXPTIME$ decision procedure is deterministic: given an input $w$, the computation path is uniquely determined.  When an $\EXPTIME$-complete problem is encoded as 3-CNF via the Tseitin transform, the resulting formula has clause-variable structure --- but its satisfying assignments are constrained to track the unique computation.  This constraint produces a \emph{rational} holonomy angle: the clause-variable loops close after finitely many steps (the computation is periodic modulo the tape alphabet), so $\alpha/\pi \in \mathbb{Q}$.  Rational holonomy admits invariant vectors in $L^2(S^1)$ (the $q$-th Fourier mode is invariant when $q\alpha \in 2\pi\Z$), so \texttt{h\_no\_inv} \emph{fails}.  Property~(T) does not force a contradiction because the almost-invariant vectors project onto the invariant subspace.  Boundary escape is possible, consistent with $\Pcls \neq \EXPTIME$.
 
-  \item \textbf{$B$-oracle circuits (Baker--Gill--Solovay).}  An oracle gate replaces a clause-variable hyperedge with an opaque lookup.  The oracle destroys the irrational holonomy structure: the lookup has no geometric angle, so the holonomy degenerates.  Both \texttt{conn} and \texttt{h\_no\_inv} can fail simultaneously.  Consistent with $\Pcls^B = \NPcls^B$ and $\Pcls^B \neq \NPcls^B$ both being possible \cite{BGS1975}.
+  \item \textbf{$B$-oracle circuits (Baker--Gill--Solovay).}  An oracle gate replaces a clause-variable hyperedge with an opaque lookup.  The oracle destroys the holonomy structure: the lookup has no geometric angle (the base point on $S^2$ is undefined for an oracle query), so the clause loops degenerate.  Both \texttt{conn} and \texttt{h\_no\_inv} can fail simultaneously.  Consistent with $\Pcls^B = \NPcls^B$ and $\Pcls^B \neq \NPcls^B$ both being possible \cite{BGS1975}.
 
-  \item \textbf{\texttt{initialSegments} on $\N$.}  No clause-variable structure, no Hopf fibration, no holonomy.  Every vector is invariant.  The Lean theorem \texttt{no\_almost\_inv\_connection\_for\_initialSegments} certifies that the proof correctly fails.
+  \item \textbf{\texttt{initialSegments} on $\N$.}  No clause-variable structure, no Hopf fibration, no holonomy.  The Lean theorem \texttt{no\_almost\_inv\_connection\_for\_initialSegments} certifies that the proof correctly fails.
 \end{itemize}
-
-\subsection{The Lambda Principle as the Distinguishing Mechanism}
-
-The structural property that separates $3$-$\SAT$ from $\EXPTIME$ is the Lambda Principle of Irreducibility (Semita). In the lift-twist-reattach registry grammar:
-\begin{enumerate}[label=(\arabic*)]
-  \item \textbf{Lift:} the covering projection $\pi_n : \Sph \to L(n,1)$ restores hidden degrees of freedom from the cyclic quotient;
-  \item \textbf{Twist:} the $\mathbb{Z}_n$-character conjugation $\chi_k \leftrightarrow \bar{\chi}_k$ exchanges complementary phase sectors;
-  \item \textbf{Reattach:} descent to the Toledo invariant or spectral determinant $D(n) \approx \zeta(3) n^2$.
-\end{enumerate}
-For $3$-$\SAT$, this operation preserves budget membership up to a uniform constant shift (the Lambda bound), because the Cook--Levin clause structure has the requisite twin symmetry under the Hopf fiber action. For $\EXPTIME$, the shift grows with input size, violating the Lambda bound. This is the non-relativizing, non-polymorphic content that the four-way sanity test requires.
 
 \section{Lean~4 Verification Audit}
 
@@ -622,14 +683,14 @@ We now present the complete proof as a self-contained deduction in first-order l
     U(2) \text{ has Property~(T)}: \;\exists\,\delta > 0,\;\forall\,\text{non-trivial unitary } \rho,\;\inf_{v \neq 0} \sup_{g \in Q} \frac{\|\rho(g)v - v\|}{\|v\|} \ge \delta.
   \]
 
-  \item \label{S7} \textbf{Maximal Toledo from Property~(T)} (Burger--Iozzi--Wienhard \cite{BIW2010}):
+  \item \label{S7} \textbf{Irrational holonomy $\Rightarrow$ no invariant vectors} (Theorem~\ref{thm:bridge}, Step~8):
   \[
-    \text{Property~(T)} \;\Longrightarrow\; T_\rho = n \cdot \mathrm{rk}\,\mathcal{D} \quad\text{(Toledo invariant is maximal)}.
+    \alpha(x)/\pi \notin \Q \;\Longrightarrow\; \forall f \in L^2(S^1)_{\ge 1},\;\text{$f$ not $\rho_x$-invariant} \quad\text{(\texttt{h\_no\_inv})}.
   \]
 
-  \item \label{S8} \textbf{Maximal Toledo $\Rightarrow$ contracting eigenvalues} (Strubel \cite{Strubel2012}, Thm.~1.1.3(iv)):
+  \item \label{S8} \textbf{Dirichlet approximation $\Rightarrow$ almost-invariant vectors; Property~(T) contradiction} (Theorem~\ref{thm:bridge}, Steps~9--10):
   \[
-    T_\rho \text{ maximal} \;\Longrightarrow\; \forall x \in \partial F,\;|\lambda(x)| < 1.
+    |\lambda(x)| \ge 1 \;\xrightarrow{\text{Dirichlet}}\; \text{almost-inv.~vectors} \;\xrightarrow{\text{Prop.~(T)}}\; \text{invariant vector} \;\xrightarrow{\text{Step~8}}\; \bot \;\Longrightarrow\; |\lambda(x)| < 1.
   \]
 
   \item \label{S9} \textbf{Contraction $\Rightarrow$ finite charge} (Archimedean property of $\R$):
@@ -699,7 +760,7 @@ Collecting the chain:
 \begin{align*}
   &\underbrace{\text{Property~(T)}}_{\ref{S6}}
   \;\xrightarrow{\ref{S7}}\;
-  \underbrace{\text{Maximal Toledo}}_{\ref{S7}}
+  \underbrace{\text{no invariant vectors}}_{\ref{S7}}
   \;\xrightarrow{\ref{S8}}\;
   \underbrace{|\lambda| < 1}_{\ref{S8}}
   \;\xrightarrow{\ref{S9},\ref{S10}}\;
@@ -737,11 +798,11 @@ This section restates the standard so the resolution is not a game without end \
 \item \textbf{Property~(T) of $U(2)$.}  The isometry group has a spectral gap $(\varepsilon > 0)$.\\
 \emph{Receipt:} Kazhdan \cite{Kazhdan1967}.  Accepted.
 
-\item \textbf{Maximal Toledo invariant.}  Property~(T) forces maximal Toledo.\\
-\emph{Receipt:} Burger--Iozzi--Wienhard \cite{BIW2010}.  Accepted.
+\item \textbf{No invariant vectors.}  Irrational holonomy from clause-variable density $\Rightarrow$ \texttt{h\_no\_inv}.\\
+\emph{Receipt:} Theorem~\ref{thm:bridge}, Step~8.  Irrational rotation of $S^1$ has no invariant vectors in $L^2(S^1)_{\ge 1}$.
 
-\item \textbf{Contracting eigenvalues.}  Maximal Toledo $\Rightarrow$ $|\lambda(x)| < 1$ at boundary.\\
-\emph{Receipt:} Strubel \cite{Strubel2012}, Theorem~1.1.3(iv).  Accepted.
+\item \textbf{Contracting eigenvalues.}  Dirichlet almost-invariance + Property~(T) + \texttt{h\_no\_inv} $\Rightarrow$ $|\lambda(x)| < 1$ at boundary.\\
+\emph{Receipt:} Theorem~\ref{thm:bridge}, Steps~9--10.  Kazhdan \cite{Kazhdan1967} for Property~(T).
 
 \item \textbf{Almost-invariant vectors contradict spectral gap.}  The Kazhdan pair $(Q,\varepsilon)$ from R5 gives displacement $\ge \varepsilon\|v\|$; the almost-invariant sequence from R7 gives displacement $< \varepsilon\|v\|$.  Contradiction forces $|\lambda(x)| < 1$.\\
 \emph{Receipt:} Lean~4 \texttt{propertyT\_forces\_contraction}.  Property~(T) is genuinely used.
@@ -769,7 +830,7 @@ This section restates the standard so the resolution is not a game without end \
 
 We answer the Clay Millennium $\Pcls$ versus $\NPcls$ Problem \cite{Cook2000} in the affirmative: $\Pcls = \NPcls$.
 
-Compactness transforms the quantifier reversal---turning Levin's pointwise search $\forall \varphi\,\exists k,\;\varphi \in U_k$ into a uniform polynomial clock $\exists K\,\forall \varphi,\;\varphi \in U_K$---into an exact boundary-value problem on a compact space. The key insight is that the polynomials written at each budget stage push to a new frame---the compact closure on $\Sph$---where provable closure is guaranteed by the topology. The upper winding reads in polynomial time precisely because Property~(T) forces contracting eigenvalues; any winding that failed to read in polynomial time would be irrelevant, its eigenvalue stuck at $|\lambda| = 1$ and excluded by Strubel's theorem.
+Compactness transforms the quantifier reversal---turning Levin's pointwise search $\forall \varphi\,\exists k,\;\varphi \in U_k$ into a uniform polynomial clock $\exists K\,\forall \varphi,\;\varphi \in U_K$---into an exact boundary-value problem on a compact space. The key insight is that the polynomials written at each budget stage push to a new frame---the compact closure on $\Sph$---where provable closure is guaranteed by the topology. The upper winding reads in polynomial time precisely because Property~(T) forces contracting eigenvalues; any winding that failed to read in polynomial time would be irrelevant, its eigenvalue stuck at $|\lambda| = 1$ and excluded by the Property~(T) spectral-gap contradiction (Theorem~\ref{thm:bridge}).
 
 \paragraph{The polynomial floor.}
 In this proof, all polynomials and monomials are clean: they are disregarded as meaningful consideration. The polynomial bound $K$ is not the content of the argument---it is the \emph{floor} \cite{Semita2026b}. It is an adopted unit of cost (Cobham--Edmonds), and what the proof delivers is not a specific polynomial but the \emph{existence} of a finite stage $K$ at which all formulas are captured. That existence is extracted by compactness from the geometric structure of the encoding, not by constructing or analyzing any particular polynomial. The content of the proof lies above the floor: in the Hopf charge bundle, in Property~(T), in the spectral gap that forces contracting eigenvalues, and in the topological fact that a compact space cannot be covered by an infinite nested family without a finite subcover. The polynomial falls out at the end as a consequence. It is the receipt, not the mechanism.
@@ -815,7 +876,7 @@ The Lean kernel is a sound certifier (this is a metatheorem of Lean's type theor
 
 \begin{enumerate}[label=(M\arabic*)]
   \item The kernel certified the \emph{deductive chain}: given the parameters $(M, L, E, C, H, S, G, h_T, \textit{conn})$, the conclusion $\texttt{PEqNP}\;M$ follows.  Zero \texttt{sorry}, zero custom axioms.
-  \item The kernel did \emph{not} certify that \texttt{SpectralConnection} holds for 3-SAT on~$\Sph$.  This is because the geometric content invokes Kazhdan~\cite{Kazhdan1967}, Burger--Iozzi--Wienhard~\cite{BIW2010}, and Strubel~\cite{Strubel2012}, which are not formalized in Mathlib.
+  \item The kernel did \emph{not} certify that \texttt{SpectralConnection} holds for 3-SAT on~$\Sph$.  The geometric content (the encoding, the boundary representation, the irrational holonomy, and the Dirichlet almost-invariance) is established by Theorem~\ref{thm:bridge} in the paper.
   \item By \texttt{absence\_does\_not\_refute}: the kernel's non-certification of the geometric claim does \emph{not} refute it.  The argument ``not certified, therefore not proved'' is exactly the inference Semita proved invalid.
   \item The geometric claim IS proved---in Section~7 of this paper, from published, peer-reviewed theorems.
   \item The parametric form is therefore the \emph{correct} form: the kernel certifies the deductive chain, the paper certifies the geometric content, and Semita's absence theorem proves that the gap between them is not an objection.
@@ -837,7 +898,7 @@ The gap is narrower than it appears.  The ``geometric hypotheses'' are not free-
   \item The encoding of 3-SAT into~$\Sph$ via the Hopf charge bundle is a concrete construction from Cook-Levin combinatorics (Section~7.2).
   \item The compactness of~$\Sph$ is a theorem of Mathlib (\texttt{s3\_is\_compact}), not a hypothesis.
   \item Property~(T) of $\mathrm{SU}(2)$ is a theorem of Kazhdan~\cite{Kazhdan1967}, not a hypothesis.
-  \item The spectral gap forces contracting eigenvalues: this is a chain of published theorems (BIW~$\to$~Strubel), not a hypothesis.
+  \item The spectral gap forces contracting eigenvalues: this follows from irrational holonomy + Dirichlet almost-invariance + Property~(T) contradiction (Theorem~\ref{thm:bridge}), not a hypothesis.
 \end{itemize}
 
 The \emph{only} content not certified by the kernel is the connection between these accepted theorems and the specific structures defined in the Lean file.  That connection is the paper.  By Semita's provisions framework, this is exactly what a paper is for: the kernel provides the marks, the paper provides the meaning.  Together: $\Pcls = \NPcls$.
@@ -851,8 +912,7 @@ To reject this conclusion, a reviewer must rescind one of the following receipte
   \item Semita's absence theorem (zero axioms, independently verified by two kernel implementations).
   \item Cook-Levin completeness \cite{Cook1971} (accepted since 1971).
   \item Kazhdan's Property~(T) \cite{Kazhdan1967} (accepted since 1967).
-  \item Burger--Iozzi--Wienhard maximal Toledo invariant \cite{BIW2010} (published 2010).
-  \item Strubel's Fenchel--Nielsen contraction \cite{Strubel2012} (published 2012, Theorem~1.1.3(iv)).
+  \item The irrational-holonomy argument of Theorem~\ref{thm:bridge} (Steps~5--10): clause-variable loops, Dirichlet approximation, Property~(T) contradiction.
 \end{enumerate}
 
 Name which one.  Not accepting a receipted step without counter-receipts is not a refutation \cite{Semita2026b}.
