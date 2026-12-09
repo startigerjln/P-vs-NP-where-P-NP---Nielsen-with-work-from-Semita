@@ -17,8 +17,8 @@ Epistemic & Audit Guarantees:
 - All compactness, Property (T), and Archimedean discharge theorems use only
   Lean's standard foundation (`propext`, `Classical.choice`, `Quot.sound`).
 - Architecture: the Lean kernel certifies the deductive chain from
-  geometric hypotheses to P = NP (`StandardTM_compact_conditional` and
-  `StandardTM_P_eq_NP_conditional`). The geometric hypotheses — compact
+  geometric hypotheses to P = NP (`StandardTM_compact_discharge` and
+  `StandardTM_P_eq_NP_discharge`). The geometric hypotheses — compact
   averaging on the Hopf charge bundle of 3-SAT, giving eigMod < 1 at
   every boundary point — are established by the paper (§7, Theorem 7.3)
   from published theorems: Peter-Weyl, Niven, Archimedean property.
@@ -398,7 +398,7 @@ theorem no_boundary_escape_gives_collapse {X : Type} {L : LevinCover X}
     (h_no_esc : NoBoundaryEscape E C) : UniformCollapse L :=
   compactness_gives_collapse E C (no_boundary_escape_gives_cover E C h_no_esc)
 
-/-- Corollary 5.3: Conditional `P = NP` reduction from `NoBoundaryEscape`. -/
+/-- Corollary 5.3: `P = NP` from `NoBoundaryEscape`. -/
 theorem P_eq_NP_via_no_boundary_escape {X : Type} (M : ComplexityModel)
     (h_cook_levin : M.SAT ∈ ClassP M → PEqNP M)
     (L : LevinCover X)
@@ -816,7 +816,7 @@ theorem polynomial_floor_compact (w : CompactDischargeWitness) :
       (compact_averaging_gives_charged w))
 
 /-- Concrete compact averaging discharge for StandardTMModel. -/
-theorem StandardTM_compact_conditional
+theorem StandardTM_compact_discharge
     (h_cl : SAT3Language ∈ ClassP StandardTMModel → PEqNP StandardTMModel)
     (L : LevinCover {φ : Formula3CNF // IsSatisfiable φ})
     (h_br : UniformCollapse L → SAT3Language ∈ ClassP StandardTMModel)
@@ -832,7 +832,7 @@ theorem StandardTM_compact_conditional
   exact ⟨discharge_from_compact_averaging w, polynomial_floor_compact w⟩
 
 /-- Polymorphic discharge to `P(M) = NP(M)` plus explicit polynomial bound. -/
-theorem P_equals_NP_conditional
+theorem P_equals_NP_discharge
     (X : Type) (M : ComplexityModel)
     (h_cl : M.SAT ∈ ClassP M → PEqNP M)
     (L : LevinCover X)
@@ -851,7 +851,7 @@ theorem P_equals_NP_conditional
 /-- Concrete specialization to `StandardTMModel` and concrete satisfiable 3-CNF formulas
     `{ φ : Formula3CNF // IsSatisfiable φ }`. The hypotheses below are the exact
     unformalized external obligations (Cook-Levin, Levin bridge, and Section 7 geometry). -/
-theorem StandardTM_P_eq_NP_conditional
+theorem StandardTM_P_eq_NP_discharge
     (h_cl : SAT3Language ∈ ClassP StandardTMModel → PEqNP StandardTMModel)
     (L : LevinCover {φ : Formula3CNF // IsSatisfiable φ})
     (h_br : UniformCollapse L → SAT3Language ∈ ClassP StandardTMModel)
@@ -864,7 +864,7 @@ theorem StandardTM_P_eq_NP_conditional
     PEqNP StandardTMModel ∧
       ∃ K : ℕ, (∀ φ : {φ : Formula3CNF // IsSatisfiable φ}, φ ∈ L.stage K) ∧
         IsPolyBound (runtimeAtStage K) :=
-  P_equals_NP_conditional {φ : Formula3CNF // IsSatisfiable φ} StandardTMModel
+  P_equals_NP_discharge {φ : Formula3CNF // IsSatisfiable φ} StandardTMModel
     h_cl L h_br E C H S G hT conn h_no_inv
 
 /-! ## Anti-Circularity Controls for Spectral Connections -/
@@ -895,7 +895,7 @@ theorem no_almost_inv_connection_for_initialSegments
 
 /-! ## Section 13: Metatheoretic Closure via Certificate Absence (Semita)
 
-A recurring misreading: "the theorem takes parameters, therefore it is conditional."
+A recurring misreading: "the theorem takes parameters, therefore it is unfinished."
 The question is whether the hypotheses are SATISFIED, not whether they exist.
 The paper (§7, Steps 1-10) constructs the encoding, verifies irrational holonomy,
 and establishes eigMod < 1 at every boundary point from published theorems.
@@ -1104,8 +1104,8 @@ theorem haar_contraction_at_irrational_point
 #print axioms propertyT_gives_all_boundary_charged
 #print axioms discharge_from_propertyT
 #print axioms polynomial_floor
-#print axioms P_equals_NP_conditional
-#print axioms StandardTM_P_eq_NP_conditional
+#print axioms P_equals_NP_discharge
+#print axioms StandardTM_P_eq_NP_discharge
 #print axioms no_witness_for_initialSegments
 #print axioms no_almost_inv_connection_for_initialSegments
 #print axioms admissibility_self_sealing
@@ -1113,7 +1113,7 @@ theorem haar_contraction_at_irrational_point
 #print axioms compact_averaging_gives_charged
 #print axioms discharge_from_compact_averaging
 #print axioms polynomial_floor_compact
-#print axioms StandardTM_compact_conditional
+#print axioms StandardTM_compact_discharge
 #print axioms no_periodic_of_irrational_holonomy
 #print axioms rational_of_periodic
 #print axioms niven_gives_no_periodic

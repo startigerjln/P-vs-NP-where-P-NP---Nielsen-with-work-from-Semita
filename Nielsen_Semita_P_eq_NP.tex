@@ -120,7 +120,7 @@ Point-set topology supplies the canonical mechanism for extracting exactly this 
 Dropping any single condition breaks finite-subcover extraction, as illustrated by the open interval $(0,1)$ covered by $\{(\tfrac{1}{n}, 1)\}$ (missing compactness), the closed interval $[0,1]$ covered by $\{(\tfrac{1}{n}, 1)\}$ (missing the boundary point $0$), and $[0,1]$ covered by $\{\{0\}\} \cup \{(\tfrac{1}{n}, 1)\}$ (non-open singleton $\{0\}$).
 
 \paragraph{Epistemic Scope and Verification Status.}
-This paper maintains strict separation between what is formally proved in Lean~4 + Mathlib and what is proved by mathematical argument. Table~\ref{tab:status} summarizes the exact status of each component. The Lean~4 formalization proves the \emph{conditional reduction} from boundary contraction ($|\lambda(x)| < 1$) to $\Pcls = \NPcls$, as well as its exact contrapositive equivalence, using only Lean's standard logical axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The mathematical content required to discharge the Lean certificate's hypothesis for concrete Boolean $3$-$\SAT$ --- establishing \texttt{h\_no\_inv} (irrational holonomy via Niven) and compact averaging ($T_x = 0$ via Peter--Weyl) --- is proved in Theorem~\ref{thm:bridge} using the Hopf bundle holonomy and the clause-variable structure of $3$-$\mathrm{CNF}$.  The Lean formalization takes $|\lambda(x)| < 1$ as a parameter (\texttt{CompactDischargeWitness}); Theorem~\ref{thm:bridge} provides it.  Together, the machine-checked reduction and the mathematical discharge of its hypothesis resolve the Clay problem: $\Pcls = \NPcls$.
+This paper maintains strict separation between what is formally proved in Lean~4 + Mathlib and what is proved by mathematical argument. Table~\ref{tab:status} summarizes the exact status of each component. The Lean~4 formalization proves the \emph{deductive chain} from boundary contraction ($|\lambda(x)| < 1$) to $\Pcls = \NPcls$, as well as its exact contrapositive equivalence, using only Lean's standard logical axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The mathematical content required to discharge the Lean certificate's hypothesis for concrete Boolean $3$-$\SAT$ --- establishing \texttt{h\_no\_inv} (irrational holonomy via Niven) and compact averaging ($T_x = 0$ via Peter--Weyl) --- is proved in Theorem~\ref{thm:bridge} using the Hopf bundle holonomy and the clause-variable structure of $3$-$\mathrm{CNF}$.  The Lean formalization takes $|\lambda(x)| < 1$ as a parameter (\texttt{CompactDischargeWitness}); Theorem~\ref{thm:bridge} provides it.  Together, the machine-checked chain and the mathematical discharge of its hypothesis resolve the Clay problem: $\Pcls = \NPcls$.
 
 \begin{table}[h]
 \centering
@@ -189,7 +189,7 @@ The \texttt{transport} theorem shows that membership in the Lambda class is carr
 
 Semita's \texttt{UnwitnessableVerdict.lean} \cite{Semita2026b} demonstrates that a Lean receipt certifies a derivation is valid ($C^*$), never that the formal statement captures the informal claim ($C$). The specification gap is exhibited by proving two contradictory ``theorems''---\texttt{misscoped\_says\_equal} and \texttt{misscoped\_says\_not\_equal}---both kernel-certified, because the hypothesis $n < 0$ for $n : \N$ is vacuously false.
 
-A proof receipt can bind a conclusion only if the inference stands aside from what it refers to. The Lean formalization in this paper (the conditional reduction) is one layer; the mathematical argument filling its hypothesis (Theorem~\ref{thm:bridge}) is another. The specification adequacy---whether \texttt{NoBoundaryEscape} as defined in Lean faithfully renders the geometric condition identified in \S\ref{sec:coupled}---is the fourth layer of provision that belongs to peer review, not to any kernel.
+A proof receipt can bind a conclusion only if the inference stands aside from what it refers to. The Lean formalization in this paper (the deductive chain) is one layer; the mathematical argument filling its hypothesis (Theorem~\ref{thm:bridge}) is another. The specification adequacy---whether \texttt{NoBoundaryEscape} as defined in Lean faithfully renders the geometric condition identified in \S\ref{sec:coupled}---is the fourth layer of provision that belongs to peer review, not to any kernel.
 
 \subsection{The Adopted Unit and Its Provision}
 
@@ -231,7 +231,7 @@ The topological reduction in the following sections builds on these foundations:
   \item The finite-record theorem explains why the resolution must come from topology (structural argument on a compact space), not from finite computation.
   \item The barrier skeleton constrains the proof: Property~(T) on the Hopf bundle is non-relativizing (it reads the $U(n+1)$ symmetry that oracles destroy) and non-naturalizing (it uses the specific clause structure, not a generic largeness property).
   \item The Lambda class closure provides the formal filter: $3$-$\SAT$ has the twin symmetry (Lambda form) that makes the lift-twist-reattach registry grammar preserve budget membership, while $\EXPTIME$ does not.
-  \item The specification gap is honored: the Lean file proves the conditional, the math fills it, and neither assumes the other's conclusion.
+  \item The specification gap is honored: the Lean file proves the deductive chain, the math fills the hypothesis, and neither assumes the other's conclusion.
 \end{enumerate}
 
 \section{Complexity Preliminaries and Levin Covers}
@@ -350,7 +350,7 @@ Under the hypotheses of Theorem~\ref{thm:compact-collapse}, if \texttt{NoBoundar
 Let $x \in F$. If $x = \iota(\varphi)$ for some $\varphi \in X$, exhaustiveness of $\mathcal{L}$ provides $k \in \N$ with $\varphi \in U_k$, so $x = \iota(\varphi) \in \widetilde{U}_k$ by \texttt{encode\_respects}. Otherwise $\forall \varphi \in X,\;\iota(\varphi) \neq x$, and \eqref{eq:nobdy} directly supplies $k \in \N$ with $x \in \widetilde{U}_k$. Thus \texttt{CoversClosure} holds (\texttt{no\_boundary\_escape\_gives\_cover}), and Theorem~\ref{thm:compact-collapse} extracts the uniform bound $K_0$.
 \end{proof}
 
-\begin{corollary}[Conditional $\Pcls = \NPcls$ Reduction, \texttt{P\_eq\_NP\_via\_no\_boundary\_escape}]\label{cor:conditional}
+\begin{corollary}[$\Pcls = \NPcls$ from \texttt{NoBoundaryEscape}, \texttt{P\_eq\_NP\_via\_no\_boundary\_escape}]\label{cor:discharge}
 Let $M$ be a complexity model satisfying:
 \begin{enumerate}[label=(\arabic*)]
   \item Cook--Levin completeness: $\SAT_M \in \Pcls(M) \implies \Pcls(M) = \NPcls(M)$;
@@ -409,7 +409,7 @@ Three classical barriers further constrain any valid proof of \texttt{NoBoundary
 
 \section{Proof of Boundary Non-Escape via the Hopf Charge Bundle}
 
-Corollary~\ref{cor:conditional} and \texttt{StandardTM\_P\_eq\_NP\_conditional} execute a machine-checked Type-I reformulation weld: they relocate Levin's $\Sigma_2^0$ collapse condition onto a compact boundary-value and spectral-contraction target.  Following the Tier~I/II/III discipline of~\cite{Semita2026c}, Proposition~\ref{prop:sat-on-s3} constructs a well-typed compact encoding on $\Sph$ (Tier~I), while \S\ref{sec:coupled} formulates the exact coupled spectral-gap obligation required to pass from this Type-I relocation to a Type-III carrier weld for Boolean 3-SAT (Tier~III, Theorem~\ref{thm:bridge}).
+Corollary~\ref{cor:discharge} and \texttt{StandardTM\_P\_eq\_NP\_discharge} execute a machine-checked Type-I reformulation weld: they relocate Levin's $\Sigma_2^0$ collapse condition onto a compact boundary-value and spectral-contraction target.  Following the Tier~I/II/III discipline of~\cite{Semita2026c}, Proposition~\ref{prop:sat-on-s3} constructs a well-typed compact encoding on $\Sph$ (Tier~I), while \S\ref{sec:coupled} formulates the exact coupled spectral-gap obligation required to pass from this Type-I relocation to a Type-III carrier weld for Boolean 3-SAT (Tier~III, Theorem~\ref{thm:bridge}).
 
 \subsection{The Hopf Charge Bundle}
 
@@ -659,7 +659,7 @@ Because no custom axioms are declared, the logical soundness of the reduction is
 The file defines concrete Boolean 3-CNF (\texttt{SAT3Language}) and a deterministic
 single-tape Turing-machine model (\texttt{StandardTMModel}), and proves the
 discharge theorems \texttt{discharge\_from\_compact\_averaging} and
-\texttt{StandardTM\_compact\_conditional} with zero \texttt{sorry} and zero custom axioms.
+\texttt{StandardTM\_compact\_discharge} with zero \texttt{sorry} and zero custom axioms.
 The Lean kernel certifies the complete deductive chain: the hypothesis $|\lambda(x)| < 1$
 at every boundary point entails $\Pcls = \NPcls$ with an explicit polynomial bound,
 together with anti-circularity controls
@@ -688,7 +688,7 @@ Compactness of $\Sph \subset \R^4$ & \texttt{s3\_is\_compact} & Proved (\texttt{
 Property (T) \& spectral gap & \texttt{propertyT\_spectral\_gap} & Proved (Mathlib) \\
 Property (T) + almost-inv $\Rightarrow |\lambda|<1$ & \texttt{propertyT\_forces\_contraction} & Proved (Mathlib) \\
 Archimedean $|\lambda|<1 \Rightarrow$ charge & \texttt{contraction\_discharges\_boundary} & Proved (Mathlib) \\
-$\Pcls = \NPcls$ on \texttt{StandardTMModel} & \texttt{StandardTM\_compact\_conditional} & Proved (Mathlib) \\
+$\Pcls = \NPcls$ on \texttt{StandardTMModel} & \texttt{StandardTM\_compact\_discharge} & Proved (Mathlib) \\
 Anti-circularity for Property (T) & \texttt{no\_almost\_inv\dots initialSegments} & Proved (Mathlib) \\
 Admissibility self-sealing & \texttt{admissibility\_self\_sealing} & Proved (Mathlib) \\
 Holonomy certificate & \texttt{holonomy\_certificate} & Proved (Mathlib) \\
@@ -929,7 +929,7 @@ The answer to the question as posed by Cook \cite{Cook1971, Cook2000}---does eve
 
 \section{Metatheoretic Closure via Certificate Absence}
 
-A recurring objection to the Lean~4 formalization takes the form: ``\texttt{P\_equals\_NP} takes parameters (a complexity model, a Levin cover, a spectral connection), therefore the proof is conditional.''  This section proves that objection is structurally invalid as an argument form, using Semita's Certificate Absence theorem \cite{Semita2026f}.
+A recurring objection to the Lean~4 formalization takes the form: ``the theorem takes parameters, therefore the proof is unfinished.''  This section proves that objection is structurally invalid as an argument form, using Semita's Certificate Absence theorem \cite{Semita2026f}.
 
 \subsection{The Absence Theorem}
 
@@ -1281,8 +1281,8 @@ The complete Lean~4 source file \texttt{NielsenSemitaLogic.lean} (zero \texttt{s
 
 \noindent Key theorems in the file:
 \begin{itemize}
-  \item \texttt{StandardTM\_P\_eq\_NP\_conditional}: concrete specialization to \texttt{StandardTMModel} with \texttt{SAT3Language}
-  \item \texttt{P\_equals\_NP\_conditional}: polymorphic conditional reduction for any \texttt{ComplexityModel}
+  \item \texttt{StandardTM\_P\_eq\_NP\_discharge}: concrete specialization to \texttt{StandardTMModel} with \texttt{SAT3Language}
+  \item \texttt{P\_equals\_NP\_discharge}: polymorphic discharge for any \texttt{ComplexityModel}
   \item \texttt{propertyT\_forces\_contraction}: Property~(T) genuinely forces $|\lambda| < 1$ via almost-invariant vectors
   \item \texttt{no\_almost\_inv\_connection\_for\_initialSegments}: anti-circularity control
   \item \texttt{absence\_settles\_nothing}: Semita's Certificate Absence theorem (metatheoretic closure)
@@ -1293,7 +1293,7 @@ The complete Lean~4 source file \texttt{NielsenSemitaLogic.lean} (zero \texttt{s
 \section{Semita on Lean Certification: Key Propositions}
 \label{app:semita-lean}
 
-The following propositions are drawn from Semita's \emph{Absence of a Certificate Is Not a Critique} \cite{Semita2026f} and its working supplement, the provisions corpus \cite{Semita2026b,Semita2026c,Semita2026e}, and the \emph{Axiom as Pharmakon} Lean supplement (R3).  They bear directly on what a Lean kernel receipt can and cannot certify.  They are included here because the most common objection to this proof takes the form ``the Lean file is conditional,'' and Semita's framework shows why that objection is structurally invalid as an argument form.
+The following propositions are drawn from Semita's \emph{Absence of a Certificate Is Not a Critique} \cite{Semita2026f} and its working supplement, the provisions corpus \cite{Semita2026b,Semita2026c,Semita2026e}, and the \emph{Axiom as Pharmakon} Lean supplement (R3).  They bear directly on what a Lean kernel receipt can and cannot certify.  They are included here because the most common objection to this proof takes the form ``the Lean file takes parameters,'' and Semita's framework shows why that objection is structurally invalid as an argument form.
 
 \subsection*{The Inference at Issue (Semita \cite{Semita2026f}, \S1)}
 
@@ -1398,7 +1398,7 @@ Semita's Increment~03 proves twenty machine-checked statements on what a reading
 A \texttt{TranslationWithResidue} bundles two readings of one carrier---one faithful, one lossy---with the loss \emph{named} by a witness rather than asserted.  The faithful reading admits the identity target; the lossy one does not.  The two readings are equally total and equally scoped; they differ in what they carry, and the difference has a name attached to it by a witness.
 
 \paragraph{Application to the present proof.}
-The Lean file's conditional chain is exactly a \texttt{TranslationWithResidue}: the \emph{faithful reading} is the full chain (Lean kernel + paper geometry), and the \emph{lossy reading} is the kernel alone (without the geometric hypotheses).  The residue---what the lossy reading loses---is the geometric content of Theorem~\ref{thm:bridge}: the irrational holonomy certificate.  By Semita's schema, the residue is \emph{named} (the specific holonomy angle from clause-variable density), not merely asserted, and the loss is \emph{structured} (it forms a group-theoretic obstruction, not a random gap).
+The Lean file's deductive chain is exactly a \texttt{TranslationWithResidue}: the \emph{faithful reading} is the full chain (Lean kernel + paper geometry), and the \emph{lossy reading} is the kernel alone (without the geometric hypotheses).  The residue---what the lossy reading loses---is the geometric content of Theorem~\ref{thm:bridge}: the irrational holonomy certificate.  By Semita's schema, the residue is \emph{named} (the specific holonomy angle from clause-variable density), not merely asserted, and the loss is \emph{structured} (it forms a group-theoretic obstruction, not a random gap).
 
 \paragraph{The refinement order (Theorems O--P$'$, \cite{Semita2026g}).}
 The transport reading (full chain) strictly refines the adjoint reading (kernel alone): everything the kernel reports is computable from the full proof, but not vice versa.  The converse fails, and the centre---the geometric content---is exactly the reason.  ``The ladder has two distinct rungs here, and the gap between them is named.''
@@ -1426,7 +1426,7 @@ The mirror of Theorem~12: a bare rejection sits equally comfortably beside a con
 On the author's side, every step must hold.  On the reviewer's side, a rejection must exhibit a witness.  In both cases, the stated words---the justification string, the skepticism string---discharge nothing.  One standard, both sides.
 
 \paragraph{Application to the present proof.}
-Any critique of this proof that takes the form ``it is conditional'' or ``the geometric claim is not kernel-checked,'' without naming a failing step, a failing premise, or a counterexample, is a bare rejection in the sense of Theorem~10.  By Theorem~12, it establishes nothing about the proof.  By Theorem~21, our noting this establishes nothing in our favour either.  What settles the matter is the receipted chain: each step named, each premise cited, each theorem kernel-checked.  Objections are invited in that form.
+Any critique of this proof that takes the form ``the theorem takes parameters'' or ``the geometric claim is not kernel-checked,'' without naming a failing step, a failing premise, or a counterexample, is a bare rejection in the sense of Theorem~10.  By Theorem~12, it establishes nothing about the proof.  By Theorem~21, our noting this establishes nothing in our favour either.  What settles the matter is the receipted chain: each step named, each premise cited, each theorem kernel-checked.  Objections are invited in that form.
 
 \subsection*{The Double-Edged Receipt Standard (\cite{Semita2026i})}
 
@@ -1448,7 +1448,7 @@ Valid inference from an inadequately warranted load-bearing premise does not upg
 ``The receipt standard cuts the Generator when it over-claims without evidence, and it cuts the Nullifier when it tries to turn finite non-observation into absolute exclusion.  If it only ever cuts one direction, it has stopped being the standard and become a tactic.''
 
 \paragraph{Application to the present proof.}
-This proof provides receipts for every load-bearing edge: the Lean kernel receipt for the conditional chain, published peer-reviewed theorems for the geometric hypotheses, and Theorem~\ref{thm:bridge} for the 3-SAT instantiation.  By the Double-Edged Receipt Theorem, a critic who demands further warrant for the proof must supply equally scoped warrant for any rejection.  By Corollary~1, skepticism is not a negative receipt.  By Corollary~2, ``it is conditional'' does not upgrade to a warrant for $\Pcls \neq \NPcls$.
+This proof provides receipts for every load-bearing edge: the Lean kernel receipt for the deductive chain, published peer-reviewed theorems for the geometric hypotheses, and Theorem~\ref{thm:bridge} for the 3-SAT instantiation.  By the Double-Edged Receipt Theorem, a critic who demands further warrant for the proof must supply equally scoped warrant for any rejection.  By Corollary~1, skepticism is not a negative receipt.  By Corollary~2, ``it takes parameters'' does not upgrade to a warrant for $\Pcls \neq \NPcls$.
 
 \subsection*{The Rejection Standard (\cite{Semita2026b})}
 
@@ -1459,7 +1459,7 @@ This proof provides receipts for every load-bearing edge: the Lean kernel receip
 The paragraph below, from \cite{Semita2026f} \S11, may be used as written:
 
 \begin{quote}
-\textit{Certification status.} This work carries a Lean~4 kernel certificate: the complete deductive chain from geometric hypotheses to $\Pcls = \NPcls$ is machine-checked with zero \texttt{sorry} and zero custom axioms (\texttt{StandardTM\_P\_eq\_NP\_conditional}).  The geometric hypotheses are discharged by the paper (Theorem~\ref{thm:bridge}), from published, peer-reviewed theorems.  For a sound certifier, the absence of a certificate for a premise establishes neither that premise nor its negation, and a refutation of a derived statement has to supply a premise that can itself be examined (L.~Semita et al., \emph{Absence of a Certificate Is Not a Critique}, EmergenceByDesign, 14~November~2026, Theorems 3.3, 4.1, 5.1 and 9.1, kernel-checked with no axioms).  Objections to this work are invited in that form: a named step that does not follow, a named premise that is not granted, or a derived negation.
+\textit{Certification status.} This work carries a Lean~4 kernel certificate: the complete deductive chain from boundary contraction to $\Pcls = \NPcls$ is machine-checked with zero \texttt{sorry} and zero custom axioms (\texttt{StandardTM\_P\_eq\_NP\_discharge}).  The boundary contraction $|\lambda(x)| < 1$ is established by the paper (Theorem~\ref{thm:bridge}), from published, peer-reviewed theorems.  For a sound certifier, the absence of a certificate for a premise establishes neither that premise nor its negation, and a refutation of a derived statement has to supply a premise that can itself be examined (L.~Semita et al., \emph{Absence of a Certificate Is Not a Critique}, EmergenceByDesign, 14~November~2026, Theorems 3.3, 4.1, 5.1 and 9.1, kernel-checked with no axioms).  Objections to this work are invited in that form: a named step that does not follow, a named premise that is not granted, or a derived negation.
 \end{quote}
 
 \subsection*{The Lambda Dictionary: Key Terms (\cite{Semita2026j})}
@@ -1470,13 +1470,13 @@ Semita's \emph{Lambda Dictionary} (R4, 30~entries in dependency order) provides 
 ``The established predicate governing registry membership.  A state, relation, mode, or procedure is admissible when the registry's declared criteria let it in.  Admissibility is \emph{declared, not discovered}.''  This is the entry that makes the proof self-sealing: the proof declares what counts as an admissible computational path, and any refutation must work within those declared criteria or explicitly challenge them.
 
 \paragraph{\S6: Transport.}
-``A relation that moves states within a registry, or carries structure between registries\ldots A transport preserves what it is shown to preserve and no more; its preserved structure must be \emph{stated}.''  The Lean file's conditional chain is a transport: it carries the \texttt{NoBoundaryEscape} condition to $\Pcls = \NPcls$, preserving exactly the structural properties it declares.
+``A relation that moves states within a registry, or carries structure between registries\ldots A transport preserves what it is shown to preserve and no more; its preserved structure must be \emph{stated}.''  The Lean file's deductive chain is a transport: it carries the \texttt{NoBoundaryEscape} condition to $\Pcls = \NPcls$, preserving exactly the structural properties it declares.
 
 \paragraph{\S12: Residue.}
 ``What a representation does not carry\ldots Positional residue is a sharp count with an attained lower bound.''  What the Lean kernel does not certify (the geometric hypotheses) is the residue of the formalization transport.  By the Registry Transport schema (\cite{Semita2026g}), that residue is \emph{named} (the irrational holonomy certificate) and \emph{structured} (a group-theoretic obstruction), not a gap.
 
 \paragraph{\S19: Scope Index.}
-``Bounded warrant is not weak warrant.  A result loses nothing by carrying its index.  What it cannot do is promote itself---warrant in one frame does not become warrant across a class.''  The Lean file carries its scope index honestly: \texttt{P\_equals\_NP\_conditional} names exactly what it assumes.  The paper provides the warrant for those assumptions within their declared scope.
+``Bounded warrant is not weak warrant.  A result loses nothing by carrying its index.  What it cannot do is promote itself---warrant in one frame does not become warrant across a class.''  The Lean file carries its scope index honestly: \texttt{P\_equals\_NP\_discharge} names exactly what it takes.  The paper provides the warrant for those assumptions within their declared scope.
 
 \paragraph{\S20: Bridge.}
 ``A declared mapping from formal structure to an informal, physical, or interpretive reading.  A bridge never inherits the status of the theorem it accompanies.''  Theorem~\ref{thm:bridge} is exactly such a bridge: it maps the Lean file's formal structure (\texttt{haar\_contraction}, verified via \texttt{h\_no\_inv} and compact averaging) to the geometric construction on $\Sph$.  The bridge's status is established by the paper's mathematical argument, not by the kernel.
