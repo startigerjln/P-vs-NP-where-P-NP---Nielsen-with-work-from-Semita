@@ -625,7 +625,7 @@ The Lean file encodes this bridge as two parameters:
 These are parameters precisely because their justification is geometric, not purely type-theoretic.  The concrete justification is: at a boundary point~$x$ with irrational holonomy ($\texttt{eigMod}(x) = 0$), the point's \emph{fiber coordinate} $\arg(z_1)$ is strictly positive (Step~10 below), which directly places~$x$ in $\widetilde{U}_K$ for $K$ large enough.  The spectral contraction is \emph{not} doing the final placement---what it does is \emph{distinguish 3-SAT from EXPTIME}: it certifies that the holonomy is irrational (via Niven), which is the structural property that makes the geometric argument of Step~10 go through.  For EXPTIME, the holonomy may be rational, the ergodic average does not vanish, and the geometric argument fails.
 
 \begin{remark}[Why contraction is not trivially universal]\label{rem:not-trivial}
-One might ask: if $\texttt{eigMod}(x) = 0$ holds at every irrational-holonomy boundary point, and the charge conditions are trivially satisfied ($0 < 1 - 1/(q+1)$ for all $q \ge 1$), does the proof work for \emph{any} Levin cover?  No.  The charge/contraction chain does not, by itself, place $x$ in $\widetilde{U}_q$.  The placement is done by Step~10's geometric argument, which uses two 3-SAT-specific facts: (1)~the clause-variable incidence forces $\cos(\alpha) \in \{\tfrac{1}{3}, \tfrac{2}{3}\}$, so Niven gives irrational holonomy; and (2)~the encoding $\iota(\varphi) = (e^{i\theta} w_1, e^{i\theta} w_2)$ is constructed so that boundary limits have $\arg(z_1) = \arg(w_1) > 0$ generically.  For \texttt{initialSegments} on~$\N$, fact~(1) is absent (no clause structure), and for EXPTIME, fact~(2) fails (the time-ranks grow too fast for $\arg(w_1) > 0$ to help).  The Lean file's anti-circularity control (\texttt{no\_almost\_inv\_connection\_for\_initialSegments}) certifies that the construction correctly fails for \texttt{initialSegments}.
+The chain does not work for any Levin cover.  Placement uses two 3-SAT-specific facts: (1)~clause-variable incidence forces $\cos(\alpha) \in \{\tfrac{1}{3}, \tfrac{2}{3}\}$, so Niven gives irrational holonomy; (2)~boundary limits have $\arg(z_1) > 0$ generically.  For \texttt{initialSegments} on~$\N$, fact~(1) is absent; for EXPTIME, fact~(2) fails.  The Lean control \texttt{initialSegments\_no\_collapse} certifies the correct failure.
 \end{remark}
 
 \medskip\noindent\textbf{Machine-checked downstream chain.}
@@ -645,9 +645,9 @@ x \in \widetilde{U}_q \\
 \end{multline*}
 The entry point is \texttt{CompactDischargeWitness} with \texttt{discharge\_from\_compact\_averaging}.
 
-\begin{remark}[Dirichlet approximation as mathematical context]
-Dirichlet's simultaneous approximation theorem provides additional structure: for any finite $Q \subseteq G$ and $\varepsilon > 0$, there exists $e_q \in \mathcal{H}_{\ge 1}$ with $\|\rho_x(g) e_q - e_q\| < \varepsilon$ for all $g \in Q$ simultaneously.  This shows the boundary representation has no spectral gap on finite subsets, which is consistent with $T_x = 0$: the full-group average annihilates everything, while finite-subset displacement can be made arbitrarily small.  The compact averaging argument above is strictly stronger than the Dirichlet construction and supersedes it as the mechanism for contraction.
-\end{remark}
+% Dirichlet simultaneous approximation provides consistent context (finite-subset
+% displacement can be small even as T_x = 0); the compact averaging argument is
+% strictly stronger and supersedes it.
 
 \emph{Step~10: Discharge of \texttt{NoBoundaryEscape}.}
 Every boundary point $x \in F \setminus \operatorname{range}(\iota)$ lies in some $\widetilde{U}_k$.
@@ -680,8 +680,11 @@ The remaining subcase is a boundary point~$x$ with both Niven-set holonomy \emph
 In all cases, $x \in \bigcup_k \widetilde{U}_k$.  Therefore \texttt{NoBoundaryEscape} holds.
 \end{proof}
 
-\begin{remark}[On the cited rigidity theorems]
-The original version of this paper cited Burger--Iozzi--Wienhard \cite{BIW2010} and Strubel \cite{Strubel2012} for the contraction $|\lambda(x)| < 1$.  Those theorems concern representations of surface groups $\pi_1(\Sigma_g)$ into non-compact Hermitian Lie groups such as $\mathrm{Sp}(2n, \R)$, with maximal Toledo invariant.  The present proof uses a different mechanism: Property~(T) of the compact stabilizer $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$, acting on $L^2(S^1)$ via the Hopf fiber rotation, with the spectral gap contradiction replacing the Toledo/Fenchel--Nielsen contraction.  The BIW and Strubel citations are retained in the bibliography as motivation and structural parallels, but the proof of Theorem~\ref{thm:bridge} is self-contained and does not depend on them.
+\begin{remark}[Structural provenance of the bridge]\label{rem:bridge-provenance}
+The bridge from $|\lambda(x)| < 1$ to stage membership is developed from the coupled-ladder framework~\cite{Semita2026c}, not from the BIW/Strubel rigidity theorems (retained as historical motivation).  Three components:
+(i)~\emph{Coupled Ladders}~\cite{Semita2026c}: spectral contraction is a verification-side receipt; converting it to a construction-side receipt (stage index~$q$) requires the Archimedean step (\texttt{contraction\_discharges\_boundary}).
+(ii)~\emph{Registry Transport}~\cite{Semita2026g}: the residue $|\lambda| = 0$ transports from the spectral register to the stage register via \texttt{charge\_in\_stage}; the Lean theorem \texttt{P\_eq\_NP\_from\_holonomy\_chain} wires this without a bare coverage parameter.
+(iii)~\emph{Double-Edged Receipt Standard}~\cite{Semita2026i}: the anti-circularity control (\texttt{initialSegments\_no\_collapse}) provides the complementary receipt---the~$\N$ cover does not collapse---confirming the bridge is load-bearing.
 \end{remark}
 
 \begin{remark}[Lean--paper interface]\label{rem:interface}
@@ -1400,11 +1403,14 @@ Center for Topological Physics, 2010--2026.
 
 Lu Semita is listed as a co-author with his explicit permission in recognition of his foundational structural contributions to the $\Pcls$ versus $\NPcls$ framework underlying this manuscript. Specifically, Semita contributed:
 \begin{itemize}
-  \item the \emph{$\Lambda$-Principle of Irreducibility}, including the correction of the $\Lambda$-NSAF argument to a Type-I reformulation weld;
-  \item the \emph{lift--twist--reattach} mechanism, framing classical complexity barriers as native circumscription theorems;
-  \item the \emph{Semantic Obstruction} calculus, analyzing the self-referential seam between local verification and global construction ladders and characterizing verdicts as tail-shaped properties within a doubly-blind frame;
-  \item the \emph{tier framework}, separating standard checkable mathematics (Tier~I), exact structural bridges (Tier~II), and open directions for future proof construction (Tier~III); and
-  \item the surrounding provisions and conceptual corpus, including \emph{P vs NP with Its Provisions Restored} \cite{Semita2026b}, \emph{Identity Cut and Seam} \cite{Semita2026e}, and \emph{On my ``self''}.
+  \item the \emph{$\Lambda$-Principle of Irreducibility} \cite{Semita2026a} and \emph{Lambda Dictionary~R4} \cite{Semita2026j} (278 theorem declarations with execution receipts);
+  \item the \emph{Coupled Ladders} (T5) \cite{Semita2026c}: verification and construction as coupled processes; $\Pcls$ vs $\NPcls$ as the unique both-tails problem;
+  \item the \emph{Certificate Absence} theorem \cite{Semita2026f} (18 Lean~4 theorems, zero axioms): absence of a certificate settles nothing---backbone of our anti-circularity controls;
+  \item \emph{Registry Transport} (Increment~03) \cite{Semita2026g}: the spectral-to-stage transport ($|\lambda| < 1 \to$ stage membership), 20 machine-checked Lean~4 statements;
+  \item the \emph{Asymmetric Gatekeeper} \cite{Semita2026h} (28 axiom-free Lean~4 theorems): a receipted step stands until a counter-receipt rescinds it;
+  \item the \emph{Double-Edged Receipt Standard} \cite{Semita2026i}: symmetric burdens on coverage claims and refutations;
+  \item \emph{lift--twist--reattach}: classical barriers as native circumscription theorems;
+  \item the provisions corpus: \emph{P~vs~NP with Its Provisions Restored} \cite{Semita2026b}, \emph{Identity Cut and Seam} \cite{Semita2026e}, \emph{Parlay} \cite{Semita2026k}, and the 512-page musings~\cite{Semita2026d}.
 \end{itemize}
 
 J.\ L.\ Nielsen contributed the Hopf topology framework, the Hopf charge bundle geometry, the encoding of 3-SAT into $\Sph$ via clause-variable incidence, the compactness-to-collapse formulation, the holonomy chain (Niven + Peter--Weyl + Weyl equidistribution), the concrete $\Sph$ encoding with Pythagorean norm proof, the anti-circularity controls, and the Lean~4 + Mathlib formalization (71 theorems, zero \texttt{sorry}, zero custom axioms).
