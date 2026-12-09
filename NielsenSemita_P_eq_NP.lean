@@ -1126,7 +1126,7 @@ theorem niven_theorem : NivenHypothesis := by
     rw [chebyP_eval q α, hcos_q]; ring
   -- Step 3: 2r is a root of the monic polynomial (chebyP q - C 2) over ℤ
   have hu : (2 * Real.cos α) = ((2 * r : ℚ) : ℝ) := by
-    rw [hr]; ring
+    rw [hr]; push_cast; ring
   -- Step 4: Evaluate over ℚ via scalar tower compatibility
   have heval_q : Polynomial.aeval (2 * r : ℚ) (chebyP q) = (2 : ℚ) := by
     have hcompat : (algebraMap ℚ ℝ) (Polynomial.aeval (2 * r : ℚ) (chebyP q)) =
