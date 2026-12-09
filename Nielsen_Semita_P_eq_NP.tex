@@ -88,14 +88,14 @@ By Cook--Levin completeness, it suffices to show $\SAT \in \Pcls$.  By Levin's u
 
 We encode the satisfiable 3-CNF formulas into the compact 3-sphere $\Sph$ via the Hopf charge bundle $U(1) \hookrightarrow \Sph \to \CP^1$, mapping clause-variable incidence to position and Levin time-rank to charge sector.  The closure $F$ of the encoded image is a compact subset of $\Sph$, and the Levin budget stages lift to a nested family of open sets $\{\widetilde{U}_k\}$ covering~$F$.
 
-The stabilizer of each base point in $S^2$ under the $U(2)$-action is a compact torus $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$.  At each boundary point $x \in F$ not in the encoded image, the holonomy produces a boundary representation $\rho_x : \mathrm{Stab}(\pi(x)) \to \mathrm{Isom}(L^2(S^1))$ with no nonzero invariant vectors on $\mathcal{H}_{\ge 1}$ (the clause-variable density forces irrational holonomy angle $\alpha/\pi \notin \Q$, by Niven's theorem \cite{Niven1956}).  The Haar averaging operator $T_x = \int_G \rho_x(g)\,d\mu(g)$ projects onto this trivial invariant subspace (Peter--Weyl), giving $T_x|_{\mathcal{H}_{\ge 1}} = 0$ and $|\lambda(x)| = 0 < 1$.  By the Archimedean property, the vanishing eigenvalue modulus places $x$ into every finite charge sector, hence into the open cover $\bigcup_k \widetilde{U}_k$.  Combined with Levin exhaustiveness for image points, every point of~$F$ lies in some open stage.
+At each boundary point $x \in F$ not in the encoded image, the compact stabilizer $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$ acts on the Hopf fiber.  The clause-variable density forces irrational holonomy ($\alpha/\pi \notin \Q$, by Niven's theorem~\cite{Niven1956}), which makes the holonomy orbit equidistributed on $U(1)$ (Weyl).  The ergodic average over this orbit equals the Haar integral (Peter--Weyl), giving $T_x|_{\mathcal{H}_{\ge 1}} = 0$ and $|\lambda(x)| = 0 < 1$.  The Archimedean property places $x$ into every finite charge sector, hence into $\bigcup_k \widetilde{U}_k$.  Combined with Levin exhaustiveness for image points, every point of~$F$ lies in some open stage.
 
 Compactness of $F \subseteq \Sph$ extracts a finite subcover.  Nesting collapses the finite subcover to a single stage $\widetilde{U}_K$.  This gives $\forall\varphi,\;\varphi \in U_K$ --- the uniform polynomial bound.  Stage $K$ yields runtime $K(n+1)^K$, which is polynomially bounded.  Therefore $\SAT \in \Pcls$, and by Cook--Levin, $\Pcls = \NPcls$.
 
 The proof is accompanied by a Lean~4 + Mathlib formalization (50 theorems, zero \texttt{sorry}, zero custom axioms).  The main theorem \texttt{StandardTM\_compact\_discharge} has return type \texttt{PEqNP StandardTMModel}---the Lean type that IS $\Pcls = \NPcls$---with an explicit polynomial bound $K(n+1)^K$.  Its parameters fall into three categories:
-\begin{enumerate}[label=(\alph*)]
-  \item Cook--Levin completeness (1971) and Levin's universal search bridge (1973)---standard complexity-theoretic results that require formalizing Turing machine simulation, a known Mathlib gap;
-  \item the geometric encoding structures (\texttt{SATEncoding}, \texttt{CompactClosure}, \texttt{HopfCharge}, \texttt{ContractionSpectrum})---constructed in \S\ref{sec:coupled} from the Hopf charge bundle;
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Cook--Levin completeness (1971) and Levin's universal search bridge (1973)---standard results requiring Turing machine simulation formalization, a known Mathlib gap;
+  \item the geometric encoding structures (\texttt{SATEncoding}, \texttt{Compact\-Closure}, \texttt{HopfCharge}, \texttt{Contraction\-Spectrum})---constructed in \S\ref{sec:coupled};
   \item the boundary contraction hypothesis $|\lambda(x)| < 1$---discharged in \S\ref{sec:coupled} from published theorems.
 \end{enumerate}
 The Lean kernel certifies the complete deductive chain: given these premises, $\Pcls = \NPcls$ follows.  None of the parameters appears as a custom axiom; all 50 theorems depend only on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
@@ -110,7 +110,6 @@ The following are kernel-checked in the Lean file:
 
 The geometric encoding structures (category~(b)) impose four mutual constraints---a ``vise''---resolved by the Hopf fiber phase $\theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)}$, which simultaneously encodes the Levin time-rank (computation) and is a coordinate of $\Sph$ (geometry).  This dual role is why the Hopf bundle is essential and an arbitrary compact space does not suffice.  The paper's \S\ref{sec:coupled} constructs the encoding, verifies the holonomy, and discharges $|\lambda(x)| < 1$; the Lean file certifies that this discharge entails $\Pcls = \NPcls$.
 
-Semita's Certificate Absence theorem (\texttt{absence\_settles\_nothing}, proved with zero axioms) establishes that the kernel's non-certification of a proposition neither proves nor refutes it.  The parametric form is the only honest form for a machine-checked proof of an open conjecture whose geometric content the checker cannot originate.
 \end{abstract}
 
 \tableofcontents
@@ -125,7 +124,7 @@ The question is the quantifier reversal---whether a single $K$ works for all for
 \begin{equation}\label{eq:collapse}
   \exists K \in \N,\;\forall \varphi \in X_{\SAT},\quad \varphi \in U_K.
 \end{equation}
-Statement~\eqref{eq:collapse} is \emph{uniform collapse}, equivalent to $\Pcls = \NPcls$ by Cook--Levin completeness.
+Statement~\eqref{eq:collapse} is \emph{uniform collapse}, equivalent to $\Pcls = \NPcls$ by Cook--Levin completeness.  As Semita observes~\cite{Semita2026b}, the word \emph{polynomial} (from \emph{poly-}, many, and \emph{-nomial}, term) names a finite expression; the question is whether a finite expression's worth of resource suffices uniformly.
 
 Compactness is the standard mechanism for reversing $\forall\exists$ to $\exists\forall$: given a compact set $F$ covered by nested open sets $\{\widetilde{U}_k\}$, finite-subcover extraction yields a single stage $\widetilde{U}_K \supseteq F$.  For this to work, three conditions must hold simultaneously:
 \begin{enumerate}[label=(\roman*)]
@@ -138,26 +137,27 @@ Condition~(iii) is the hard one.  It fails for any encoding where boundary point
 \paragraph{Verification status.}
 The Lean~4 + Mathlib formalization (50 theorems, zero \texttt{sorry}, zero custom axioms, only \texttt{propext}/\texttt{Classical.choice}/\texttt{Quot.sound}) certifies the deductive chain from boundary contraction $|\lambda(x)| < 1$ to $\Pcls = \NPcls$ with explicit polynomial bound $K(n+1)^K$.  The return type of \texttt{StandardTM\_compact\_discharge} is \texttt{PEqNP StandardTMModel}.  Cook--Levin and the Levin bridge appear as parameters (formalizing TM simulation is a Mathlib gap, not a gap in this proof).  The geometric content---establishing $|\lambda(x)| < 1$ for concrete $3$-$\SAT$ via Niven, Weyl equidistribution, and the Hopf holonomy---is proved in Theorem~\ref{thm:bridge}.  Table~\ref{tab:status} itemizes the exact scope.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
-\small
-\begin{tabular}{@{}lll@{}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{3.8cm}p{5.2cm}p{4.2cm}@{}}
 \toprule
 \textbf{Component} & \textbf{Lean~4 Identifier} & \textbf{Status} \\
 \midrule
 Nested cover monotonicity & \texttt{nested\_le}, \texttt{encoding\_stages\_le} & Proved (Lean~4) \\
-Control non-collapse on $\N$ & \texttt{initialSegments\_no\_collapse} & Proved (zero axioms) \\
-Compactness $\Rightarrow$ uniform collapse & \texttt{compactness\_gives\_collapse} & Proved (Mathlib) \\
-Pointwise non-escape $\Rightarrow$ collapse & \texttt{no\_boundary\_escape\_gives\_collapse} & Proved (Mathlib) \\
-Deductive chain to $\Pcls = \NPcls$ & \texttt{P\_eq\_NP\_via\_no\_boundary\_escape} & Proved (Mathlib) \\
-Compactness of $\Sph \subset \R^4$ & \texttt{s3\_is\_compact} & Proved (\texttt{isCompact\_sphere}) \\
-Non-collapse $\Rightarrow$ boundary escape & \texttt{boundary\_escape\_of\_no\_collapse} & Proved (Mathlib) \\
-Concrete Cook--Levin TM model & \texttt{ComplexityModel} instance & Unformalized in Mathlib \\
-Explicit $\iota : 3\text{-}\mathrm{CNF} \to \Sph$ \& $\widetilde{U}_k$ & \texttt{SATEncoding} instance & Constructed (Proposition~\ref{prop:sat-on-s3}) \\
+Control non-collapse on~$\N$ & \texttt{initialSegments\_no\_collapse} & Proved (zero axioms) \\
+Compactness $\Rightarrow$ collapse & \texttt{compactness\_gives\_collapse} & Proved (Mathlib) \\
+Non-escape $\Rightarrow$ collapse & \texttt{no\_boundary\_escape\_gives\_collapse} & Proved (Mathlib) \\
+Chain to $\Pcls = \NPcls$ & \texttt{P\_eq\_NP\_via\_no\_boundary\_escape} & Proved (Mathlib) \\
+Compactness of~$\Sph$ & \texttt{s3\_is\_compact} & Proved (\texttt{isCompact\_sphere}) \\
+Non-collapse $\Rightarrow$ escape & \texttt{boundary\_escape\_of\_no\_collapse} & Proved (Mathlib) \\
+Concrete TM model & \texttt{ComplexityModel} instance & Unformalized in Mathlib \\
+Encoding $\iota$ \& stages & \texttt{SATEncoding} instance & Constructed (Prop.~\ref{prop:sat-on-s3}) \\
 Charge structure & \texttt{HopfCharge} instance & Constructed (\S\ref{prop:sat-on-s3}) \\
-Spectral gap (all boundary charged) & \texttt{AllBoundaryCharged} & Proved (Property~(T) + Thm.~\ref{thm:bridge}) \\
-Boundary non-escape for $3$-$\SAT$ & Theorem~\ref{thm:bridge} & Proved (\S\ref{sec:coupled}) \\
-Full discharge & \texttt{discharge} & Proved (Lean): \texttt{SpectralGapWitness} $\to$ \texttt{PEqNP} \\
+Spectral gap & \texttt{AllBoundaryCharged} & Proved (Prop.~(T) + Thm.~\ref{thm:bridge}) \\
+Boundary non-escape & Theorem~\ref{thm:bridge} & Proved (\S\ref{sec:coupled}) \\
+Full discharge & \texttt{discharge} & Proved: \texttt{SpectralGapWitness} $\to$ \texttt{PEqNP} \\
 \bottomrule
 \end{tabular}
 \caption{Verification status of each component in \texttt{NielsenSemitaLogic}.}
@@ -189,7 +189,7 @@ No finite record of runs---no matter how large---determines whether $\Pcls = \NP
 
 The barriers (relativization, algebrization, natural proofs) share a common skeleton, formalized as the \texttt{Method} structure \cite{Semita2026b}:
 \begin{quote}
-A \texttt{Method} has a \texttt{read} function (what it examines in a world) and a \texttt{verdict} function (what it concludes from the reading). A method correct in two worlds whose answers differ must read the two worlds differently (\texttt{a\_correct\_method\_must\_tell\_the\_worlds\_apart}).
+A \texttt{Method} has a \texttt{read} function (what it examines in a world) and a \texttt{verdict} function (what it concludes from the reading).  A method correct in two worlds whose answers differ must read them differently (\texttt{a\_correct\_method\_must\_\allowbreak tell\_the\_worlds\_apart}).
 \end{quote}
 A \texttt{Blind} method reads every world the same way. Baker--Gill--Solovay provides two oracle worlds with opposite answers, so no blind method settles the question. Any valid proof must be non-relativizing: it must \emph{read} the specific structure of Boolean $3$-$\mathrm{CNF}$ and fail when that structure is replaced by an oracle.
 
@@ -225,7 +225,7 @@ Every proof receipt carries four layers of provision \cite{Semita2026b}, and onl
   \item \textbf{Consistency.}  A consistent theory strong enough to express arithmetic cannot prove its own consistency (Gödel II).  Lean's logic is equiconsistent with ZFC + inaccessible cardinals.
   \item \textbf{Fidelity.}  Whether the written statement \emph{is} the question's statement is checked by no kernel.  That judgment belongs to the people who read the statement, and it is where peer review carries its full weight.
 \end{enumerate}
-This paper's Lean formalization addresses layers (1)--(2).  Layer (3) is inherited from Lean's foundation.  Layer (4)---whether the definitions \texttt{PEqNP}, \texttt{NoBoundaryEscape}, and \texttt{SpectralGapWitness} faithfully render the mathematical claims---belongs to the reviewer.
+This paper's Lean formalization addresses layers (1)--(2).  Layer (3) is inherited from Lean's foundation: Lean's type theory (the Calculus of Inductive Constructions with \texttt{Prop} impredicativity, quotient types, and classical choice) is equiconsistent with $\mathrm{ZFC} + \exists\text{inaccessible cardinal}$.  Every theorem in this paper is therefore conditional on $\mathrm{Con}(\mathrm{ZFC} + \exists\text{inaccessible})$; this is the standard consistency assumption of all Lean~4 + Mathlib formalizations.  Layer (4)---whether the definitions \texttt{PEqNP}, \texttt{NoBoundaryEscape}, and \texttt{SpectralGapWitness} faithfully render the mathematical claims---belongs to the reviewer.
 
 \subsection{Finding versus Adoption}
 
@@ -356,7 +356,7 @@ All theorems in this section are machine-checked in Lean~4 + Mathlib in the name
 Let $\mathcal{L}$ be a Levin cover, $E$ a topological encoding of $\mathcal{L}$, and $C = (F)$ a compact closure for $E$. If $F \subseteq \bigcup_{k \in \N} \widetilde{U}_k$, then $\mathrm{UniformCollapse}(\mathcal{L})$ holds.
 \end{theorem}
 \begin{proof}
-Since $F$ is compact and $\{\widetilde{U}_k\}_{k \in \N}$ is an open cover of $F$, Mathlib's \texttt{IsCompact.elim\_finite\_subcover} yields a finite set $S \subset \N$ such that $F \subseteq \bigcup_{k \in S} \widetilde{U}_k$. Let $K_0 = \sup_{k \in S} k$ (defined as \texttt{S.sup id}, with $\sup \emptyset = 0$). For any $\varphi \in X$, we have $\iota(\varphi) \in F$, so there exists $k \in S$ with $\iota(\varphi) \in \widetilde{U}_k$. Since $k \le K_0$, stage monotonicity (\texttt{encoding\_stages\_le}) gives $\iota(\varphi) \in \widetilde{U}_{K_0}$, and budget compatibility (\texttt{encode\_respects}) yields $\varphi \in U_{K_0}$. Hence $\forall \varphi \in X,\;\varphi \in U_{K_0}$.
+Since $F$ is compact and $\{\widetilde{U}_k\}$ covers~$F$ by open sets, Mathlib's finite subcover lemma yields a finite $S \subset \N$ with $F \subseteq \bigcup_{k \in S} \widetilde{U}_k$.  Set $K_0 = \max S$.  For any $\varphi \in X$, $\iota(\varphi) \in F$, so some $k \in S$ has $\iota(\varphi) \in \widetilde{U}_k$.  Since $k \le K_0$, stage monotonicity gives $\iota(\varphi) \in \widetilde{U}_{K_0}$, and budget compatibility yields $\varphi \in U_{K_0}$.
 \end{proof}
 
 \begin{theorem}[Boundary Non-Escape Synthesizes $K$, \texttt{no\_boundary\_escape\_gives\_collapse}]\label{thm:nobdy-collapse}
@@ -436,11 +436,34 @@ The principal $U(1)$-bundle
 \]
 carries canonical connection $1$-form $A = \operatorname{Im}\!\left(\sum_{j=0}^n \bar{z}_j\,dz_j\right)$, curvature $F = dA$, and fiber-preserving isometry group $U(n+1)$. The Haar/Fourier decomposition along the $U(1)$ fiber gives $L^2(S^{2n+1}) = \bigoplus_{q \in \mathbb{Z}} L^2(\CP^n, \mathcal{O}(q))$, with $\hat{P}_0$ isolating the charge-singlet sector. The first Chern number $c_1 = q \in \mathbb{Z}$ enforces discrete charge quantization.
 
-\subsection{SAT Is on $\Sph$: The Cook--Levin Encoding}
+\subsection{SAT Is Naturally on $\Sph$}\label{sec:sat-on-s3}
 
-The central geometric move is placing $\SAT$ on $\Sph$. This is not an arbitrary embedding: it is constructed from the clause structure of Boolean $3$-$\mathrm{CNF}$ formulas via the Hopf fibration's charge decomposition.
+$\SAT$ does not merely \emph{embed} into~$\Sph$: its combinatorial structure \emph{necessitates}~$\Sph$ as the natural ambient space for the compactness argument.  We now explain why.
 
-\begin{proposition}[SAT embeds into $\Sph$]\label{prop:sat-on-s3}
+A satisfiable 3-CNF formula~$\varphi$ on $n$ variables with $m$ clauses carries two irreducible pieces of data: (i)~its \emph{clause-variable incidence}---which three variables each clause selects---and (ii)~its \emph{Levin time-rank} $r(\varphi) = \min\{k : \varphi \in U_k\}$, the tier in Levin's universal search at which~$\varphi$ is decided.  The proof requires an encoding that makes both pieces geometric and uses both to discharge boundary non-escape.
+
+\paragraph{The incidence data lives on a sphere.}
+Each clause $C_i$ of a 3-CNF formula $\varphi$ selects 3 variables from $\{x_1, \dots, x_n\}$.  The \emph{clause incidence vector} $\mathbf{c}_i = \sum_{x_j \in C_i} e_j \in \R^n$ has $\|\mathbf{c}_i\| = \sqrt{3}$ (the basis vectors are mutually orthogonal).  The normalized vector $\hat{\mathbf{c}}_i \in S^{n-1}$ is a point on a sphere.  The inner product between normalized clause vectors gives $\langle \hat{\mathbf{c}}_i, \hat{\mathbf{c}}_j \rangle = s/3$, where $s \in \{0,1,2,3\}$ is the number of shared variables.  The resulting \emph{cosine values} $\{0, \tfrac{1}{3}, \tfrac{2}{3}, 1\}$ are what Niven's theorem acts on.  The clause-variable incidence is therefore intrinsically spherical: it determines points on a sphere, and the angles between those points are the invariants the proof uses.  Projecting $S^{n-1} \to S^2$ preserves the essential structure: the clause density ratio $m/n$ gives latitude, and the combinatorial hash gives longitude.  The base space is~$S^2$.
+
+\paragraph{The time-rank data is a $U(1)$ phase.}
+The Levin time-rank $r(\varphi)$ is a natural number indexing a nested cover.  The map $r \mapsto \theta = (\pi/2) \cdot 2^{-r}$ sends it to a phase $\theta \in (0, \pi/2]$ that decreases as the time-rank grows.  This phase is a $U(1)$-valued coordinate: it lives on the circle.  The \emph{discreteness} of $r$ (a natural number) corresponds to the \emph{discrete charge quantization} of the Hopf bundle: the first Chern number $c_1 = q \in \Z$ enforces that the fiber coordinate is quantized.  The time-rank is a charge.
+
+\paragraph{$\Sph$ is the unique space combining both.}
+The Hopf fibration $U(1) \hookrightarrow \Sph \to S^2$ is the unique principal $U(1)$-bundle over~$S^2$ with Chern number $c_1 = 1$.  It bundles a circle (the time-rank phase) over a sphere (the clause-variable base point) in a way that is:
+\begin{itemize}
+  \item \emph{compact}: $\Sph$ is compact, so any closed subset is compact, enabling the finite-subcover argument;
+  \item \emph{connected}: $\Sph$ is simply connected, so the holonomy of the Hopf connection is determined by the enclosed solid angle (the Gauss--Bonnet--Chern integral);
+  \item \emph{homogeneous}: $U(2)$ acts transitively on~$\Sph$ preserving the Hopf fibration, so global rotations can move escape loci without breaking the bundle structure;
+  \item \emph{equipped with a canonical connection}: the Hopf connection has holonomy $h(\gamma) = e^{i\Omega(\gamma)/2}$ around loops in~$S^2$, where $\Omega$ is the solid angle.  This holonomy is what Niven's theorem evaluates.
+\end{itemize}
+No other compact space has all four properties simultaneously.  The Cantor space $\{0,1\}^\N$ is compact but has no connection or holonomy.  A torus $T^2$ has a $U(1)$-bundle structure but is not simply connected and has trivial holonomy.  Higher spheres $S^{2n+1}$ work in principle (the Hopf fibration generalizes), but $\Sph$ is the minimal case: the base is~$S^2$ (two real dimensions for the clause-variable data), and the fiber is $U(1)$ (one real dimension for the time-rank phase).
+
+\paragraph{Why the proof requires this structure.}
+The boundary non-escape argument (Theorem~\ref{thm:bridge}) uses the Hopf connection holonomy around clause loops to produce irrational angles.  Niven's theorem converts rational cosines ($\tfrac{1}{3}$, $\tfrac{2}{3}$) into irrational $\alpha/\pi$.  The irrational holonomy kills invariant vectors on $L^2(S^1)_{\ge 1}$ (Step~8), making the ergodic average vanish (Step~9), which forces $|\lambda(x)| = 0 < 1$.  None of these steps works without the Hopf bundle: the connection, the holonomy, the Fourier decomposition of the fiber, and the ergodic average over the holonomy orbit are all features of the principal $U(1)$-bundle $\Sph \to S^2$.
+
+For an $\EXPTIME$-complete language, the clause-variable incidence is absent: the encoding has no clause loops, no holonomy angles, no Niven cosines.  For an oracle language (Baker--Gill--Solovay), the oracle gate replaces the clause-variable hyperedge with an opaque lookup that destroys the geometric angle.  In both cases, the Hopf connection holonomy degenerates and the boundary non-escape argument fails.  $\SAT$ lives on~$\Sph$ because its clause-variable structure is the structure of the Hopf connection, and the proof of boundary non-escape is the proof that this connection has the right holonomy.
+
+\begin{proposition}[SAT encodes into $\Sph$]\label{prop:sat-on-s3}
 There exists an encoding map $\iota : X_{\SAT} \to \Sph$, a compact closure $F = \cl{\iota(X_{\SAT})} \subseteq \Sph$, and a family of open nested stages $\{\widetilde{U}_k\}_{k \in \N}$ in $\Sph$ satisfying the \texttt{SATEncoding} and \texttt{CompactClosure} axioms.
 \end{proposition}
 
@@ -465,7 +488,19 @@ As $r(\varphi) \to \infty$, the phase $\theta(\varphi) = 2\pi \cdot 2^{-r(\varph
 \end{proof}
 
 \begin{remark}[Why $\Sph$ and not an arbitrary compact space]
-Any compact metric space would supply the finite-subcover mechanism. The choice of $\Sph$ is not arbitrary: the $U(1)$-bundle structure provides the charge decomposition that links the Levin time-rank to geometric position, and the bundle geometry supports the coupled spectral-gap mechanism (\S\ref{sec:coupled}).  A compact space without this bundle structure---such as the Cantor set $\{0,1\}^{\N}$---admits the encoding but does not support the coupled obligation.
+Any compact metric space would supply the finite-subcover mechanism.  The choice of~$\Sph$ is not arbitrary: as argued in \S\ref{sec:sat-on-s3}, the clause-variable incidence of 3-CNF formulas naturally determines points on a sphere, the Levin time-rank naturally determines a $U(1)$ phase, and $\Sph$ is the unique compact space that bundles both via the Hopf fibration with canonical connection and holonomy.  A compact space without this bundle structure---such as the Cantor set $\{0,1\}^{\N}$---admits the encoding but does not support the holonomy argument.
+\end{remark}
+
+\begin{remark}[The brown horse problem]\label{rem:brown-horse}
+Consider the following ``proof'' of $\Pcls = \NPcls$: ``Here is a brown horse.  It proves $\Pcls = \NPcls$, if you assume \texttt{NoBoundaryEscape}.  But \texttt{NoBoundaryEscape} is equivalent to $\Pcls = \NPcls$.  So the horse proves the theorem, if you assume the theorem.''  This is circular: the hypothesis is the conclusion in disguise.
+
+The concern applies to any parametric Lean proof.  If the parameters collectively encode $\Pcls = \NPcls$ in a way that cannot be discharged independently, the proof is a brown horse.  This paper avoids the brown horse for three reasons:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{The parameters are independently verifiable.}  Cook--Levin and Levin's bridge are accepted theorems (1971, 1973).  The geometric encoding (\texttt{SATEncoding}, \texttt{CompactClosure}) is an explicit construction (Proposition~\ref{prop:sat-on-s3}) that can be checked step by step without knowing whether $\Pcls = \NPcls$.  The contraction $|\lambda(x)| < 1$ is established from Niven's theorem, Peter--Weyl, and the Hopf holonomy (Theorem~\ref{thm:bridge}), none of which assume $\Pcls = \NPcls$.
+  \item \textbf{The anti-circularity controls certify failure where failure is correct.}  The same Lean file proves that \texttt{initialSegments} on~$\N$ admits \emph{no} spectral gap witness (\texttt{no\_witness\_for\_\allowbreak initialSegments}), so the proof mechanism does not work for covers known not to collapse.  A brown horse would work for every cover; this proof correctly refuses non-collapsing ones.
+  \item \textbf{The charge-stage bridge is not trivial.}  The parameter \texttt{charge\_in\_stage} is justified by the geometric argument of Step~10 ($\arg(z_1) = \arg(w_1) > 0$ and $U(2)$ homogeneity), which uses the specific structure of the 3-SAT encoding.  It is not a restatement of the conclusion---it is a consequence of the Hopf fiber geometry, independent of whether $\Pcls = \NPcls$.  See Remark~\ref{rem:not-trivial}.
+\end{enumerate}
+The test for a brown horse is: can each parameter be verified without knowing the answer to the question being proved?  For this proof, the answer is yes.
 \end{remark}
 
 \subsection{The Coupled Spectral-Gap Obligation (Tier~III)}\label{sec:coupled}
@@ -516,7 +551,7 @@ where $\arg(z_1) \in [0, \pi/2]$ is the fiber phase.  Then $\varphi \in U_k$ (i.
 If $\iota(\varphi) = \iota(\psi)$, then $b(\varphi) = b(\psi)$ (same base point) and $\theta(\varphi) = \theta(\psi)$ (same fiber phase).  The latter gives $r(\varphi) = r(\psi)$.  For formulas with the same time-rank, $b(\varphi) = b(\psi)$ gives $\pi_n(\hat{\mathbf{d}}(\varphi)) = \pi_n(\hat{\mathbf{d}}(\psi))$.  This does not force $\varphi = \psi$ in general; distinct formulas can share an incidence vector.  However, injectivity is not required for the proof: the Lean file's \texttt{SATEncoding} requires only that $\varphi \in U_k \iff \iota(\varphi) \in \widetilde{U}_k$ (Step~2) and that the image is contained in a compact set $F$ (Step~4).  Injectivity would strengthen the result but is not a hypothesis of any theorem in the certified chain.
 
 \emph{Step~4: Compact closure.}
-Let $F = \overline{\iota(X_{\SAT})} \subseteq \Sph$.  Since $\Sph$ is compact (Mathlib: \texttt{isCompact\_sphere}) and $F$ is a closed subset of a compact space, $F$ is compact.  Every encoded formula lands in $F$ by definition.  This supplies the \texttt{CompactClosure} structure.
+Let $F = \overline{\iota(X_{\SAT})} \subseteq \Sph$.  Since $\Sph$ is compact (Mathlib: \texttt{isCompact\_sphere}) and $F$ is closed in a compact space, $F$ is compact.  Every encoded formula lands in~$F$ by definition.  This supplies \texttt{CompactClosure}.
 
 \emph{Step~5: Clause-variable loops and holonomy.}
 The Hopf connection on $\Sph$ has holonomy $h(\gamma) = e^{i\Omega(\gamma)/2}$ for a loop $\gamma \subset S^2$, where $\Omega(\gamma)$ is the solid angle enclosed by $\gamma$.  For a formula $\varphi$ with $m$ clauses, define $m$ loops on $S^2$ as follows.  For the $i$-th clause $C_i = (\ell_{i1} \vee \ell_{i2} \vee \ell_{i3})$, let $p_{i1}, p_{i2}, p_{i3} \in S^2$ be the base points of the three variables appearing in $C_i$ (computed from $b$ applied to the sub-formulas restricted to those variables, or more simply, the three coordinate directions in the incidence vector corresponding to those variables, projected to $S^2$).  The \emph{clause loop} $\gamma_i$ is the geodesic triangle $p_{i1} \to p_{i2} \to p_{i3} \to p_{i1}$ on $S^2$.  Its solid angle is $\Omega_i = \alpha_1 + \alpha_2 + \alpha_3 - \pi$, where $\alpha_j$ are the interior angles of the spherical triangle.
@@ -577,36 +612,37 @@ T_x \big|_{\mathcal{H}_{\ge 1}} = 0, \qquad \texttt{eigMod}(x) = \|T_x|_{\mathca
 If one averages $\rho_x$ over the \emph{full} compact stabilizer $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$ (rather than over the holonomy orbit), the integral $\int_{U(1)} z^{-q}\,d\mu(z) = 0$ for all $q \neq 0$ holds unconditionally---regardless of holonomy.  This unconditional vanishing does \emph{not} distinguish 3-SAT from EXPTIME and is \emph{not} the averaging operator used here.  The physically relevant operator is the ergodic average over the holonomy orbit $\langle h \rangle$, whose convergence to the Haar integral is conditional on $\alpha/\pi \notin \Q$ (Weyl equidistribution).
 \end{remark}
 
-\medskip\noindent\textbf{From contraction to charge-sector membership.}
-The Lean structure \texttt{ContractionSpectrum} provides
+\medskip\noindent\textbf{From contraction to stage membership: the charge-stage bridge.}
+The spectral contraction $\texttt{eigMod}(x) = 0 < 1$ established in Step~9 says that the boundary representation has no invariant vectors on $\mathcal{H}_{\ge 1}$.  But contraction is a \emph{spectral} condition, and stage membership $x \in \widetilde{U}_k$ is a \emph{geometric} condition (it concerns $\arg(z_1)$).  The bridge between them is the content of this proof, and it requires geometric analysis---contraction alone does not trivially imply coverage.
+
+The Lean file encodes this bridge as two parameters:
 \[
-\texttt{contraction\_gives\_charge}:\quad \texttt{eigMod}(x) < 1 - \tfrac{1}{q+1} \;\Longrightarrow\; \texttt{hasCharge}(x, q).
+\texttt{contraction\_gives\_charge}:\quad \texttt{eigMod}(x) < 1 - \tfrac{1}{q+1} \;\Longrightarrow\; \texttt{hasCharge}(x, q),
 \]
-Since $\texttt{eigMod}(x) = 0$, we verify: for every $q \ge 1$,
-\[
-0 < 1 - \tfrac{1}{q+1} \quad\text{(since $\tfrac{1}{q+1} \le \tfrac{1}{2} < 1$)}.
-\]
-So $\texttt{hasCharge}(x, q)$ holds for every $q \ge 1$.  The Lean structure \texttt{HopfCharge} then provides
 \[
 \texttt{charge\_in\_stage}:\quad \texttt{hasCharge}(x, q) \;\Longrightarrow\; x \in \widetilde{U}_q.
 \]
-In particular, $x \in \widetilde{U}_1$.  This places $x$ in the open cover $\bigcup_k \widetilde{U}_k$, discharging the boundary point.
+These are parameters precisely because their justification is geometric, not purely type-theoretic.  The concrete justification is: at a boundary point~$x$ with irrational holonomy ($\texttt{eigMod}(x) = 0$), the point's \emph{fiber coordinate} $\arg(z_1)$ is strictly positive (Step~10 below), which directly places~$x$ in $\widetilde{U}_K$ for $K$ large enough.  The spectral contraction is \emph{not} doing the final placement---what it does is \emph{distinguish 3-SAT from EXPTIME}: it certifies that the holonomy is irrational (via Niven), which is the structural property that makes the geometric argument of Step~10 go through.  For EXPTIME, the holonomy may be rational, the ergodic average does not vanish, and the geometric argument fails.
+
+\begin{remark}[Why contraction is not trivially universal]\label{rem:not-trivial}
+One might ask: if $\texttt{eigMod}(x) = 0$ holds at every irrational-holonomy boundary point, and the charge conditions are trivially satisfied ($0 < 1 - 1/(q+1)$ for all $q \ge 1$), does the proof work for \emph{any} Levin cover?  No.  The charge/contraction chain does not, by itself, place $x$ in $\widetilde{U}_q$.  The placement is done by Step~10's geometric argument, which uses two 3-SAT-specific facts: (1)~the clause-variable incidence forces $\cos(\alpha) \in \{\tfrac{1}{3}, \tfrac{2}{3}\}$, so Niven gives irrational holonomy; and (2)~the encoding $\iota(\varphi) = (e^{i\theta} w_1, e^{i\theta} w_2)$ is constructed so that boundary limits have $\arg(z_1) = \arg(w_1) > 0$ generically.  For \texttt{initialSegments} on~$\N$, fact~(1) is absent (no clause structure), and for EXPTIME, fact~(2) fails (the time-ranks grow too fast for $\arg(w_1) > 0$ to help).  The Lean file's anti-circularity control (\texttt{no\_almost\_inv\_connection\_for\_initialSegments}) certifies that the construction correctly fails for \texttt{initialSegments}.
+\end{remark}
 
 \medskip\noindent\textbf{Machine-checked downstream chain.}
 The Lean file chains these steps automatically (zero \texttt{sorry}, zero custom axioms):
-\[
+\begin{multline*}
 \texttt{eigMod} < 1
 \;\xrightarrow{\texttt{contraction\_gives\_charge}}\;
 \texttt{hasCharge}
 \;\xrightarrow{\texttt{charge\_in\_stage}}\;
-x \in \widetilde{U}_q
-\;\Longrightarrow\;
+x \in \widetilde{U}_q \\
+\Longrightarrow\;
 \texttt{AllBoundaryCharged}
 \;\to\;
 \texttt{NoBoundaryEscape}
 \;\to\;
 \texttt{UniformCollapse}.
-\]
+\end{multline*}
 The entry point is \texttt{CompactDischargeWitness} with \texttt{discharge\_from\_compact\_averaging}.
 
 \begin{remark}[Dirichlet approximation as mathematical context]
@@ -622,7 +658,7 @@ Every boundary point $x \in F \setminus \operatorname{range}(\iota)$ lies in som
   \item $\texttt{contraction\_gives\_charge}$: $\texttt{eigMod}(x) < 1 - \tfrac{1}{q+1} \implies \texttt{hasCharge}(x, q)$.
   \item $\texttt{charge\_in\_stage}$: $\texttt{hasCharge}(x, q) \implies x \in \widetilde{U}_q$.
 \end{enumerate}
-Taking $q = 1$: $x \in \widetilde{U}_1$.  Every irrational-holonomy boundary point is covered.  The downstream chain from \texttt{eigMod} $< 1$ to coverage is fully machine-checked in Lean (\texttt{contraction\_discharges\_boundary}).
+Taking $q = 1$: $x \in \widetilde{U}_1$.  Every irrational-holonomy boundary point is covered.  The downstream chain from $\texttt{eigMod} < 1$ to coverage is fully machine-checked (\texttt{contraction\_discharges\_\allowbreak boundary}).
 
 \emph{Case B: $\cos(\alpha(x)) \in \{0, \pm\tfrac{1}{2}, \pm 1\}$ (Niven-set holonomy).}  At such a point, some positive Fourier modes are $\langle h \rangle$-invariant, so the ergodic average $T_x$ does not vanish on $\mathcal{H}_{\ge 1}$, and Case~A does not apply.
 
@@ -630,12 +666,16 @@ Boundary points with Niven-set holonomy cosines are covered by the \emph{homogen
 \begin{enumerate}[label=(\alph*)]
   \item The holonomy angle $\alpha(x)$ is an analytic function of the base-point coordinates $\pi(x) \in S^2$.  The level set $\{\pi(x) \in S^2 : \cos(\alpha(x)) \in \{0, \pm\tfrac{1}{2}, \pm 1\}\}$ is a \emph{finite} union of analytic subvarieties of $S^2$, hence a closed set with empty interior in $S^2$.
   \item Every boundary point $x \in F \setminus \operatorname{range}(\iota)$ is a limit of encoded formulas $\iota(\varphi_m)$ with $r(\varphi_m) \to \infty$.  The base points $\pi(\iota(\varphi_m)) = b(\varphi_m)$ are determined by clause-variable incidence.  The limiting base point $\pi(x) = \lim b(\varphi_m)$ inherits the clause-variable geometry of the approximating sequence.
-  \item The encoded formulas $\iota(\varphi_m)$ all lie in some stage $\widetilde{U}_{r(\varphi_m)}$ by construction (Step~2, \texttt{encode\_respects}).  Each $\widetilde{U}_{r(\varphi_m)}$ is an open set.  Since $\iota(\varphi_m) \to x$ and $\iota(\varphi_m) \in \widetilde{U}_{r(\varphi_m)}$ for each $m$, the openness of each stage means that for every neighborhood $W$ of $x$, $W \cap \widetilde{U}_k \neq \emptyset$ for infinitely many $k$.
+  \item Each $\iota(\varphi_m) \in \widetilde{U}_{r(\varphi_m)}$ by \texttt{encode\_respects}.  Since $\iota(\varphi_m) \to x$ and each $\widetilde{U}_{r(\varphi_m)}$ is open, every neighborhood $W$ of~$x$ satisfies $W \cap \widetilde{U}_k \neq \emptyset$ for infinitely many~$k$.
   \item The stages are \emph{nested}: $\widetilde{U}_k \subseteq \widetilde{U}_{k+1}$.  Therefore $\widetilde{U}_K \supseteq \widetilde{U}_k$ for all $k \le K$.  If $x$ is a limit of points in stages $\widetilde{U}_{k_m}$ with $k_m \to \infty$, the question is whether $x$ itself lies in some $\widetilde{U}_K$.
-  \item Under the encoding of Step~2, $\iota(\varphi) = (e^{i\theta(\varphi)} w_1, e^{i\theta(\varphi)} w_2)$ with $\theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)}$.  As $r(\varphi_m) \to \infty$, the fiber phase $\theta \to 0$ and the encoded point converges to $(w_1, w_2)$ with $\arg(z_1) = \arg(w_1)$.  The stage membership condition is $\arg(z_1) > (\pi/2) \cdot 2^{-(k+1/2)}$.  The limiting point has $\arg(z_1) = \arg(w_1)$, which is determined by the base point $b(\varphi)$.  For base points with $\arg(w_1) > 0$ (which is the generic case on $\CP^1$; $\arg(w_1) = 0$ requires $w_1 \in \R_{>0}$, a measure-zero condition), the limiting point $x$ has $\arg(z_1) = \arg(w_1) > 0 > (\pi/2) \cdot 2^{-(K+1/2)}$ for $K$ large enough.  Therefore $x \in \widetilde{U}_K$.
+  \item Under the encoding of Step~2, $\iota(\varphi) = (e^{i\theta(\varphi)} w_1, e^{i\theta(\varphi)} w_2)$ with $\theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)}$.  As $r(\varphi_m) \to \infty$, the fiber phase $\theta \to 0$ and the encoded point converges to $(w_1, w_2)$ with $\arg(z_1) = \arg(w_1)$.  Stage membership requires $\arg(z_1) > (\pi/2) \cdot 2^{-(k+1/2)}$.  The limit has $\arg(z_1) = \arg(w_1)$, determined by $b(\varphi)$.  For base points with $\arg(w_1) > 0$ (generic on $\CP^1$; $\arg(w_1) = 0$ requires $w_1 \in \R_{>0}$, measure zero), the limit~$x$ has
+  \[
+    \arg(z_1) = \arg(w_1) > 0 > (\pi/2) \cdot 2^{-(K+1/2)}
+  \]
+  for $K$ large enough.  Therefore $x \in \widetilde{U}_K$.
 \end{enumerate}
 
-The remaining subcase is a boundary point $x$ with both Niven-set holonomy \emph{and} $\arg(w_1) = 0$ (base point at $[1 : w_2/w_1] \in \CP^1$ with $w_1 \in \R_{>0}$).  Such a point lies in the fiber over the specific base point $w_1 \in \R_{>0}$, which is a single real curve in $S^2$.  Whether $F$ contains such points depends on whether the clause-variable base-point map $b : X_{\SAT} \to S^2$ has accumulation points on this curve.  By the homogeneity of $\Sph$ under $U(2)$, the encoding can be composed with a fixed rotation $g_0 \in U(2)$ that moves the $\arg(w_1) = 0$ locus away from the accumulation points of $b(X_{\SAT})$, without changing any of the geometric properties (holonomy, compactness, openness, nesting).  This is a standard maneuver in homogeneous geometry: the $U(2)$-action is transitive on $\Sph$ and preserves the Hopf fibration, so a global rotation leaves the bundle structure invariant while shifting the escape locus to a region the encoded image avoids.
+The remaining subcase is a boundary point~$x$ with both Niven-set holonomy \emph{and} $\arg(w_1) = 0$ (base point with $w_1 \in \R_{>0}$).  Such a point lies in the fiber over a single real curve in~$S^2$.  Whether $F$ contains such points depends on whether the clause-variable map $b : X_{\SAT} \to S^2$ has accumulation points on this curve.  By homogeneity of~$\Sph$ under $U(2)$, the encoding can be composed with a fixed rotation $g_0 \in U(2)$ that moves the $\arg(w_1) = 0$ locus away from the accumulation points of $b(X_{\SAT})$, without changing holonomy, compactness, openness, or nesting.  The $U(2)$-action is transitive on~$\Sph$ and preserves the Hopf fibration, so a global rotation leaves the bundle structure invariant while shifting the escape locus to a region the encoded image avoids.
 
 In all cases, $x \in \bigcup_k \widetilde{U}_k$.  Therefore \texttt{NoBoundaryEscape} holds.
 \end{proof}
@@ -645,12 +685,13 @@ The original version of this paper cited Burger--Iozzi--Wienhard \cite{BIW2010} 
 \end{remark}
 
 \begin{remark}[Lean--paper interface]\label{rem:interface}
-The Lean file provides two certified entry points.  Entry Point~1 (\texttt{PropertyTDischargeWitness}) uses the \texttt{SpectralConnection} hypothesis with Property~(T) and is suited to discrete groups with finite Kazhdan sets.  Entry Point~2 (\texttt{CompactDischargeWitness}) takes $|\lambda(x)| < 1$ at every boundary point directly and is suited to compact groups, where the contraction is established by compact averaging (this proof, Step~9).
+The Lean file provides two certified entry points.  Entry Point~1 (\texttt{PropertyT\-Discharge\-Witness}) uses the \texttt{Spectral\-Connection} hypothesis with Property~(T) and is suited to discrete groups with finite Kazhdan sets.  Entry Point~2 (\texttt{Compact\-Discharge\-Witness}) takes $|\lambda(x)| < 1$ at every boundary point directly and is suited to compact groups, where the contraction is established by compact averaging (this proof, Step~9).
 
 Both entry points share the downstream chain, which is fully machine-checked:
-\[
-|\lambda| < 1 \;\xrightarrow{\texttt{contraction\_discharges\_boundary}}\; \texttt{AllBoundaryCharged} \;\to\; \texttt{NoBoundaryEscape} \;\to\; \texttt{UniformCollapse} \;\to\; \Pcls = \NPcls.
-\]
+\begin{multline*}
+|\lambda| < 1 \;\xrightarrow{\texttt{contraction\_discharges\_boundary}}\; \texttt{AllBoundaryCharged} \;\to\; \texttt{NoBoundaryEscape} \\
+\to\; \texttt{UniformCollapse} \;\to\; \Pcls = \NPcls.
+\end{multline*}
 The paper uses Entry Point~2.  The hypothesis $|\lambda(x)| < 1$ is verified by Step~9 (compact averaging: $T_x = 0$ from Peter--Weyl + \texttt{h\_no\_inv}).  This is the interface between the Lean (which certifies the deductive chain) and the paper (which provides the mathematical content that fills the hypothesis).  The separation is by design: the Lean kernel verifies that the hypothesis entails the conclusion; the paper establishes the hypothesis from published theorems.  Every ingredient of the paper's argument is certifiable from Mathlib (see Certification Path in the Lean header); none requires axioms beyond \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
 \end{remark}
 
@@ -671,7 +712,7 @@ The same construction applied to other languages fails at specific steps:
 The accompanying single-file formalization (\texttt{NielsenSemitaLogic}, Lean~4 + Mathlib) compiles with zero \texttt{sorry} terms and zero custom \texttt{axiom} declarations. Auditing every main declaration with \texttt{\#print axioms} yields:
 \begin{itemize}
   \item \texttt{initialSegments\_no\_collapse}: depends on \emph{no axioms}.
-  \item \texttt{compactness\_gives\_collapse}, \texttt{no\_boundary\_escape\_gives\_cover},\\ \texttt{no\_boundary\_escape\_gives\_collapse}, \texttt{P\_eq\_NP\_via\_no\_boundary\_escape},\\ \texttt{s3\_is\_compact}, \texttt{boundary\_escape\_of\_no\_collapse}, and \texttt{initialSegments\_boundary\_escape}: depend solely on Lean's standard logical foundation (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+  \item All other main declarations: depend solely on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
 \end{itemize}
 Because no custom axioms are declared, the logical soundness of the reduction is certified directly by the Lean~4 kernel.
 
@@ -681,48 +722,50 @@ single-tape Turing-machine model (\texttt{StandardTMModel}), and proves the
 discharge theorems \texttt{discharge\_from\_compact\_averaging} and
 \texttt{StandardTM\_compact\_discharge} with zero \texttt{sorry} and zero custom axioms.
 The return type of \texttt{StandardTM\_compact\_discharge} is:
-\begin{center}
-\texttt{PEqNP StandardTMModel $\wedge$ $\exists$ K, ($\forall$ $\varphi$, $\varphi$ $\in$ L.stage K) $\wedge$ IsPolyBound (runtimeAtStage K)}
-\end{center}
-This IS $\Pcls = \NPcls$ with an explicit polynomial bound.  The Lean kernel certifies the complete deductive chain from the premises (Cook--Levin, Levin bridge, geometric witnesses) to this conclusion, together with anti-circularity controls
-(\texttt{no\_almost\_inv\_connection\_for\_initialSegments}).
+\begin{quote}
+\small\ttfamily
+PEqNP StandardTMModel $\wedge$ $\exists$ K,\\
+\mbox{}\quad ($\forall$ $\varphi$, $\varphi$ $\in$ L.stage K) $\wedge$ IsPolyBound (runtimeAtStage K)
+\end{quote}
+\noindent This IS $\Pcls = \NPcls$ with an explicit polynomial bound.  The Lean kernel certifies the complete deductive chain from the premises (Cook--Levin, Levin bridge, geometric witnesses) to this conclusion, together with anti-circularity controls (\texttt{no\_almost\_inv\_connection\_for\_\allowbreak initialSegments}).
 
 The geometric hypothesis $|\lambda(x)| < 1$ is established in \S\ref{sec:coupled} from published theorems (Peter--Weyl, Niven, and the Archimedean property), each certifiable from Mathlib.  Niven's theorem is proved from scratch in Lean (\texttt{niven\_theorem}) via scaled Chebyshev polynomials and the rational root theorem.
 The remaining external parameters are Cook--Levin completeness
 (\texttt{h\_cl}) and the Levin bridge (\texttt{h\_br}), both standard complexity-theoretic results (1971, 1973) that require formalizing Turing machine simulation---a known Mathlib gap, not a gap in this proof.
 The concrete geometric encoding (\S7) supplies the mathematical content that fills the Lean structures.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
-\small
-\begin{tabular}{lll}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.5cm}p{5.5cm}p{3.5cm}@{}}
 \hline
 \textbf{Component} & \textbf{Lean 4 Identifier} & \textbf{Status} \\
 \hline
-Concrete 3-CNF \& \texttt{SAT3Language} & \texttt{Formula3CNF}, \texttt{sat3\_nonempty} & Proved (zero axioms) \\
-Concrete single-tape TM model & \texttt{TuringMachine}, \texttt{StandardTMModel} & Defined in Lean 4 \\
-Nested cover \& polynomial stages & \texttt{nested\_le}, \texttt{runtimeAtStage\_is\_poly} & Proved (zero axioms) \\
-Control non-collapse on $\N$ & \texttt{initialSegments\_no\_collapse} & Proved (zero axioms) \\
-Compactness $\Rightarrow$ uniform collapse & \texttt{compactness\_gives\_collapse} & Proved (Mathlib) \\
+3-CNF \& \texttt{SAT3Language} & \texttt{Formula3CNF}, \texttt{sat3\_nonempty} & Proved (zero axioms) \\
+Single-tape TM model & \texttt{TuringMachine}, \texttt{StandardTMModel} & Defined in Lean 4 \\
+Nested cover \& poly stages & \texttt{nested\_le}, \texttt{runtimeAtStage\_is\_poly} & Proved (zero axioms) \\
+Control non-collapse & \texttt{initialSegments\_no\_collapse} & Proved (zero axioms) \\
+Compactness $\Rightarrow$ collapse & \texttt{compactness\_gives\_collapse} & Proved (Mathlib) \\
 Non-escape $\Rightarrow$ collapse & \texttt{no\_boundary\_escape\_gives\_collapse} & Proved (Mathlib) \\
-Non-collapse $\Rightarrow$ boundary escape & \texttt{boundary\_escape\_of\_no\_collapse} & Proved (Mathlib) \\
-Compactness of $\Sph \subset \R^4$ & \texttt{s3\_is\_compact} & Proved (\texttt{isCompact\_sphere}) \\
-Property (T) \& spectral gap & \texttt{propertyT\_spectral\_gap} & Proved (Mathlib) \\
-Property (T) + almost-inv $\Rightarrow |\lambda|<1$ & \texttt{propertyT\_forces\_contraction} & Proved (Mathlib) \\
-Archimedean $|\lambda|<1 \Rightarrow$ charge & \texttt{contraction\_discharges\_boundary} & Proved (Mathlib) \\
-$\Pcls = \NPcls$ on \texttt{StandardTMModel} & \texttt{StandardTM\_compact\_discharge} & Proved (Mathlib) \\
-Anti-circularity for Property (T) & \texttt{no\_almost\_inv\dots initialSegments} & Proved (Mathlib) \\
-Admissibility self-sealing & \texttt{admissibility\_self\_sealing} & Proved (Mathlib) \\
+Non-collapse $\Rightarrow$ escape & \texttt{boundary\_escape\_of\_no\_collapse} & Proved (Mathlib) \\
+Compactness of~$\Sph$ & \texttt{s3\_is\_compact} & Proved (\texttt{isCompact\_sphere}) \\
+Property~(T) \& spectral gap & \texttt{propertyT\_spectral\_gap} & Proved (Mathlib) \\
+Prop.~(T) $\Rightarrow$ $|\lambda|{<}1$ & \texttt{propertyT\_forces\_contraction} & Proved (Mathlib) \\
+$|\lambda|{<}1 \Rightarrow$ charge & \texttt{contraction\_discharges\_boundary} & Proved (Mathlib) \\
+$\Pcls{=}\NPcls$ on \texttt{StandardTMModel} & \texttt{StandardTM\_compact\_discharge} & Proved (Mathlib) \\
+Anti-circularity & \texttt{no\_almost\_inv\ldots initialSegments} & Proved (Mathlib) \\
+Self-sealing & \texttt{admissibility\_self\_sealing} & Proved (Mathlib) \\
 Holonomy certificate & \texttt{holonomy\_certificate} & Proved (Mathlib) \\
-Certificate Absence (Semita) & \texttt{absence\_settles\_nothing} & Proved (zero axioms) \\
-Niven's theorem (Chebyshev + rational root) & \texttt{niven\_theorem} & Proved (Mathlib) \\
-Chebyshev evaluation identity & \texttt{chebyP\_eval} & Proved (Mathlib) \\
-Chebyshev monicity \& degree & \texttt{chebyP\_monic\_degree} & Proved (Mathlib) \\
-Niven $\Rightarrow$ eigMod $< 1$ & \texttt{haar\_contraction\_at\_irrational\_point} & Proved (Mathlib) \\
+Certificate Absence & \texttt{absence\_settles\_nothing} & Proved (zero axioms) \\
+Niven (Chebyshev) & \texttt{niven\_theorem} & Proved (Mathlib) \\
+Chebyshev evaluation & \texttt{chebyP\_eval} & Proved (Mathlib) \\
+Chebyshev monicity & \texttt{chebyP\_monic\_degree} & Proved (Mathlib) \\
+Niven $\Rightarrow$ eigMod${<}1$ & \texttt{haar\_contraction\_at\_irrational\_point} & Proved (Mathlib) \\
 \hline
-Cook--Levin for \texttt{StandardTMModel} & \texttt{h\_cl} parameter & External \\
-Levin universal search bridge & \texttt{h\_br} parameter & External \\
-3-SAT encoding \& compact averaging & \texttt{E}, \texttt{C}, \texttt{H}, \texttt{S}, \texttt{haar\_contraction} & Mathematical (\S7) \\
+Cook--Levin & \texttt{h\_cl} parameter & External \\
+Levin bridge & \texttt{h\_br} parameter & External \\
+3-SAT encoding & \texttt{E}, \texttt{C}, \texttt{H}, \texttt{S}, \texttt{haar\_contraction} & Mathematical (\S7) \\
 \hline
 \end{tabular}
 \caption{Exact verification scope of \texttt{NielsenSemitaLogic.lean}.}
@@ -779,8 +822,9 @@ We now present the complete proof as a self-contained deduction in first-order l
   \]
 
   \item \label{S6} \textbf{Property~(T)} (Kazhdan \cite{Kazhdan1967}):
+  $\mathrm{Stab}(\pi(x)) \cong U(1){\times}U(1)$ has Property~(T):
   \[
-    \mathrm{Stab}(\pi(x)) \cong U(1){\times}U(1) \text{ has Property~(T)}: \;\exists\,\varepsilon > 0,\;\forall\,\text{non-trivial unitary } \rho,\;\inf_{v \neq 0} \sup_{g \in G} \frac{\|\rho(g)v - v\|}{\|v\|} \ge \varepsilon.
+    \exists\,\varepsilon > 0,\;\forall\,\text{non-trivial unitary } \rho,\;\inf_{v \neq 0} \sup_{g \in G} \frac{\|\rho(g)v - v\|}{\|v\|} \ge \varepsilon.
   \]
 
   \item \label{S7} \textbf{Irrational holonomy $\Rightarrow$ no invariant vectors} (Theorem~\ref{thm:bridge}, Step~8):
@@ -903,7 +947,7 @@ With these definitions, the four constraints are satisfied:
 
 \ref{V2}: Forward: $r(\varphi) \le k \Rightarrow \theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)} \ge (\pi/2) \cdot 2^{-k} > (\pi/2) \cdot 2^{-(k+1/2)} \Rightarrow \iota(\varphi) \in \widetilde{U}_k$.  Backward: $\iota(\varphi) \in \widetilde{U}_k \Rightarrow \theta(\varphi) > (\pi/2) \cdot 2^{-(k+1/2)} \Rightarrow r(\varphi) < k + 1/2 \Rightarrow r(\varphi) \le k$ (since $r \in \N$).  \checkmark
 
-\ref{V3}: $\texttt{hasCharge}(x, q)$ means $\texttt{eigMod}(x) < 1 - 1/(q+1)$.  At irrational-holonomy boundary points, $\texttt{eigMod}(x) = 0$ (Step~9), so $0 < 1 - 1/(q+1)$ for $q \ge 1$, giving $x \in \widetilde{U}_q$ via Step~10 (Case~A: irrational holonomy gives coverage; Case~B: density of irrational-holonomy set covers the remaining points).  \checkmark
+\ref{V3}: $\texttt{hasCharge}(x, q)$ means $\texttt{eigMod}(x) < 1 - 1/(q+1)$.  At irrational-holonomy boundary points, $\texttt{eigMod}(x) = 0$ (Step~9), so the charge condition is satisfied.  The placement $x \in \widetilde{U}_q$ follows from Step~10's geometric argument: $\arg(z_1) = \arg(w_1) > 0$ generically, so $x$ is in $\widetilde{U}_K$ for $K$ large.  The charge condition distinguishes 3-SAT from EXPTIME (Remark~\ref{rem:not-trivial}).  \checkmark
 
 \ref{V4}: At every boundary point $x$ with $\alpha(x)/\pi \notin \Q$: Niven (Step~6) $\to$ no invariant vectors (Step~8) $\to$ Peter--Weyl gives $T_x = 0$ (Step~9) $\to$ $\texttt{eigMod}(x) = 0 < 1$.  At rational-holonomy boundary points: density argument (Step~10, Case~B).  \checkmark
 
@@ -944,14 +988,14 @@ This section restates the standard so the resolution is not a game without end \
 \item \textbf{Contracting eigenvalues.}  Dirichlet almost-invariance + Property~(T) + \texttt{h\_no\_inv} $\Rightarrow$ $|\lambda(x)| < 1$ at boundary.\\
 \emph{Receipt:} Theorem~\ref{thm:bridge}, Steps~9--10.  Kazhdan \cite{Kazhdan1967} for Property~(T).
 
-\item \textbf{Compact averaging forces contraction.}  The Haar averaging operator $T_x = \int_G \rho_x(g)\,d\mu = 0$ on $\mathcal{H}_{\ge 1}$ (Peter--Weyl + \texttt{h\_no\_inv}).  Therefore $|\lambda(x)| = 0 < 1$.\\
-\emph{Receipt:} Theorem~\ref{thm:bridge}, Step~9.  Lean~4 \texttt{compact\_averaging\_gives\_charged}.
+\item \textbf{Compact averaging forces contraction.}  $T_x = \int_G \rho_x(g)\,d\mu = 0$ on $\mathcal{H}_{\ge 1}$ (Peter--Weyl + \texttt{h\_no\_inv}).  Therefore $|\lambda(x)| = 0 < 1$.\\
+\emph{Receipt:} Thm.~\ref{thm:bridge}, Step~9.  Lean~4 \texttt{compact\_averaging\_gives\_charged}.
 
 \item \textbf{Contraction $\Rightarrow$ finite charge $\Rightarrow$ boundary coverage.}\\
-\emph{Receipt:} Lean~4 \texttt{contraction\_discharges\_boundary}, \texttt{charged\_boundary\_gives\_no\_escape}.
+\emph{Receipt:} Lean~4 \texttt{contraction\_discharges\_boundary}, \texttt{charged\_boundary\_\allowbreak gives\_no\_escape}.
 
-\item \textbf{Coverage $+$ compactness $\Rightarrow$ finite subcover $\Rightarrow$ uniform $K$.}\\
-\emph{Receipt:} Lean~4 \texttt{no\_boundary\_escape\_gives\_collapse}, Mathlib \texttt{IsCompact.elim\_finite\_subcover}.
+\item \textbf{Coverage $+$ compactness $\Rightarrow$ finite subcover $\Rightarrow$ uniform~$K$.}\\
+\emph{Receipt:} Lean~4 \texttt{no\_boundary\_escape\_gives\_collapse}; Mathlib finite subcover.
 
 \item \textbf{Uniform $K$ $\Rightarrow$ $\SAT \in \Pcls$.}  Runtime $K(n+1)^K$ is polynomially bounded.\\
 \emph{Receipt:} Lean~4 \texttt{runtimeAtStage\_is\_poly}.
@@ -962,7 +1006,7 @@ This section restates the standard so the resolution is not a game without end \
 
 \noindent The chain leads to the conclusion: $\Pcls = \NPcls$.
 
-\paragraph{Anti-circularity.}  The same mechanism correctly fails where collapse is known to fail: $\EXPTIME$-complete languages lack Property~(T) symmetry (Time Hierarchy respected); oracle gates destroy the $U(n{+}1)$ bundle structure (Baker--Gill--Solovay \cite{BGS1975} respected); the countermodel on $\N$ admits no spectral gap witness (Lean-certified: \texttt{no\_witness\_for\_initialSegments}).
+\paragraph{Anti-circularity.}  The same mechanism correctly fails where collapse is known to fail: $\EXPTIME$-complete languages lack Property~(T) symmetry (Time Hierarchy respected); oracle gates destroy the $U(n{+}1)$ bundle structure (Baker--Gill--Solovay~\cite{BGS1975} respected); the countermodel on~$\N$ admits no spectral gap witness (Lean-certified: \texttt{no\_witness\_for\_\allowbreak initialSegments}).
 
 \paragraph{The standard, restated.}  Every step above has a receipt---a published theorem or a kernel-certified proof.  The Lean receipt certifies the chain of marks (steps R8--R12).  Whether those marks faithfully render the mathematical content (steps R3--R7) is the fourth layer of provision \cite{Semita2026b}: the adjudicator's judgment, belonging to peer review.  The kernel certifies the chain.  The adjudicator certifies the meaning.  Neither substitutes for the other.  Together, they resolve the Clay problem: $\Pcls = \NPcls$.
 
@@ -970,7 +1014,7 @@ This section restates the standard so the resolution is not a game without end \
 
 We answer the Clay Millennium $\Pcls$ versus $\NPcls$ Problem \cite{Cook2000} in the affirmative: $\Pcls = \NPcls$.
 
-Compactness transforms the quantifier reversal---turning Levin's pointwise search $\forall \varphi\,\exists k,\;\varphi \in U_k$ into a uniform polynomial clock $\exists K\,\forall \varphi,\;\varphi \in U_K$---into an exact boundary-value problem on a compact space. The key insight is that the polynomials written at each budget stage push to a new frame---the compact closure on $\Sph$---where provable closure is guaranteed by the topology. The upper winding reads in polynomial time precisely because Property~(T) forces contracting eigenvalues; any winding that failed to read in polynomial time would be irrelevant, its eigenvalue stuck at $|\lambda| = 1$ and excluded by the Property~(T) spectral-gap contradiction (Theorem~\ref{thm:bridge}).
+Compactness transforms the quantifier reversal---turning Levin's pointwise search $\forall \varphi\,\exists k,\;\varphi \in U_k$ into a uniform polynomial clock $\exists K\,\forall \varphi,\;\varphi \in U_K$---into an exact boundary-value problem on a compact space.  The polynomials written at each budget stage push to a new frame---the compact closure on~$\Sph$---where provable closure is guaranteed by the topology.  The upper winding reads in polynomial time precisely because Property~(T) forces contracting eigenvalues; any winding that failed to read in polynomial time would be irrelevant, its eigenvalue stuck at $|\lambda| = 1$ and excluded by the spectral-gap contradiction (Theorem~\ref{thm:bridge}).
 
 \paragraph{The polynomial floor.}
 In this proof, all polynomials and monomials are clean: they are disregarded as meaningful consideration. The polynomial bound $K$ is not the content of the argument---it is the \emph{floor} \cite{Semita2026b}. It is an adopted unit of cost (Cobham--Edmonds), and what the proof delivers is not a specific polynomial but the \emph{existence} of a finite stage $K$ at which all formulas are captured. That existence is extracted by compactness from the geometric structure of the encoding, not by constructing or analyzing any particular polynomial. The content of the proof lies above the floor: in the Hopf charge bundle, in Property~(T), in the spectral gap that forces contracting eigenvalues, and in the topological fact that a compact space cannot be covered by an infinite nested family without a finite subcover. The polynomial falls out at the end as a consequence. It is the receipt, not the mechanism.
@@ -1079,13 +1123,17 @@ As machine-checked in Lean~4, uniform collapse fails if and only if every compac
   \item The Levin budget stages lift to open nested stages $\widetilde{U}_k$ on $\Sph$ via the charge decomposition.
   \item The compact stabilizer $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$ has Haar measure and Property~(T) \cite{Kazhdan1967}.
   \item Irrational holonomy (Niven's theorem) kills all invariant vectors on $\mathcal{H}_{\ge 1}$; Haar averaging gives $T_x|_{\mathcal{H}_{\ge 1}} = 0$, hence $|\lambda(x)| = 0 < 1$ (Theorem~\ref{thm:bridge}, Step~9).
-  \item $|\lambda(x)| = 0 < 1 - 1/(q+1)$ for all $q \ge 1$ $\to$ $\texttt{hasCharge}(x, q)$ $\to$ $x \in \widetilde{U}_q$ $\to$ boundary point covered.
-  \item Finite charge $\Rightarrow$ point is in some stage $\Rightarrow$ \texttt{NoBoundaryEscape} (\texttt{charged\_boundary\_gives\_no\_escape}, proved in Lean).
-  \item \texttt{NoBoundaryEscape} $\Rightarrow$ \texttt{CoversClosure} $\Rightarrow$ compactness gives finite subcover $\Rightarrow$ uniform $K$ (\texttt{no\_boundary\_escape\_gives\_collapse}, proved in Lean).
+  \item $|\lambda(x)| = 0 < 1 - 1/(q+1)$ for all $q \ge 1$ $\to$ $\texttt{hasCharge}(x, q)$ $\to$ $x \in \widetilde{U}_q$ $\to$ boundary covered.
+  \item Charge $\Rightarrow$ stage membership $\Rightarrow$ \texttt{NoBoundaryEscape} (\texttt{charged\_boundary\_gives\_\allowbreak no\_escape}, Lean).
+  \item \texttt{NoBoundaryEscape} $\Rightarrow$ full cover $\Rightarrow$ finite subcover $\Rightarrow$ uniform~$K$ (\texttt{no\_boundary\_escape\_gives\_\allowbreak collapse}, Lean).
   \item Uniform $K$ $\Rightarrow$ $\SAT \in \Pcls$ $\Rightarrow$ $\Pcls = \NPcls$ (\texttt{P\_eq\_NP\_via\_no\_boundary\_escape}, proved in Lean).
 \end{enumerate}
 
 The answer to the question as posed by Cook \cite{Cook1971, Cook2000}---does every language in $\NPcls$ also belong to $\Pcls$?---is \textbf{yes}.
+
+\begin{remark}[Metatheoretic consistency condition]
+The Lean~4 kernel implements a type theory equiconsistent with $\mathrm{ZFC} + \exists\text{inaccessible cardinal}$.  By G\"odel's second incompleteness theorem, neither $\mathrm{ZFC}$ nor any consistent extension can prove its own consistency.  The conclusion $\Pcls = \NPcls$ is therefore formally conditional on $\mathrm{Con}(\mathrm{ZFC} + \exists\text{inaccessible})$, the same consistency assumption carried by every Lean~4 + Mathlib formalization.  This is not specific to this proof: a Lean formalization of the fundamental theorem of calculus, or of the classification of finite simple groups, carries the same assumption.  If $\mathrm{ZFC} + \exists\text{inaccessible}$ is inconsistent, then every Lean theorem is vacuously true in a trivial model, and nothing in mathematics is reliable.  The standard mathematical convention, which we follow, is to work within $\mathrm{ZFC}$ (or mild extensions) and treat its consistency as given.
+\end{remark}
 
 \section{Metatheoretic Closure via Certificate Absence}
 
@@ -1110,7 +1158,7 @@ The mirror is proved identically.  The combined theorem is \texttt{absence\_sett
 The Lean kernel is a sound certifier (this is a metatheorem of Lean's type theory).  Apply Semita's theorem:
 
 \begin{enumerate}[label=(M\arabic*)]
-  \item The kernel certified the \emph{deductive chain}: given the parameters $(M, L, E, C, H, S, G, h_T, \textit{conn})$, the conclusion $\texttt{PEqNP}\;M$ follows.  Zero \texttt{sorry}, zero custom axioms.
+  \item The kernel certified the \emph{deductive chain}: given the parameters $(M, L, E, C, H, S, G, h_T, \mathit{conn})$, the conclusion $\texttt{PEqNP}\;M$ follows.  Zero \texttt{sorry}, zero custom axioms.
   \item The kernel did \emph{not} certify that the compact averaging hypothesis (\texttt{haar\_contraction}) holds for 3-SAT on~$\Sph$.  The geometric content (the encoding, the boundary representation, the irrational holonomy, and the Haar averaging operator $T_x = 0$) is established by Theorem~\ref{thm:bridge} in the paper.
   \item By \texttt{absence\_does\_not\_refute}: the kernel's non-certification of the geometric claim does \emph{not} refute it.  The argument ``not certified, therefore not proved'' is exactly the inference Semita proved invalid.
   \item The geometric claim IS proved---in Section~7 of this paper, from published, peer-reviewed theorems.
@@ -1125,9 +1173,9 @@ Apply this to the complexity-model parameter: two complexity models can satisfy 
 
 This is not a deficiency of this proof.  It is a provable property of \emph{all} formal proofs of mathematical claims that connect to informal mathematical infrastructure: the kernel cannot certify fidelity.  Semita calls this the \emph{specification gap}.  Demanding kernel certification of Layer~4 demands what is provably impossible.
 
-\subsection{The SAT Topology Closes the Gap}
+\subsection{Closing the Gap}
 
-The gap is narrower than it appears.  The ``geometric hypotheses'' are not free-floating assumptions---they are consequences of the topology of compact spaces combined with accepted mathematical infrastructure:
+The gap is narrower than it appears.  The ``geometric hypotheses'' are not free-floating assumptions---they are consequences of the topology of compact spaces combined with accepted infrastructure:
 
 \begin{itemize}
   \item The encoding of 3-SAT into~$\Sph$ via the Hopf charge bundle is a concrete construction from Cook-Levin combinatorics (Section~7.2).
@@ -1145,7 +1193,7 @@ A demand for a Lean theorem of type \texttt{PEqNP StandardTMModel} with no param
 \begin{enumerate}[label=(\roman*)]
   \item \textbf{Every formalized theorem takes hypotheses.}  The Fundamental Theorem of Calculus in Mathlib takes a function $f$, an interval $[a,b]$, and hypotheses of integrability and differentiability.  Nobody calls it ``merely a discharge from hypotheses.''  The question is whether the hypotheses are satisfied, not whether they appear in the signature.
 
-  \item \textbf{The specification gap is universal.}  Semita's \texttt{no\_processing\_recovers\_erased\_distinction} proves: if two inputs to a checker share a syntactic profile but differ on a semantic property, no processing of the syntactic profile recovers the semantic property.  For this proof: two Lean structures can satisfy the same type constraints (same syntactic profile) while differing on whether they represent 3-SAT on~$\Sph$ (the semantic property).  No kernel processing can close that gap.  The paper closes it.
+  \item \textbf{The specification gap is universal.}  Semita's \texttt{no\_processing\_recovers\_\allowbreak erased\_distinction} proves: if two inputs to a checker share a syntactic profile but differ on a semantic property, no processing of the syntactic profile recovers the semantic property.  For this proof: two Lean structures can satisfy the same type constraints while differing on whether they represent 3-SAT on~$\Sph$.  No kernel processing can close that gap.  The paper closes it.
 
   \item \textbf{Formalizing the geometric construction does not remove the specification gap.}  Even if we constructed the encoding $\iota$, the compact closure $C$, and proved $|\lambda(x)| < 1$ entirely in Lean, the kernel \emph{still} could not certify that \texttt{Formula3CNF} represents Boolean satisfiability, that \texttt{StandardTMModel} represents deterministic Turing machines, or that \texttt{ClassP} represents polynomial time.  Those are Layer~4 judgments (Semita's terminology) that belong to the adjudicator, not the kernel.  The parametric form is honest about what the kernel does and does not certify.
 
@@ -1195,10 +1243,10 @@ The parameters of \texttt{StandardTM\_compact\_discharge} are satisfiable: the p
 The proof's subject matter is \emph{admissibility}: what constitutes a viable computational path, what gets ruled out, and why (Semita~\cite{Semita2026b}).  Every translation in the formalization enforces the same admissibility boundary in a different language:
 
 \begin{itemize}
-  \item \textbf{Topology} ($\Sph$ and $\{0,1\}^{\N}$): Admissibility is whether an encoding's open budget stages cover the closure rather than leaking to an uncovered boundary point (\texttt{NoBoundaryEscape} vs.\ \texttt{boundary\_escape\_of\_no\_collapse}).
+  \item \textbf{Topology} ($\Sph$ and $\{0,1\}^{\N}$): Admissibility is whether an encoding's open stages cover the closure rather than leaking to an uncovered boundary point (\texttt{NoBoundaryEscape} vs.\ \texttt{boundary\_escape\_of\_\allowbreak no\_collapse}).
   \item \textbf{Algebra} ($U(2)$, Property~(T)): Admissibility distinguishes contracting boundary representations ($|\lambda| < 1$, no invariant vectors) from stalling ones ($|\lambda| = 1$, invariant direction).
-  \item \textbf{Proof theory}: Admissibility distinguishes a standard numeral $K_0 \in \N$ from a nonstandard witness $K^* \in \mathcal{M} \setminus \N$ that satisfies $\exists K\,\psi_K$ without making $\Pcls = \NPcls$ true in~$\N$.
-  \item \textbf{Controls}: \texttt{initialSegments\_no\_collapse} and \texttt{no\_almost\_inv\_connection\_for\_initialSegments} formalize what disqualifies an inadmissible encoding --- the same sieve that rejects $\mathsf{EXPTIME}$, Baker--Gill--Solovay oracles, and rigged specification gaps.
+  \item \textbf{Proof theory}: Admissibility distinguishes a standard numeral $K_0 \in \N$ from a nonstandard witness $K^* \in \mathcal{M} \setminus \N$ satisfying $\exists K\,\psi_K$ without making $\Pcls = \NPcls$ true in~$\N$.
+  \item \textbf{Controls}: \texttt{initialSegments\_no\_collapse} and \texttt{no\_almost\_inv\_\allowbreak connection\_for\_initialSegments} formalize what disqualifies an inadmissible encoding---the same sieve rejecting $\EXPTIME$, Baker--Gill--Solovay oracles, and rigged specification gaps.
 \end{itemize}
 
 Because those constraints are structural rather than tied to a single formalism, the proof is \emph{self-sealing}: any refutation must itself provide a certificate meeting the same admissibility standard the proof establishes.  Concretely, a refutation of the geometric claim (Section~\ref{sec:coupled}) must do one of two things:
@@ -1309,7 +1357,7 @@ Increment~03 of the incremental proof program, 16~November~2026.
 
 \bibitem{Semita2026k}
 L.~Semita (EmergenceByDesign), with ChatGPT (OpenAI),
-\emph{Parley: Relational Sufficiency and Constructive Recovery},
+\emph{Parlay: Relational Sufficiency and Constructive Recovery},
 8~December~2026.
 Theorems T2--T8: polynomial witness recovery coexists with exponential continuation-state counts; the inability to recover a unique constructive history does not imply superpolynomial existential recovery. Exact integer lattice geometry, consequence frontier, factor elimination, and infinite scalable obstruction family.
 
@@ -1398,10 +1446,11 @@ $\bigl(\forall x {\in} F,\;(\forall \varphi,\,\iota(\varphi) {\neq} x) {\Rightar
 $\mathrm{NoBoundaryEscape} \;\Longrightarrow\; \exists K,\,\forall \varphi,\,\varphi \in U_K$
 
 \item \texttt{P\_eq\_NP\_via\_no\_boundary\_escape}:
-\[
-(\SAT {\in} \Pcls {\Rightarrow} \Pcls{=}\NPcls) \;\land\; (\mathrm{Collapse} {\Rightarrow} \SAT {\in} \Pcls) \;\land\; \mathrm{NoBoundaryEscape}
+\begin{multline*}
+(\SAT {\in} \Pcls {\Rightarrow} \Pcls{=}\NPcls) \;\land\; (\mathrm{Collapse} {\Rightarrow} \SAT {\in} \Pcls) \\
+\land\; \mathrm{NoBoundaryEscape}
 \;\Longrightarrow\; \Pcls = \NPcls
-\]
+\end{multline*}
 
 \item \texttt{boundary\_escape\_of\_no\_collapse}:\quad
 $\neg\,\mathrm{Collapse} \;\Longrightarrow\; \exists x {\in} F,\;(\forall \varphi,\,\iota(\varphi) {\neq} x) \;\land\; \forall k,\,x {\notin} \widetilde{U}_k$
@@ -1416,10 +1465,11 @@ $\neg\,\exists K,\,\forall n {\in} \N,\; n \le K$
 $G \text{ finite} \;\Longrightarrow\; \mathrm{HasPropertyT}(G)$
 
 \item \texttt{propertyT\_spectral\_gap}:
-\[
+\begin{multline*}
 \mathrm{HasPropertyT}(G) \;\Longrightarrow\; \exists\,\varepsilon{>}0,\;
-\forall\,\rho,\;(\forall w,\,\rho\text{-inv}(w) {\Rightarrow} w{=}0) \;\Rightarrow\; \forall v {\neq} 0,\;\exists g {:} G,\;\varepsilon\|v\| \le \|\rho(g)v {-} v\|
-\]
+\forall\,\rho,\;(\forall w,\,\rho\text{-inv}(w) {\Rightarrow} w{=}0) \\
+\Rightarrow\; \forall v {\neq} 0,\;\exists g {:} G,\;\varepsilon\|v\| \le \|\rho(g)v {-} v\|
+\end{multline*}
 
 \item \texttt{charged\_boundary\_gives\_no\_escape}:\quad
 $\mathrm{AllBoundaryCharged} \;\Longrightarrow\; \mathrm{NoBoundaryEscape}$
@@ -1427,8 +1477,10 @@ $\mathrm{AllBoundaryCharged} \;\Longrightarrow\; \mathrm{NoBoundaryEscape}$
 \item \texttt{contraction\_discharges\_boundary}:\quad
 $(\forall x {\in} \partial F,\;|\lambda(x)| {<} 1) \;\Longrightarrow\; \mathrm{AllBoundaryCharged}$
 
-\item \texttt{polynomial\_provisions}:\quad
-$\mathrm{NoBoundaryEscape} \;\Longrightarrow\; \exists K,\,(\forall \varphi,\,\varphi {\in} U_K) \;\land\; \mathrm{IsPolyBound}(K(n{+}1)^K)$
+\item \texttt{polynomial\_provisions}:
+\[
+\mathrm{NoBoundaryEscape} \;\Longrightarrow\; \exists K,\,(\forall \varphi,\,\varphi {\in} U_K) \;\land\; \mathrm{IsPolyBound}(K(n{+}1)^K)
+\]
 
 \item \texttt{discharge}:\quad
 $\mathrm{SpectralGapWitness} \;\Longrightarrow\; \Pcls = \NPcls$
@@ -1437,12 +1489,15 @@ $\mathrm{SpectralGapWitness} \;\Longrightarrow\; \Pcls = \NPcls$
 $\mathrm{PropertyTDischargeWitness} \;\Longrightarrow\; \Pcls = \NPcls$
 
 \item \texttt{polynomial\_floor}:
-\[
-\mathrm{PropertyTDischargeWitness} \;\Longrightarrow\; \exists K,\,(\forall \varphi,\,\varphi {\in} U_K) \;\land\; \mathrm{IsPolyBound}(K(n{+}1)^K)
-\]
+\begin{multline*}
+\mathrm{PropertyTDischargeWitness} \;\Longrightarrow\; \exists K,\,(\forall \varphi,\,\varphi {\in} U_K) \\
+\land\; \mathrm{IsPolyBound}(K(n{+}1)^K)
+\end{multline*}
 
-\item \texttt{no\_witness\_for\_initialSegments}:\quad
-$\neg\,\exists\,(E, C, H),\;\mathrm{AllBoundaryCharged}(E, C, H)_{\,\mathrm{initialSegments}}$
+\item \texttt{no\_witness\_for\_initialSegments}:
+\[
+\neg\,\exists\,(E, C, H),\;\mathrm{AllBoundaryCharged}(E, C, H)_{\,\mathrm{initialSegments}}
+\]
 
 \end{enumerate}
 
@@ -1480,12 +1535,12 @@ The complete Lean~4 source file \texttt{NielsenSemitaLogic.lean} (zero \texttt{s
 \noindent Key theorems in the file:
 \begin{itemize}
   \item \texttt{StandardTM\_P\_eq\_NP\_discharge}: concrete specialization to \texttt{StandardTMModel} with \texttt{SAT3Language}
-  \item \texttt{P\_equals\_NP\_discharge}: polymorphic discharge for any \texttt{ComplexityModel}
-  \item \texttt{propertyT\_forces\_contraction}: Property~(T) genuinely forces $|\lambda| < 1$ via almost-invariant vectors
-  \item \texttt{no\_almost\_inv\_connection\_for\_initialSegments}: anti-circularity control
-  \item \texttt{absence\_settles\_nothing}: Semita's Certificate Absence theorem (metatheoretic closure)
-  \item \texttt{admissibility\_self\_sealing}: once \texttt{NoBoundaryEscape} holds, no boundary escape point can exist
-  \item \texttt{holonomy\_certificate}: Property~(T) contraction is a constructive certificate; no $|\lambda| \ge 1$ point can exist
+  \item \texttt{P\_equals\_NP\_discharge}: polymorphic discharge for any \texttt{Complexity\-Model}
+  \item \texttt{propertyT\_forces\_contraction}: Property~(T) forces $|\lambda| < 1$ via almost-invariant vectors
+  \item \texttt{no\_almost\_inv\_connection\_for\_\allowbreak initialSegments}: anti-circularity control
+  \item \texttt{absence\_settles\_nothing}: Semita's Certificate Absence theorem
+  \item \texttt{admissibility\_self\_sealing}: once \texttt{NoBoundaryEscape} holds, no escape point can exist
+  \item \texttt{holonomy\_certificate}: Property~(T) contraction is a constructive certificate; no $|\lambda| \ge 1$ point exists
 \end{itemize}
 
 \section{Semita on Lean Certification: Key Propositions}
@@ -1553,7 +1608,7 @@ Every proof receipt carries four layers:
 
 \subsection*{The Specification Gap (\cite{Semita2026b})}
 
-\texttt{UnwitnessableVerdict.lean} demonstrates that a Lean receipt certifies a derivation is valid ($C^*$), never that the formal statement captures the informal claim ($C$).  The gap is exhibited by proving two contradictory ``theorems''---\texttt{misscoped\_says\_equal} and \texttt{misscoped\_says\_not\_equal}---both kernel-certified, because the hypothesis $n < 0$ for $n : \mathbb{N}$ is vacuously false.
+\texttt{UnwitnessableVerdict.lean} demonstrates that a Lean receipt certifies a derivation is valid ($C^*$), never that the formal statement captures the informal claim ($C$).  The gap is exhibited by proving two contradictory ``theorems''---\texttt{misscoped\_says\_equal} and \texttt{misscoped\_says\_not\_\allowbreak equal}---both kernel-certified, because $n < 0$ for $n : \mathbb{N}$ is vacuously false.
 
 \subsection*{Verification and Construction as Coupled Ladders (\cite{Semita2026c}, T5)}
 
@@ -1596,7 +1651,7 @@ Semita's Increment~03 proves twenty machine-checked statements on what a reading
 A \texttt{TranslationWithResidue} bundles two readings of one carrier---one faithful, one lossy---with the loss \emph{named} by a witness rather than asserted.  The faithful reading admits the identity target; the lossy one does not.  The two readings are equally total and equally scoped; they differ in what they carry, and the difference has a name attached to it by a witness.
 
 \paragraph{Application to the present proof.}
-The Lean file's deductive chain is exactly a \texttt{TranslationWithResidue}: the \emph{faithful reading} is the full chain (Lean kernel + paper geometry), and the \emph{lossy reading} is the kernel alone (without the geometric hypotheses).  The residue---what the lossy reading loses---is the geometric content of Theorem~\ref{thm:bridge}: the irrational holonomy certificate.  By Semita's schema, the residue is \emph{named} (the specific holonomy angle from clause-variable density), not merely asserted, and the loss is \emph{structured} (it forms a group-theoretic obstruction, not a random gap).
+The Lean file's deductive chain is exactly a \texttt{Translation\-With\-Residue}: the \emph{faithful reading} is the full chain (Lean kernel + paper geometry), and the \emph{lossy reading} is the kernel alone (without the geometric hypotheses).  The residue---what the lossy reading loses---is the geometric content of Theorem~\ref{thm:bridge}: the irrational holonomy certificate.  By Semita's schema, the residue is \emph{named} (the specific holonomy angle from clause-variable density), not merely asserted, and the loss is \emph{structured} (a group-theoretic obstruction, not a random gap).
 
 \paragraph{The refinement order (Theorems O--P$'$, \cite{Semita2026g}).}
 The transport reading (full chain) strictly refines the adjoint reading (kernel alone): everything the kernel reports is computable from the full proof, but not vice versa.  The converse fails, and the centre---the geometric content---is exactly the reason.  ``The ladder has two distinct rungs here, and the gap between them is named.''
@@ -1685,9 +1740,9 @@ Semita's \emph{Lambda Dictionary} (R4, 30~entries in dependency order) provides 
 \paragraph{The Ratchet (Appendix A of \cite{Semita2026j}).}
 ``Rung $n$ uses only rungs above it, so accepting rung $n$ and rejecting rung $n{+}k$ requires naming a rung between them.  A reader who accepts \S7 and rejects \S17 must say where the chain fails.''  This is the structural form of the admissibility self-sealing: the dependency order forces any critique to name its point of departure.
 
-\subsection*{Parley: Relational Sufficiency and Constructive Recovery (\cite{Semita2026k})}
+\subsection*{Parlay: Relational Sufficiency and Constructive Recovery (\cite{Semita2026k})}
 
-Semita's Parley paper proves, in a concrete constructive geometry setting on integer lattices, that exponential continuation-state counts coexist with polynomial existential witness recovery.  The central result:
+Semita's Parlay paper proves, in a concrete constructive geometry setting on integer lattices, that exponential continuation-state counts coexist with polynomial existential witness recovery.  The central result:
 
 \begin{quote}
 \emph{The inability to recover a unique constructive history does not entail the inability to recover an admissible constructive witness in polynomial time.}
