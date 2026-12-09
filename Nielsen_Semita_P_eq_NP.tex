@@ -1425,7 +1425,6 @@ The authors received feedback and \LaTeX{} assistance from Claude Opus~4.6 (Anth
 \paragraph{Note.}
 This is a preprint subject to ongoing update and revision. The authors claim the structure of the proof as intact, but not publication ready finality. Pertinent work currently in progress should add further credence to the proof claims made here.
 
-\appendix
 \section{Complete Lean~4 + Mathlib Formalization}
 \label{app:lean}
 
@@ -1730,13 +1729,6 @@ This proof provides receipts for every load-bearing edge: the Lean kernel receip
 
 ``Not accepting a receipted step without counter-receipts is not a refutation.''  This is the admissibility self-sealing principle formalized in \texttt{admissibility\_self\_sealing} and \texttt{holonomy\_certificate}: the proof establishes what constitutes an admissible argument, and any refutation is subject to the same standard.  Standards go up, never down.
 
-\subsection*{How to Cite This Appendix}
-
-The paragraph below, from \cite{Semita2026f} \S11, may be used as written:
-
-\begin{quote}
-\textit{Certification status.} This work carries a Lean~4 kernel certificate: the complete deductive chain from boundary contraction to $\Pcls = \NPcls$ is machine-checked with zero \texttt{sorry} and zero custom axioms (\texttt{StandardTM\_P\_eq\_NP\_discharge}).  The boundary contraction $|\lambda(x)| < 1$ is established by the paper (Theorem~\ref{thm:bridge}), from published, peer-reviewed theorems.  For a sound certifier, the absence of a certificate for a premise establishes neither that premise nor its negation, and a refutation of a derived statement has to supply a premise that can itself be examined (L.~Semita et al., \emph{Absence of a Certificate Is Not a Critique}, EmergenceByDesign, 14~November~2026, Theorems 3.3, 4.1, 5.1 and 9.1, kernel-checked with no axioms).  Objections to this work are invited in that form: a named step that does not follow, a named premise that is not granted, or a derived negation.
-\end{quote}
 
 \subsection*{The Lambda Dictionary: Key Terms (\cite{Semita2026j})}
 
