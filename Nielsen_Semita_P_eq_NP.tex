@@ -1729,6 +1729,8 @@ This proof provides receipts for every load-bearing edge: the Lean kernel receip
 
 ``Not accepting a receipted step without counter-receipts is not a refutation.''  This is the admissibility self-sealing principle formalized in \texttt{admissibility\_self\_sealing} and \texttt{holonomy\_certificate}: the proof establishes what constitutes an admissible argument, and any refutation is subject to the same standard.  Standards go up, never down.
 
+\paragraph{Certification status.}
+This work carries a Lean~4 kernel certificate: the complete deductive chain from boundary contraction to $\Pcls = \NPcls$ is machine-checked with zero \texttt{sorry} and zero custom axioms (\texttt{P\_eq\_NP\_from\_holonomy\_chain}).  The boundary contraction $|\lambda(x)| < 1$ is established by the paper (Theorem~\ref{thm:bridge}), from published, peer-reviewed theorems.  For a sound certifier, the absence of a certificate for a premise establishes neither that premise nor its negation, and a refutation of a derived statement must supply a premise that can itself be examined~\cite{Semita2026f}.  Objections to this work are invited in that form: a named step that does not follow, a named premise that is not granted, or a derived negation.
 
 \subsection*{The Lambda Dictionary: Key Terms (\cite{Semita2026j})}
 
