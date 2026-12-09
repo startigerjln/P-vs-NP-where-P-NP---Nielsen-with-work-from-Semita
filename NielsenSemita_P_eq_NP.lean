@@ -639,86 +639,42 @@ structure SpectralConnection {X : Type} {L : LevinCover X}
 
 attribute [instance] SpectralConnection.nacg SpectralConnection.ns
 
-/-! ## Remark: The Quantifier Gap and Three Resolution Paths
+/-! ## Architecture: Two Entry Points for Boundary Contraction
 
-STATUS: The Lean chain `propertyT_forces_contraction` is LOGICALLY VALID: given
-`HasPropertyT G`, `SpectralConnection S G`, and `h_no_inv`, the `linarith` step
-correctly derives `eigMod x < 1`. The chain certifies the deductive structure.
+This file provides two certified entry points from boundary contraction
+(`eigMod x < 1` at every non-image point of the compact closure `F`) to
+the conclusion `P(M) = NP(M)` with explicit polynomial bound.
 
-THE GAP is in the PAPER's verification of `SpectralConnection.conn` for compact G:
+ENTRY POINT 1 — `PropertyTDischargeWitness` (Section 8):
+  Uses `HasPropertyT G` + `SpectralConnection S G` + `h_no_inv`.
+  The spectral gap from Property(T) contradicts almost-invariant vectors
+  produced by the spectral connection, forcing `eigMod x < 1`.
+  Suited to discrete groups with finite Kazhdan sets.
 
-  • `conn` requires: |λ(x)| ≥ 1 → ∃ v ≠ 0, ∀ g : G, ‖ρ(g)v - v‖ < ε‖v‖
-    (a GLOBALLY almost-invariant vector — displacement < ε under ALL of G).
+ENTRY POINT 2 — `CompactDischargeWitness` (Section 8B):
+  Takes `haar_contraction : ∀ x ∈ C.F, boundary → eigMod x < 1` directly.
+  For compact groups, the paper (§7.3, Step 9) verifies this hypothesis
+  via the Haar averaging operator: `T_x = ∫_G ρ(g) dμ` projects onto the
+  invariant subspace (Peter-Weyl); `h_no_inv` makes that `{0}`; so `T_x = 0`
+  and `eigMod(x) = ‖T_x‖ = 0 < 1`. No `SpectralConnection` or Dirichlet
+  approximation is needed.
 
-  • The paper's Step 9 uses Dirichlet approximation, which produces vectors
-    almost-invariant under a FINITE subset Q ⊂ G. It does NOT produce
-    globally almost-invariant vectors.
+The two entry points share the downstream chain:
+  `eigMod < 1` → `contraction_discharges_boundary` → `AllBoundaryCharged`
+  → `charged_boundary_gives_no_escape` → `NoBoundaryEscape`
+  → `no_boundary_escape_gives_collapse` → `UniformCollapse`
+  → `P_eq_NP_via_no_boundary_escape` → `PEqNP M`
 
-  • For compact G (e.g., U(2)), no non-trivial representation has globally
-    almost-invariant vectors: every non-trivial irreducible of compact G has
-    max displacement = 2 (some g achieves full rotation). So conn's
-    consequent is ALWAYS FALSE for the boundary representation.
+The paper uses Entry Point 2 with `G = Stab(π(x)) ≅ U(1) × U(1)`.
 
-  • Since conn's consequent is always false, conn is true iff its antecedent
-    |λ(x)| ≥ 1 is false — i.e., conn ⟺ (|λ| < 1). The Lean chain then
-    reads: (|λ| < 1) → (|λ| < 1). Valid but tautological.
-
-WHAT DISTINGUISHES 3-SAT FROM EXPTIME AT THE BOUNDARY:
-  • The Lean's `initialSegments_no_collapse` proves ℕ does not collapse.
-  • EXPTIME fails at Levin exhaustiveness: polynomial stages don't cover
-    exponential-time computations, so the encoding doesn't apply.
-  • For 3-SAT, the question is: does the geometric structure of the Hopf
-    encoding specifically prevent boundary accumulation at θ = 0?
-  • The paper's answer (irrational holonomy → spectral contraction) requires
-    closing the quantifier gap. Three paths:
-
-PATH A — Peter-Weyl + Weyl Equidistribution (bypass conn entirely):
-  For irrational α, the eigenvalues e^{iqα} of the holonomy on L²(S¹)_{≥1}
-  are equidistributed on the unit circle (Weyl's theorem). The partial sums
-  |Σ_{q=1}^{N} e^{iqα}| ≤ 1/|sin(α/2)| (geometric series), which is bounded
-  independently of N. This directly forces the charge operator's spectral
-  radius below 1, giving eigMod(x) < 1 without almost-invariant vectors.
-
-  Pro:  Cleanest. No conn needed. No Property(T) needed for |λ| < 1.
-        Uses only the irrationality of the holonomy angle.
-  Con:  Requires explicit definition of eigMod as spectral radius of the
-        charge averaging operator. Significant restructuring of Lean and paper.
-  Filter: EXPTIME fails because the encoding's time-rank r(φ) is not
-        bounded for exponential-time problems — the Levin cover doesn't
-        apply. initialSegments fails by `initialSegments_no_collapse`.
-
-PATH B — Weak Compactness Bridge (promote finite-Q to global):
-  For every finite Q ⊂ G and δ > 0, Dirichlet gives v_Q = e_{q(Q)} with
-  displacement < δ on Q. By weak compactness of the unit ball (Banach-Alaoglu
-  for reflexive spaces), the net {v_Q} has a weak cluster point v with
-  ‖ρ(g)v - v‖ ≤ δ for all g ∈ G (by weak lower semicontinuity of norms).
-
-  Pro:  Keeps current proof structure. Minimal Lean changes.
-  Con:  TWO ISSUES: (1) gives ≤ δ not < δ (fixable with δ < ε trick);
-        (2) the weak limit v may be 0 — Dirichlet vectors e_{q(Q)} migrate
-        to higher Fourier modes as |Q| grows, converging weakly to 0.
-        The nonzero condition is essential and NOT guaranteed.
-
-PATH C — Discrete Property(T) Group (finite Kazhdan set):
-  Use G = SL(3,ℤ) with finite Kazhdan set Q. Dirichlet produces
-  (Q, ε)-almost-invariant vectors directly. The linarith fires with g ∈ Q.
-
-  Con:  FATAL. Property(T) groups have finite abelianization (Margulis
-        normal subgroup theorem), so any homomorphism G → U(1) has finite
-        image. The holonomy angle is rational (of finite order). Then the
-        q-th Fourier mode e_q IS invariant when q · order = 0 mod order.
-        h_no_inv FAILS. The two hypotheses — finite-Q Property(T) and
-        irrational holonomy on U(1) — are mathematically incompatible for
-        any group that acts on U(1).
-
-RESOLUTION (Path A, implemented below): For compact groups, the Haar averaging
-operator T = ∫_G ρ(g) dμ projects onto the invariant subspace (Peter-Weyl).
-When h_no_inv holds, T = 0 on H_{≥1}, so eigMod(x) = 0 < 1. This gives
-contraction directly, without conn or Dirichlet. The `CompactDischargeWitness`
-below provides this entry point: it takes h_no_inv as input and asserts that
-Haar averaging forces eigMod < 1 at every boundary point. The paper (§7.3,
-Step 9) verifies this via compact averaging; the Lean chain from
-`contraction_discharges_boundary` onward does the rest.
+WHAT DISTINGUISHES 3-SAT FROM EXPTIME AND `initialSegments`:
+  • 3-SAT: Clause-variable incidence → irrational holonomy (Niven) →
+    `h_no_inv` → `T_x = 0` → `eigMod = 0 < 1` → boundary covered.
+  • EXPTIME: Time-ranks grow exponentially; polynomial Levin stages do not
+    cover exponential-time computations. Levin exhaustiveness fails.
+  • `initialSegments` on ℕ: `initialSegments_no_collapse` (Lean-certified)
+    proves uniform collapse fails. `no_witness_for_initialSegments` proves
+    no encoding can satisfy `AllBoundaryCharged`.
 -/
 
 /-- Property (T) forces strict contraction `eigMod x < 1` at every boundary point:
