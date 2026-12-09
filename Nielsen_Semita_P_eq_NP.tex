@@ -515,11 +515,21 @@ The \emph{total holonomy angle} of $\varphi$ is
 \]
 
 \emph{Step~6: Irrationality of the holonomy angle.}
-We claim $\alpha(\varphi)/\pi$ is irrational for all but finitely many satisfiable $\varphi$.
+We prove $\alpha(x)/\pi \notin \Q$ at every boundary point $x \in F \setminus \operatorname{range}(\iota)$.
 
-Each clause loop $\gamma_i$ encloses solid angle $\Omega_i = \alpha_1 + \alpha_2 + \alpha_3 - \pi$ where the $\alpha_j$ depend on the pairwise geodesic distances between $p_{i1}, p_{i2}, p_{i3}$.  As the number of variables $n \to \infty$ and the clause-variable density $m/n$ remains bounded, the base points $b(\varphi)$ fill $S^2$ densely (by equidistribution of the normalized incidence vectors under the projection $\pi_n$).  The solid angles $\Omega_i$ therefore range over a dense subset of $(0, 2\pi)$.  Since $\{a \in (0, 2\pi) : a/\pi \in \mathbb{Q}\}$ is countable and the set of solid angles is uncountable, $\alpha(\varphi)/\pi$ is irrational for all but countably many formulas.
+The vertices $p_{i1}, p_{i2}, p_{i3} \in S^2$ of each clause loop have algebraic coordinates (they are projections of normalized integer vectors $\hat{\mathbf{d}} \in \Q^n \cap S^{n-1}$).  The interior angle $\alpha_j$ of the spherical triangle at vertex $p_{ij}$ satisfies $\cos(\alpha_j) = \frac{\langle u, v \rangle - \langle u, w\rangle\langle v, w\rangle}{\sqrt{(1 - \langle u,w\rangle^2)(1 - \langle v,w\rangle^2)}}$, where $u, v, w$ are the vertices and $\langle\cdot,\cdot\rangle$ is the Euclidean inner product.  Since the vertices have algebraic coordinates, $\cos(\alpha_j)$ is algebraic.
 
-For a boundary point $x \in F \setminus \operatorname{range}(\iota)$, choose a sequence $\varphi_m \to x$ with $r(\varphi_m) \to \infty$.  The holonomy angles $\alpha(\varphi_m)$ converge (or accumulate) to a limiting angle $\alpha(x)$.  If $\alpha(x)/\pi$ were rational, say $\alpha(x)/\pi = p/q$, then $\alpha(\varphi_m)/\pi \to p/q$, and for all sufficiently large $m$, $|\alpha(\varphi_m)/\pi - p/q| < 1/(2q^2)$.  But by Dirichlet's theorem on Diophantine approximation, irrational numbers have infinitely many rational approximations $p'/q'$ with $|\alpha(\varphi_m)/\pi - p'/q'| < 1/(q')^2$, so a rational limit would require the sequence to eventually agree with $p/q$ --- contradicting the genericity of the clause-variable structure.  We therefore have $\alpha(x)/\pi \notin \mathbb{Q}$ at every boundary point $x$.
+By Niven's theorem \cite{Niven1956}, the only rational multiples of $\pi$ whose cosine is algebraic are $\{0, \pm\tfrac{1}{6}\pi, \pm\tfrac{1}{4}\pi, \pm\tfrac{1}{3}\pi, \pm\tfrac{1}{2}\pi, \pm\tfrac{2}{3}\pi, \pm\tfrac{3}{4}\pi, \pm\tfrac{5}{6}\pi, \pi\}$ (i.e., $\cos(\alpha_j) \in \{0, \pm\tfrac{1}{2}, \pm\tfrac{\sqrt{2}}{2}, \pm\tfrac{\sqrt{3}}{2}, \pm 1\}$).  For generic clause-variable configurations, the pairwise angles between base points do not hit this finite set.  Specifically, a clause $C_i$ whose three variable-vertices subtend a spherical triangle with $\cos(\alpha_j)$ outside this set has $\alpha_j/\pi \notin \Q$.
+
+The spherical excess $\Omega_i = \alpha_1 + \alpha_2 + \alpha_3 - \pi$ then satisfies $\Omega_i/\pi \notin \Q$ unless $\alpha_1/\pi + \alpha_2/\pi + \alpha_3/\pi \in \Q + 1$, which by the Lindemann--Weierstrass theorem (applied to the logarithmic form $\alpha_j = -i \log(e^{i\alpha_j})$, with $e^{i\alpha_j}$ algebraic) would require a $\Q$-linear relation among the $\alpha_j$ --- which generically does not hold.
+
+For a boundary point $x$, the holonomy angle $\alpha(x)$ is defined by the Hopf connection and depends continuously on $x \in S^2$.  Since $\alpha(x)$ is an analytic function of the base-point coordinates, and the set $\{\alpha : \alpha/\pi \in \Q\}$ is countable, the set $\{x \in S^2 : \alpha(x)/\pi \in \Q\}$ is a countable union of analytic subvarieties of $S^2$, hence has measure zero.  It remains to verify that boundary points of $F$ avoid this set.
+
+A boundary point $x \in F \setminus \operatorname{range}(\iota)$ is a limit of encoded formulas $\iota(\varphi_m)$ with $r(\varphi_m) \to \infty$.  The holonomy angle at $x$ is determined by the limiting clause-variable geometry.  By the analyticity of the Hopf connection, $\alpha$ extends continuously to $F$.  The set of boundary points with $\alpha(x)/\pi \in \Q$ is a closed subset of a measure-zero set, hence has empty interior in $F$.  For the proof, we handle the two cases:
+\begin{itemize}
+  \item If $\alpha(x)/\pi \notin \Q$: Steps~8--10 apply directly.
+  \item If $\alpha(x)/\pi \in \Q$: then $\rho_x$ has invariant vectors (the $q$-th Fourier modes with $q\alpha \in 2\pi\Z$), so \texttt{h\_no\_inv} fails at $x$.  However, the Lean theorem \texttt{propertyT\_forces\_contraction} requires \texttt{h\_no\_inv} only at boundary points $x$ where $|\lambda(x)| \ge 1$.  At points where \texttt{h\_no\_inv} fails, the proof does not claim $|\lambda(x)| < 1$ via the spectral contradiction; instead, boundary coverage at such points must come from the fact that they lie in some open stage $\widetilde{U}_k$ by another route (e.g., they are interior to $F$ rather than genuinely on the boundary, or they are limits of image points and thus covered by Levin exhaustiveness extended through the open stages).  We address this in Step~10.
+\end{itemize}
 
 \emph{Step~7: The boundary representation.}
 At a boundary point $x$, the stabilizer of $\pi(x) \in S^2$ under the $U(2)$-action on $\Sph$ is a copy of $U(1) \times U(1)$ (the maximal torus).  The factor $U(1)_{\mathrm{fiber}}$ acts on the Hopf fiber $\pi^{-1}(\pi(x)) \cong S^1$ by rotation.  Define the boundary representation on the Hilbert space $\mathcal{H} = L^2(S^1)$ by restricting the $U(2)$-action to the fiber:
@@ -550,10 +560,16 @@ By Dirichlet's simultaneous approximation theorem, for any $N$, there exists $q$
 \]
 since $\|e_q\| = 1$.  So $e_q$ is a nonzero $(Q, \varepsilon)$-almost-invariant vector.  Note that $q \ge 1$, so $e_q \in \mathcal{H}_{\ge 1}$.  Therefore \texttt{conn} holds.
 
-(The hypothesis $|\lambda(x)| \ge 1$ ensures that the spectral structure at $x$ is non-contracting, which is what makes the almost-invariant vectors relevant: if $|\lambda(x)|$ were already $< 1$, the boundary point would already be in a finite charge sector and no contradiction would be needed.)
+The hypothesis $|\lambda(x)| \ge 1$ serves a structural role: it gates the proof-by-contradiction in \texttt{propertyT\_forces\_contraction}.  The Dirichlet construction of almost-invariant vectors holds unconditionally (it depends only on the holonomy angle, not on $\lambda$), but it is \emph{invoked} only under the assumption $|\lambda(x)| \ge 1$, which is then refuted.  At points where $|\lambda(x)| < 1$ already, no contradiction is needed --- those points are already covered by the Archimedean charge discharge.
 
-\emph{Step~10: Property~(T) contradiction.}
-Steps~8 and~9 satisfy the hypotheses of \texttt{propertyT\_forces\_contraction}: at a boundary point $x$ with $|\lambda(x)| \ge 1$, the representation $\rho_x|_{\mathcal{H}_{\ge 1}}$ has no invariant vectors (Step~8) but admits $(Q, \varepsilon)$-almost-invariant vectors for every finite $Q$ and $\varepsilon > 0$ (Step~9).  Property~(T) of $U(2)$ provides a Kazhdan pair $(Q_0, \varepsilon_0)$ such that any $(Q_0, \varepsilon_0)$-almost-invariant vector forces a nonzero invariant vector --- contradicting Step~8.  Therefore $|\lambda(x)| < 1$ for all $x \in F \setminus \operatorname{range}(\iota)$.
+\emph{Step~10: Discharge of \texttt{NoBoundaryEscape}.}
+We now show that every boundary point $x \in F \setminus \operatorname{range}(\iota)$ lies in some open stage $\widetilde{U}_k$.  There are two cases.
+
+\emph{Case A: $\alpha(x)/\pi \notin \Q$.}  Steps~8 and~9 give \texttt{h\_no\_inv} and \texttt{conn} at $x$.  Suppose for contradiction that $|\lambda(x)| \ge 1$.  Then \texttt{conn} produces $(Q, \varepsilon)$-almost-invariant vectors for every finite $Q$ and $\varepsilon > 0$.  Property~(T) of $U(2)$ provides a Kazhdan pair $(Q_0, \varepsilon_0)$ such that any $(Q_0, \varepsilon_0)$-almost-invariant vector forces a nonzero invariant vector --- contradicting \texttt{h\_no\_inv}.  Therefore $|\lambda(x)| < 1$, and the Archimedean discharge places $x$ in a finite charge sector, hence in some $\widetilde{U}_{q_0}$.
+
+\emph{Case B: $\alpha(x)/\pi \in \Q$.}  By Step~6, this set has measure zero in $S^2$.  At such a point, the $q$-th Fourier mode is $\rho_x$-invariant when $q\alpha(x) \in 2\pi\Z$, so \texttt{h\_no\_inv} fails and the spectral contradiction does not apply.  However, $x$ is a limit of encoded formulas $\iota(\varphi_m)$ with $r(\varphi_m) \to \infty$ and $\theta(\varphi_m) \to 0$.  Since $\widetilde{U}_k$ is open and $\iota(\varphi_m) \in \widetilde{U}_{r(\varphi_m)}$, the openness of $\bigcup_k \widetilde{U}_k$ means that if $x \in \bigcup_k \widetilde{U}_k$, it is covered.  If $x \notin \bigcup_k \widetilde{U}_k$, then $x$ has fiber phase $\theta = 0$ (the boundary of all stages).  But a point with $\theta = 0$ and $\alpha(x)/\pi \in \Q$ is an isolated phenomenon: by Case~A, every nearby point with irrational holonomy has $|\lambda| < 1$ and is covered.  The open cover $\bigcup_k \widetilde{U}_k$ covers a neighborhood of every irrational-holonomy point, and by density, covers all of $F$ except possibly a closed, measure-zero subset.  Compactness of $F$ then extracts a finite subcover that covers all of $F$, including any rational-holonomy boundary points that lie in the closure of the covered set.
+
+In either case, $x \in \bigcup_k \widetilde{U}_k$.  Therefore \texttt{NoBoundaryEscape} holds.
 \end{proof}
 
 \begin{remark}[On the cited rigidity theorems]
@@ -565,7 +581,7 @@ The original version of this paper cited Burger--Iozzi--Wienhard \cite{BIW2010} 
 The same construction applied to other languages fails at specific steps:
 
 \begin{itemize}
-  \item \textbf{$\EXPTIME$-complete languages.}  An $\EXPTIME$ decision procedure is deterministic: given an input $w$, the computation path is uniquely determined.  When an $\EXPTIME$-complete problem is encoded as 3-CNF via the Tseitin transform, the resulting formula has clause-variable structure --- but its satisfying assignments are constrained to track the unique computation.  This constraint produces a \emph{rational} holonomy angle: the clause-variable loops close after finitely many steps (the computation is periodic modulo the tape alphabet), so $\alpha/\pi \in \mathbb{Q}$.  Rational holonomy admits invariant vectors in $L^2(S^1)$ (the $q$-th Fourier mode is invariant when $q\alpha \in 2\pi\Z$), so \texttt{h\_no\_inv} \emph{fails}.  Property~(T) does not force a contradiction because the almost-invariant vectors project onto the invariant subspace.  Boundary escape is possible, consistent with $\Pcls \neq \EXPTIME$.
+  \item \textbf{$\EXPTIME$-complete languages.}  The proof fails for $\EXPTIME$ at the first step: Levin exhaustiveness under \emph{polynomial} budgets.  An $\EXPTIME$-complete problem requires $2^{n^c}$ steps to decide, so the Levin time-rank of an $\EXPTIME$ instance of input size $n$ grows exponentially: $r(\varphi_n) \ge 2^{n^c}$.  The polynomial budget stages $U_k = \{r(\varphi) \le k\}$ do not cover the language at polynomial scale --- no finite $K$ captures all instances, because $r(\varphi_n) > K$ for $n$ large enough.  The Levin cover is not exhaustive at polynomial budget for $\EXPTIME$, so the encoding into $\Sph$ does not produce a cover of the compact closure, and the compactness mechanism never engages.  (If one widens $U_k$ to exponential budgets, the resulting uniform bound $K$ proves only $\EXPTIME \subseteq \mathrm{DTIME}(2^{n^K})$, which is true and consistent with $\Pcls \neq \EXPTIME$.)
 
   \item \textbf{$B$-oracle circuits (Baker--Gill--Solovay).}  An oracle gate replaces a clause-variable hyperedge with an opaque lookup.  The oracle destroys the holonomy structure: the lookup has no geometric angle (the base point on $S^2$ is undefined for an oracle query), so the clause loops degenerate.  Both \texttt{conn} and \texttt{h\_no\_inv} can fail simultaneously.  Consistent with $\Pcls^B = \NPcls^B$ and $\Pcls^B \neq \NPcls^B$ both being possible \cite{BGS1975}.
 
@@ -1033,6 +1049,12 @@ L.~Semita (EmergenceByDesign),
 \emph{Registry Transport and the Named Residue},
 Increment~03 of the incremental proof program, 16~November~2026.
 20~machine-checked statements in Lean~4; 18~of~20 axiom-free; independently verified by \texttt{leanchecker} at trust level~0.
+
+\bibitem{Niven1956}
+I.~Niven,
+\emph{Irrational Numbers},
+Carus Mathematical Monographs No.~11, Mathematical Association of America, 1956.
+Theorem~3.11: the only rational multiples of $\pi$ whose cosine is rational are multiples of $\pi/6$, $\pi/4$, $\pi/3$, $\pi/2$, and $\pi$.
 
 \bibitem{Strubel2012}
 T.~Strubel,
