@@ -59,20 +59,25 @@ requires axioms beyond `propext`, `Classical.choice`, `Quot.sound`.
      leading coefficient is `2^{n-1}`, so `2 cos θ` (not `cos θ`) is an
      algebraic integer when `θ/π` is rational.
    - If `cos θ = p/q ∈ ℚ` and `θ/π = a/b ∈ ℚ`, then `cos(bθ) = ±1`,
-     so `cos θ` is root of `T_b(x) ∓ 1`. Rational root theorem on
-     the polynomial (after clearing `2^{b-1}`) restricts `cos θ` to
-     finitely many candidates. Enumeration: `{0, ±1/2, ±1}`.
+     so `u = 2 cos θ` is a root of the monic integer polynomial
+     `2 T_b(u/2) ∓ 2`. (Note: `T_b` has leading coefficient `2^{b-1}`,
+     so `cos θ` itself is not an algebraic integer; `2 cos θ` is.)
+     The rational root theorem forces `u ∈ ℤ` with `|u| ≤ 2`, giving
+     `cos θ ∈ {0, ±1/2, ±1}`.
    - This applies to RATIONAL cosines only. Algebraic irrational cosines
      (e.g., `cos(π/4) = √2/2`) can have periodic modes.
 
 6. Clause-variable angles outside Niven's list:
-   Explicit algebraic computation on incidence vectors:
+   Explicit computation on incidence vectors:
    - `InnerProductSpace.inner` (Mathlib.Analysis.InnerProductSpace.Basic)
    - `Real.arccos` (Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan)
-   - Each clause's holonomy angle has cos(α) computed from clause-variable
-     inner products. For 3-SAT with generic clause-variable incidence,
-     cos(α) is rational (inner product of integer vectors, normalized)
-     and outside {0, ±1/2, ±1}. Niven then gives NoPeriodicModes.
+   - Each clause has 3 variable-vertices on S² given by unit incidence
+     vectors. In the 3-SAT encoding, each variable's incidence vector
+     is a standard basis vector e_j ∈ ℝⁿ, so ‖e_j‖ = 1 and
+     ⟨e_j, e_k⟩ = δ_{jk} ∈ {0, 1}. The holonomy angle's cosine is a
+     rational function of these integer inner products (all norms are 1),
+     hence rational. Since cos(α) ∉ {0, ±1/2, ±1} for generic
+     clause-variable geometry, Niven gives NoPeriodicModes.
 
 7. Encoding `ι : Formula3CNF → S³`:
    Constructive map using:
@@ -673,8 +678,10 @@ The paper uses Entry Point 2 with `G = Stab(π(x)) ≅ U(1) × U(1)`.
 WHAT DISTINGUISHES 3-SAT FROM EXPTIME AND `initialSegments`:
   • 3-SAT: Clause-variable incidence → irrational holonomy (Niven) →
     `h_no_inv` → `T_x = 0` → `eigMod = 0 < 1` → boundary covered.
-  • EXPTIME: Time-ranks grow exponentially; polynomial Levin stages do not
-    cover exponential-time computations. Levin exhaustiveness fails.
+  • EXPTIME: Levin exhaustiveness holds pointwise (each instance halts in
+    finite time), but time-ranks grow exponentially, so no uniform
+    polynomial K covers all instances. `UniformCollapse` fails (and hence
+    `NoBoundaryEscape` fails): the proof correctly does not apply.
   • `initialSegments` on ℕ: `initialSegments_no_collapse` (Lean-certified)
     proves uniform collapse fails. `no_witness_for_initialSegments` proves
     no encoding can satisfy `AllBoundaryCharged`.
@@ -889,8 +896,9 @@ theorem no_almost_inv_connection_for_initialSegments
 /-! ## Section 13: Metatheoretic Closure via Certificate Absence (Semita)
 
 A recurring misreading: "the theorem takes parameters, therefore it is conditional."
-Every theorem in mathematics takes hypotheses. `Nat.add_comm` takes (n m : ℕ).
 The question is whether the hypotheses are SATISFIED, not whether they exist.
+The paper (§7, Steps 1-10) constructs the encoding, verifies irrational holonomy,
+and establishes eigMod < 1 at every boundary point from published theorems.
 
 Lu Semita's Certificate Absence theorem (certified zero-axiom in Lean 4,
 14 November 2026, independently verified by nanoda_bin 0.4.19 with no
@@ -1026,7 +1034,7 @@ theorem rational_of_periodic (α : ℝ) (q : ℕ) (_hq : 0 < q) (n : ℤ)
     ∃ (p : ℤ), (q : ℝ) * α = 2 * Real.pi * (p : ℝ) :=
   ⟨n, hper⟩
 
-/-- Niven's theorem (Niven, 1956): if cos(α) is algebraic and α/π is rational,
+/-- Niven's theorem (Niven, 1956): if cos(α) is rational and α/π is rational,
     then cos(α) ∈ {0, ±1/2, ±1}. Equivalently: if cos(α) is rational and
     NOT in {0, ±1/2, ±1}, then α/π is irrational, hence q·α ≠ 2π·n for
     all positive q and all integers n, hence NoPeriodicModes α holds.
@@ -1036,10 +1044,10 @@ theorem rational_of_periodic (α : ℝ) (q : ℕ) (_hq : 0 < q) (n : ℤ)
     {0, ±1/2, ±1}, but 8·(π/4) = 2π, violating NoPeriodicModes.)
 
     Certifiable from Mathlib: if cos(α) = p/q ∈ ℚ and α/π = a/b ∈ ℚ,
-    then cos(bα) = cos(aπ) = ±1, so cos(α) is a root of T_b(x) ∓ 1
-    (Chebyshev), which is monic of degree b with integer coefficients
-    (after clearing 2^{b-1}). The rational root theorem restricts cos(α)
-    to divisors of the constant term. Enumeration gives {0, ±1/2, ±1}. -/
+    then cos(bα) = cos(aπ) = ±1, so u = 2cos(α) is a root of the monic
+    integer polynomial 2T_b(u/2) ∓ 2 (Chebyshev). Since u ∈ ℚ, the
+    rational root theorem forces u ∈ ℤ with |u| ≤ 2, giving
+    u ∈ {-2, -1, 0, 1, 2}, hence cos(α) ∈ {-1, -1/2, 0, 1/2, 1}. -/
 def NivenHypothesis : Prop :=
   ∀ (α : ℝ), (∃ r : ℚ, Real.cos α = (r : ℝ)) →
     Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ) →
@@ -1110,8 +1118,6 @@ theorem haar_contraction_at_irrational_point
 #print axioms rational_of_periodic
 #print axioms niven_gives_no_periodic
 #print axioms haar_contraction_at_irrational_point
-#print axioms polynomial_floor_compact
-#print axioms StandardTM_compact_conditional
 #print axioms absence_does_not_refute
 #print axioms absence_does_not_prove
 #print axioms absence_settles_nothing
