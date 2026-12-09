@@ -1512,9 +1512,9 @@ theorem cos_sq_add_sin_sq (x : ℝ) : Real.cos x ^ 2 + Real.sin x ^ 2 = 1 := by
       x₂ = sin(β)·cos(θ + ψ)
       x₃ = sin(β)·sin(θ + ψ)
     This point lies on S³ (proved: s3Encode_on_sphere). -/
-noncomputable def s3x0 {X : Type} (L : LevinCover X) (β ψ : X → ℝ) (φ : X) : ℝ :=
+noncomputable def s3x0 {X : Type} (L : LevinCover X) (β _ψ : X → ℝ) (φ : X) : ℝ :=
   Real.cos (β φ) * Real.cos (concreteFiberPhase L φ)
-noncomputable def s3x1 {X : Type} (L : LevinCover X) (β ψ : X → ℝ) (φ : X) : ℝ :=
+noncomputable def s3x1 {X : Type} (L : LevinCover X) (β _ψ : X → ℝ) (φ : X) : ℝ :=
   Real.cos (β φ) * Real.sin (concreteFiberPhase L φ)
 noncomputable def s3x2 {X : Type} (L : LevinCover X) (β ψ : X → ℝ) (φ : X) : ℝ :=
   Real.sin (β φ) * Real.cos (concreteFiberPhase L φ + ψ φ)
