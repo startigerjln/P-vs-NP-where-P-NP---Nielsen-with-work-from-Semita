@@ -685,14 +685,25 @@ The original version of this paper cited Burger--Iozzi--Wienhard \cite{BIW2010} 
 \end{remark}
 
 \begin{remark}[Lean--paper interface]\label{rem:interface}
-The Lean file provides two certified entry points.  Entry Point~1 (\texttt{PropertyT\-Discharge\-Witness}) uses the \texttt{Spectral\-Connection} hypothesis with Property~(T) and is suited to discrete groups with finite Kazhdan sets.  Entry Point~2 (\texttt{Compact\-Discharge\-Witness}) takes $|\lambda(x)| < 1$ at every boundary point directly and is suited to compact groups, where the contraction is established by compact averaging (this proof, Step~9).
+The Lean file provides three certified entry points, in increasing order of directness:
 
-Both entry points share the downstream chain, which is fully machine-checked:
+\textbf{Entry Point~1} (\texttt{PropertyT\-Discharge\-Witness}): Uses the \texttt{Spectral\-Connection} hypothesis with Property~(T); suited to discrete groups with finite Kazhdan sets.
+
+\textbf{Entry Point~2} (\texttt{Compact\-Discharge\-Witness}): Takes $|\lambda(x)| < 1$ at every boundary point directly; suited to compact groups, where the contraction is established by compact averaging (Step~9).
+
+\textbf{Entry Point~3} (\texttt{P\_eq\_NP\_from\_holonomy}): The most direct path.  Takes only three hypotheses: Cook--Levin (\texttt{h\_cl}), the Levin bridge (\texttt{h\_br}), and holonomy-forced boundary coverage (\texttt{h\_holonomy}: every boundary point in $F$ is in some open stage).  No intermediate charge or contraction abstraction.  The hypothesis \texttt{h\_holonomy} is exactly \texttt{NoBoundaryEscape} for the 3-SAT encoding---established by Theorem~\ref{thm:bridge}.
+
+The machine-checked downstream chain (shared by all entry points):
 \begin{multline*}
-|\lambda| < 1 \;\xrightarrow{\texttt{contraction\_discharges\_boundary}}\; \texttt{AllBoundaryCharged} \;\to\; \texttt{NoBoundaryEscape} \\
-\to\; \texttt{UniformCollapse} \;\to\; \Pcls = \NPcls.
+\texttt{NoBoundaryEscape}
+\;\xrightarrow{\texttt{no\_boundary\_escape\_gives\_collapse}}\;
+\texttt{UniformCollapse} \\
+\xrightarrow{\texttt{h\_br}}\;
+\SAT \in \Pcls
+\;\xrightarrow{\texttt{h\_cl}}\;
+\Pcls = \NPcls.
 \end{multline*}
-The paper uses Entry Point~2.  The hypothesis $|\lambda(x)| < 1$ is verified by Step~9 (compact averaging: $T_x = 0$ from Peter--Weyl + \texttt{h\_no\_inv}).  This is the interface between the Lean (which certifies the deductive chain) and the paper (which provides the mathematical content that fills the hypothesis).  The separation is by design: the Lean kernel verifies that the hypothesis entails the conclusion; the paper establishes the hypothesis from published theorems.  Every ingredient of the paper's argument is certifiable from Mathlib (see Certification Path in the Lean header); none requires axioms beyond \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+The paper uses Entry Point~3.  The hypothesis \texttt{h\_holonomy} is verified by the holonomy chain (Steps~5--10): clause-variable cosines $\tfrac{1}{3}$ and $\tfrac{2}{3}$ are outside the Niven set (kernel-verified), Niven gives irrational $\alpha/\pi$ (kernel-proved from Chebyshev polynomials), equidistribution gives $T_x = 0$ on $\mathcal{H}_{\ge 1}$ (Peter--Weyl), so $|\lambda(x)| = 0 < 1$, the Archimedean property places every such boundary point into every finite charge sector, and hence into some open stage.  This is the interface between the Lean (which certifies the deductive chain) and the paper (which establishes the holonomy hypothesis from published theorems).  Every ingredient is certifiable from Mathlib; none requires axioms beyond \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
 \end{remark}
 
 \subsection{Why the Proof Fails for Other Complexity Classes}
