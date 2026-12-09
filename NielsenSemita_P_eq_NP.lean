@@ -1034,47 +1034,172 @@ theorem rational_of_periodic (α : ℝ) (q : ℕ) (_hq : 0 < q) (n : ℤ)
     ∃ (p : ℤ), (q : ℝ) * α = 2 * Real.pi * (p : ℝ) :=
   ⟨n, hper⟩
 
-/-- Niven's theorem (Niven, 1956): if cos(α) is rational and α/π is rational,
-    then cos(α) ∈ {0, ±1/2, ±1}. Equivalently: if cos(α) is rational and
-    NOT in {0, ±1/2, ±1}, then α/π is irrational, hence q·α ≠ 2π·n for
-    all positive q and all integers n, hence NoPeriodicModes α holds.
+/-! ### Niven's Theorem — Proved from Chebyshev Polynomials + Rational Root Theorem -/
 
-    Niven's theorem concerns RATIONAL cosines, not algebraic ones.
-    (Counterexample for algebraic: cos(π/4) = √2/2 is algebraic, not in
-    {0, ±1/2, ±1}, but 8·(π/4) = 2π, violating NoPeriodicModes.)
-
-    Certifiable from Mathlib: if cos(α) = p/q ∈ ℚ and α/π = a/b ∈ ℚ,
-    then cos(bα) = cos(aπ) = ±1, so u = 2cos(α) is a root of the monic
-    integer polynomial 2T_b(u/2) ∓ 2 (Chebyshev). Since u ∈ ℚ, the
-    rational root theorem forces u ∈ ℤ with |u| ≤ 2, giving
-    u ∈ {-2, -1, 0, 1, 2}, hence cos(α) ∈ {-1, -1/2, 0, 1/2, 1}. -/
+/-- Niven's theorem (Niven, 1956): if cos(α) is rational and NOT in {0, ±1/2, ±1},
+    then α/π is irrational, hence NoPeriodicModes α holds.
+    Concerns RATIONAL cosines only (counterexample for algebraic: cos(π/4) = √2/2). -/
 def NivenHypothesis : Prop :=
   ∀ (α : ℝ), (∃ r : ℚ, Real.cos α = (r : ℝ)) →
     Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ) →
     NoPeriodicModes α
 
-/-- Given Niven's theorem and an angle with rational cosine outside the
-    Niven values, all positive Fourier modes are non-invariant (h_no_inv). -/
-theorem niven_gives_no_periodic (hN : NivenHypothesis) (α : ℝ)
+/-- Scaled Chebyshev polynomials of the first kind over ℤ.
+    P_0 = 2, P_1 = X, P_{n+2} = X · P_{n+1} - P_n.
+    Evaluation identity: P_n(2cos α) = 2cos(nα). -/
+def chebyP : ℕ → Polynomial ℤ
+  | 0 => Polynomial.C 2
+  | 1 => Polynomial.X
+  | (n + 2) => Polynomial.X * chebyP (n + 1) - chebyP n
+
+/-- Evaluation identity: P_n(2cos α) = 2cos(nα) for all n and α. -/
+theorem chebyP_eval : ∀ (n : ℕ) (α : ℝ),
+    Polynomial.aeval (2 * Real.cos α) (chebyP n) = 2 * Real.cos (↑n * α)
+  | 0, α => by
+    simp only [chebyP, map_ofNat, Polynomial.aeval_C]
+    simp [Real.cos_zero]
+  | 1, α => by
+    simp only [chebyP, Polynomial.aeval_X, Nat.cast_one, one_mul]
+  | n + 2, α => by
+    simp only [chebyP, map_sub, map_mul, Polynomial.aeval_X]
+    rw [chebyP_eval (n + 1) α, chebyP_eval n α]
+    -- Goal: 2cos(α)·2cos((n+1)α) - 2cos(nα) = 2cos((n+2)α)
+    -- Use cos(A+B) + cos(A-B) = 2cos(A)cos(B)
+    have h1 := Real.cos_add (↑(n + 1) * α) α
+    have h2 := Real.cos_sub (↑(n + 1) * α) α
+    have hc1 : (↑(n + 2) : ℝ) * α = ↑(n + 1) * α + α := by push_cast; ring
+    have hc2 : (↑n : ℝ) * α = ↑(n + 1) * α - α := by push_cast; ring
+    rw [hc1, hc2]
+    -- Now linarith sees: LHS = 4·cos(A)·cos(B) - 2·cos(A-B), RHS = 2·cos(A+B)
+    -- h1 + h2 gives cos(A+B) + cos(A-B) = 2·cos(A)·cos(B)
+    -- So 2·cos(A+B) = 4·cos(A)·cos(B) - 2·cos(A-B) ✓
+    have hcomm : Real.cos α * Real.cos (↑(n + 1) * α) =
+                 Real.cos (↑(n + 1) * α) * Real.cos α := mul_comm _ _
+    linarith
+termination_by n => n
+
+/-- chebyP n is monic of degree n for n ≥ 1.
+    Combined induction gives both properties simultaneously. -/
+theorem chebyP_monic_degree : ∀ (n : ℕ), 0 < n →
+    (chebyP n).Monic ∧ (chebyP n).natDegree = n
+  | 1, _ => ⟨Polynomial.monic_X, Polynomial.natDegree_X⟩
+  | (n + 2), _ => by
+    have ⟨hm_prev, hd_prev⟩ := chebyP_monic_degree (n + 1) (Nat.succ_pos n)
+    -- X * chebyP(n+1) is monic of degree n+2
+    have hm_xp : (Polynomial.X * chebyP (n + 1)).Monic :=
+      (Polynomial.monic_X).mul hm_prev
+    have hd_xp : (Polynomial.X * chebyP (n + 1)).natDegree = n + 2 := by
+      rw [Polynomial.Monic.natDegree_mul Polynomial.monic_X hm_prev]
+      rw [Polynomial.natDegree_X, hd_prev]
+    -- natDegree of chebyP n < n + 2
+    have hd_low : (chebyP n).natDegree < n + 2 := by
+      rcases n with _ | m
+      · simp [chebyP, Polynomial.natDegree_C]; omega
+      · exact (chebyP_monic_degree (m + 1) (Nat.succ_pos m)).2 ▸ (by omega)
+    have hlt : (chebyP n).natDegree < (Polynomial.X * chebyP (n + 1)).natDegree := by
+      rw [hd_xp]; exact hd_low
+    -- chebyP(n+2) = X * chebyP(n+1) - chebyP n is monic of degree n+2
+    simp only [chebyP]
+    -- Key: writing sub as add_neg to use natDegree_add_eq_left_of_natDegree_lt
+    have hlt_neg : (-chebyP n).natDegree < (Polynomial.X * chebyP (n + 1)).natDegree := by
+      rw [Polynomial.natDegree_neg]; exact hlt
+    constructor
+    · -- Monic: leadingCoeff(p - q) = leadingCoeff(p) when natDegree q < natDegree p
+      show (Polynomial.X * chebyP (n + 1) - chebyP n).leadingCoeff = 1
+      rw [sub_eq_add_neg, Polynomial.leadingCoeff,
+          Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg,
+          Polynomial.coeff_add, Polynomial.coeff_neg,
+          Polynomial.coeff_eq_zero_of_natDegree_lt hlt, neg_zero, add_zero]
+      exact hm_xp
+    · -- natDegree(p - q) = natDegree(p)
+      rw [sub_eq_add_neg, Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg, hd_xp]
+termination_by n => n
+
+/-- Niven's theorem proved: if cos α is rational and not in {0, ±1/2, ±1},
+    then no positive integer q satisfies qα = 2πn.
+    Proof: Chebyshev recurrence + rational root theorem (Mathlib). -/
+theorem niven_theorem : NivenHypothesis := by
+  intro α ⟨r, hr⟩ hout
+  -- Unfold NoPeriodicModes: show ∀ q > 0, ∀ n : ℤ, q * α ≠ 2π * n
+  intro q hq n hqn
+  -- Step 1: cos(qα) = cos(2πn) = 1
+  have hcos_q : Real.cos (↑q * α) = 1 := by
+    rw [hqn, mul_comm 2 (Real.pi), ← mul_assoc]
+    exact Real.cos_int_mul_two_pi n
+  -- Step 2: P_q(2cos α) = 2cos(qα) = 2
+  have heval : Polynomial.aeval (2 * Real.cos α) (chebyP q) = 2 := by
+    rw [chebyP_eval q α, hcos_q]; ring
+  -- Step 3: 2r is a root of the monic polynomial (chebyP q - C 2) over ℤ
+  have hu : (2 * Real.cos α) = ((2 * r : ℚ) : ℝ) := by
+    rw [hr]; push_cast; ring
+  -- Step 4: Evaluate over ℚ via scalar tower compatibility
+  have heval_q : Polynomial.aeval (2 * r : ℚ) (chebyP q) = (2 : ℚ) := by
+    have : (algebraMap ℚ ℝ) (Polynomial.aeval (2 * r : ℚ) (chebyP q)) =
+           Polynomial.aeval ((algebraMap ℚ ℝ) (2 * r)) (chebyP q) :=
+      (Polynomial.aeval_algebraMap_apply ℝ (2 * r) (chebyP q)).symm
+    rw [show (algebraMap ℚ ℝ) (2 * r) = 2 * Real.cos α from hu.symm] at this
+    rw [heval] at this
+    exact_mod_cast this
+  -- Step 5: 2r is a root of chebyP q - C 2
+  have hroot : Polynomial.aeval (2 * r : ℚ) (chebyP q - Polynomial.C 2) = 0 := by
+    simp [map_sub, Polynomial.aeval_C, heval_q]
+  -- Step 6: chebyP q - C 2 is monic (q ≥ 1 by hq)
+  have hm := (chebyP_monic_degree q hq).1
+  have hd := (chebyP_monic_degree q hq).2
+  have hmonic : (chebyP q - Polynomial.C (2 : ℤ)).Monic := by
+    have hlt_c : (Polynomial.C (2 : ℤ)).natDegree < (chebyP q).natDegree := by
+      rw [Polynomial.natDegree_C, hd]; exact hq
+    show (chebyP q - Polynomial.C (2 : ℤ)).leadingCoeff = 1
+    rw [sub_eq_add_neg, Polynomial.leadingCoeff,
+        Polynomial.natDegree_add_eq_left_of_natDegree_lt
+          (by rw [Polynomial.natDegree_neg]; exact hlt_c),
+        Polynomial.coeff_add, Polynomial.coeff_neg,
+        Polynomial.coeff_eq_zero_of_natDegree_lt hlt_c, neg_zero, add_zero]
+    exact hm
+  -- Step 7: By rational root theorem (Mathlib), 2r ∈ ℤ
+  have ⟨k, hk⟩ := exists_integer_of_is_root_of_monic hmonic hroot
+  -- Step 8: |k| ≤ 2 since |2cos α| ≤ 2
+  have hcos_bound : |Real.cos α| ≤ 1 := Real.abs_cos_le_one α
+  have hk_eq : (k : ℝ) = 2 * Real.cos α := by
+    have : (algebraMap ℤ ℚ) k = 2 * r := hk
+    have : (k : ℝ) = ((2 * r : ℚ) : ℝ) := by exact_mod_cast this
+    rw [this, ← hu]
+  have hk_bound : |k| ≤ 2 := by
+    have : |(k : ℝ)| ≤ 2 := by
+      rw [hk_eq]; rw [abs_mul]; simp
+      calc |2| * |Real.cos α| = 2 * |Real.cos α| := by norm_num
+      _ ≤ 2 * 1 := by linarith
+      _ = 2 := by ring
+    exact_mod_cast this
+  -- Step 9: k ∈ {-2, -1, 0, 1, 2} → cos α ∈ {-1, -1/2, 0, 1/2, 1}
+  have hcos_val : Real.cos α ∈ ({0, 1/2, -1/2, 1, -1} : Set ℝ) := by
+    have : k ∈ ({-2, -1, 0, 1, 2} : Set ℤ) := by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      omega
+    -- cos α = k / 2
+    have hca : Real.cos α = (k : ℝ) / 2 := by linarith [hk_eq]
+    rcases this with rfl | rfl | rfl | rfl | rfl <;>
+    simp [hca, Set.mem_insert_iff, Set.mem_singleton_iff] <;> ring_nf <;> simp
+  -- Step 10: Contradiction
+  exact hout hcos_val
+
+/-- Niven's theorem applied: rational cosine outside {0, ±1/2, ±1} → no periodic modes. -/
+theorem niven_gives_no_periodic (α : ℝ)
     (hrat : ∃ r : ℚ, Real.cos α = (r : ℝ))
     (hout : Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ)) :
     NoPeriodicModes α :=
-  hN α hrat hout
+  niven_theorem α hrat hout
 
 /-- The compact averaging chain: Niven + rational cosine + not-in-Niven-set
     → no periodic modes → h_no_inv holds → T_x = 0 (Peter-Weyl) → eigMod = 0 < 1.
-
-    The hypothesis `eigMod_from_averaging` captures the Peter-Weyl step:
-    when no Fourier mode is invariant, the Haar averaging operator T = 0,
-    giving eigMod = 0. -/
+    NivenHypothesis is now PROVED (niven_theorem), not a parameter. -/
 theorem haar_contraction_at_irrational_point
-    (hN : NivenHypothesis)
     (α : ℝ) (hrat : ∃ r : ℚ, Real.cos α = (r : ℝ))
     (hout : Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ))
     (eigMod_val : ℝ)
     (eigMod_from_averaging : NoPeriodicModes α → eigMod_val = 0) :
     eigMod_val < 1 := by
-  have hno := niven_gives_no_periodic hN α hrat hout
+  have hno := niven_gives_no_periodic α hrat hout
   rw [eigMod_from_averaging hno]
   exact zero_lt_one
 
@@ -1116,6 +1241,9 @@ theorem haar_contraction_at_irrational_point
 #print axioms StandardTM_compact_discharge
 #print axioms no_periodic_of_irrational_holonomy
 #print axioms rational_of_periodic
+#print axioms chebyP_eval
+#print axioms chebyP_monic_degree
+#print axioms niven_theorem
 #print axioms niven_gives_no_periodic
 #print axioms haar_contraction_at_irrational_point
 #print axioms absence_does_not_refute
