@@ -1115,9 +1115,7 @@ termination_by n
     then no positive integer q satisfies qα = 2πn.
     Proof: Chebyshev recurrence + rational root theorem (Mathlib). -/
 theorem niven_theorem : NivenHypothesis := by
-  intro α ⟨r, hr⟩ hout
-  -- Unfold NoPeriodicModes: show ∀ q > 0, ∀ n : ℤ, q * α ≠ 2π * n
-  intro q hq n hqn
+  intro α ⟨r, hr⟩ hout q hq n hqn
   -- Step 1: cos(qα) = cos(2πn) = 1
   have hcos_q : Real.cos (↑q * α) = 1 := by
     rw [hqn]
@@ -1128,7 +1126,7 @@ theorem niven_theorem : NivenHypothesis := by
     rw [chebyP_eval q α, hcos_q]; ring
   -- Step 3: 2r is a root of the monic polynomial (chebyP q - C 2) over ℤ
   have hu : (2 * Real.cos α) = ((2 * r : ℚ) : ℝ) := by
-    rw [hr]; push_cast; ring
+    rw [hr]; ring
   -- Step 4: Evaluate over ℚ via scalar tower compatibility
   have heval_q : Polynomial.aeval (2 * r : ℚ) (chebyP q) = (2 : ℚ) := by
     have hcompat : (algebraMap ℚ ℝ) (Polynomial.aeval (2 * r : ℚ) (chebyP q)) =
