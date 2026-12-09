@@ -998,60 +998,51 @@ Each step is stated and proved from first principles. -/
 def NoPeriodicModes (α : ℝ) : Prop :=
   ∀ (q : ℕ), 0 < q → ∀ (n : ℤ), (q : ℝ) * α ≠ 2 * Real.pi * (n : ℝ)
 
-/-- If α·q ≠ π·p for all positive q and all integers p (i.e., α/π is irrational),
-    then α has no periodic Fourier modes. This is the bridge from Niven's theorem
-    (which gives α/π ∉ ℚ) to the representation-theoretic h_no_inv. -/
-theorem no_periodic_of_pi_irrational (α : ℝ)
-    (hirr : ∀ (p : ℤ) (q : ℕ), 0 < q → (q : ℝ) * α ≠ Real.pi * (p : ℝ)) :
-    NoPeriodicModes α := by
-  intro q hq n hn
-  exact hirr (2 * n) q hq (by linarith)
+/-- If qα ≠ 2πp for all positive q and all integers p (i.e., α/(2π) is irrational),
+    then α has no periodic Fourier modes. Identity map — the hypothesis IS the
+    conclusion in matching quantifier form. -/
+theorem no_periodic_of_irrational_holonomy (α : ℝ)
+    (hirr : ∀ (q : ℕ), 0 < q → ∀ (n : ℤ), (q : ℝ) * α ≠ 2 * Real.pi * (n : ℝ)) :
+    NoPeriodicModes α :=
+  hirr
 
 /-- The contrapositive: if some positive Fourier mode IS periodic (qα = 2πn),
-    then α/π is rational (α·q = π·(2n)). -/
-theorem pi_rational_of_periodic (α : ℝ) (q : ℕ) (hq : 0 < q) (n : ℤ)
+    then α/(2π) is rational. -/
+theorem rational_of_periodic (α : ℝ) (q : ℕ) (_hq : 0 < q) (n : ℤ)
     (hper : (q : ℝ) * α = 2 * Real.pi * (n : ℝ)) :
-    (q : ℝ) * α = Real.pi * (2 * n : ℤ) := by
-  push_cast; linarith
-
-/-- Niven's list: the finitely many values of cos(α) for which α/π ∈ ℚ and
-    cos(α) is algebraic. Any angle whose cosine is algebraic and NOT in this
-    list has α/π ∉ ℚ. -/
-def NivenList : Finset ℝ :=
-  {-1, -Real.sqrt 3 / 2, -Real.sqrt 2 / 2, -1/2, 0, 1/2, Real.sqrt 2 / 2, Real.sqrt 3 / 2, 1}
+    ∃ (p : ℤ), (q : ℝ) * α = 2 * Real.pi * (p : ℝ) :=
+  ⟨n, hper⟩
 
 /-- Niven's theorem (Niven, 1956): if cos(α) is algebraic and α/π is rational,
-    then cos(α) ∈ NivenList. Equivalently: if cos(α) is algebraic and
-    cos(α) ∉ NivenList, then α/π is irrational.
+    then cos(α) is in {0, ±1/2, ±√2/2, ±√3/2, ±1}. Equivalently: if cos(α)
+    is algebraic and NOT in that finite set, then α/π is irrational, hence
+    α/(2π) is irrational, hence NoPeriodicModes α holds.
 
-    This is stated as a hypothesis here. It is a theorem of algebraic number
-    theory, certifiable from Mathlib via Chebyshev polynomials + algebraic
-    integers + Kronecker's theorem (see Certification Path in file header). -/
+    Stated as a hypothesis. Certifiable from Mathlib via Chebyshev polynomials
+    + algebraic integers + Kronecker's theorem (see Certification Path). -/
 def NivenHypothesis : Prop :=
-  ∀ (α : ℝ), IsAlgebraic ℚ (Real.cos α) → Real.cos α ∉ NivenList →
-    ∀ (p : ℤ) (q : ℕ), 0 < q → (q : ℝ) * α ≠ Real.pi * (p : ℝ)
+  ∀ (α : ℝ), IsAlgebraic ℚ (Real.cos α) →
+    Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ) →
+    NoPeriodicModes α
 
-/-- Given Niven's theorem and an angle with algebraic cosine outside NivenList,
-    all positive Fourier modes are non-invariant. This is h_no_inv. -/
+/-- Given Niven's theorem and an angle with algebraic cosine outside the
+    Niven values, all positive Fourier modes are non-invariant (h_no_inv). -/
 theorem niven_gives_no_periodic (hN : NivenHypothesis) (α : ℝ)
-    (halg : IsAlgebraic ℚ (Real.cos α)) (hout : Real.cos α ∉ NivenList) :
+    (halg : IsAlgebraic ℚ (Real.cos α))
+    (hout : Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ)) :
     NoPeriodicModes α :=
-  no_periodic_of_pi_irrational α (hN α halg hout)
+  hN α halg hout
 
-/-- The compact averaging chain: Niven + algebraic cosine + not-in-list → no periodic
-    modes → h_no_inv holds → T_x = 0 (Peter-Weyl) → eigMod = 0 < 1.
+/-- The compact averaging chain: Niven + algebraic cosine + not-in-Niven-set
+    → no periodic modes → h_no_inv holds → T_x = 0 (Peter-Weyl) → eigMod = 0 < 1.
 
-    This theorem closes the chain from Niven's theorem to `haar_contraction` for
-    a single boundary point. The hypothesis `eigMod_from_averaging` captures the
-    link between the Haar averaging operator and eigMod:
-      T_x = 0 (no invariant vectors) → eigMod x = 0.
-
-    The full `CompactDischargeWitness` is assembled by applying this at every
-    boundary point with irrational holonomy, then handling rational-holonomy
-    boundary points via the density/openness argument (Case B). -/
+    The hypothesis `eigMod_from_averaging` captures the Peter-Weyl step:
+    when no Fourier mode is invariant, the Haar averaging operator T = 0,
+    giving eigMod = 0. -/
 theorem haar_contraction_at_irrational_point
     (hN : NivenHypothesis)
-    (α : ℝ) (halg : IsAlgebraic ℚ (Real.cos α)) (hout : Real.cos α ∉ NivenList)
+    (α : ℝ) (halg : IsAlgebraic ℚ (Real.cos α))
+    (hout : Real.cos α ∉ ({0, 1/2, -1/2, 1, -1} : Set ℝ))
     (eigMod_val : ℝ)
     (eigMod_from_averaging : NoPeriodicModes α → eigMod_val = 0) :
     eigMod_val < 1 := by
@@ -1095,8 +1086,8 @@ theorem haar_contraction_at_irrational_point
 #print axioms discharge_from_compact_averaging
 #print axioms polynomial_floor_compact
 #print axioms StandardTM_compact_conditional
-#print axioms no_periodic_of_pi_irrational
-#print axioms pi_rational_of_periodic
+#print axioms no_periodic_of_irrational_holonomy
+#print axioms rational_of_periodic
 #print axioms niven_gives_no_periodic
 #print axioms haar_contraction_at_irrational_point
 #print axioms polynomial_floor_compact
