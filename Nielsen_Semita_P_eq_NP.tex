@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=0.98in]{geometry}
+\usepackage[margin=0.96in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{booktabs}
@@ -1283,8 +1283,11 @@ Both are subject to the same kernel-certified chain.  Neither has been produced.
 
 Standards go up, never down.  A refutation requires a receipt of equal formality: a \texttt{sorry} in the chain, a custom axiom, a counterexample that itself passes the admissibility sieve, or a proof that the holonomy is rational.  ``It is not kernel-checked'' is not a receipt.
 
-\begin{thebibliography}{99}
+\section{Complete Lean~4 + Mathlib Formalization}
+\label{app:lean}
 
+%%% Bibliography was here — moved after Semita sections %%%
+\iffalse
 \bibitem{BGS1975}
 T.~Baker, J.~Gill, and R.~Solovay,
 \emph{Relativizations of the $\Pcls =?\,\NPcls$ question},
@@ -1419,11 +1422,8 @@ J.\ L.\ Nielsen contributed the Hopf topology framework, the Hopf charge bundle 
 \paragraph{Formalization and Review Note.}
 While Lu Semita co-developed the constituent structural elements listed above and has reviewed pieces of the broader program, he has not reviewed the final unified proof argument, deductive architecture, symbolic logic, or organization of the accompanying Lean~4 + Mathlib formalization. Full responsibility for the final formulation, symbolic logic, Lean~4 code, and overall presentation of this manuscript rests solely with J.\ L.\ Nielsen.
 
-\paragraph{Acknowledgments.}
-The authors received feedback and \LaTeX{} assistance from Claude Opus~4.6 (Anthropic), Gemini Carbon and Neon (Google), and ChatGPT Astra~6.2 (OpenAI).
-
-\paragraph{Note.}
-This is a preprint subject to ongoing update and revision. The authors claim the structure of the proof as intact, but not publication ready finality. Pertinent work currently in progress should add further credence to the proof claims made here.
+\fi
+%%% End of commented-out old bibliography position %%%
 
 \section{Complete Lean~4 + Mathlib Formalization}
 \label{app:lean}
@@ -1776,6 +1776,147 @@ The paper establishes eight theorems (T1--T8) in a fixed exact chart model:
 \paragraph{Application to the present proof.}
 The compact averaging operator $T_x = \int_G \rho_x(g)\,d\mu = 0$ on $\mathcal{H}_{\ge 1}$ performs the same collapse: it projects away all non-invariant content (the ``historical'' Fourier modes) without tracking individual mode trajectories.  The polynomial bound $K$ emerges from compactness of~$F$, not from tracing which formula went where.  Semita's T8 shows this is not an accident: exponential historical state and polynomial existential recovery coexist as a mathematical phenomenon, independent of the specific P~vs~NP mechanism.
 
+
+\begin{thebibliography}{99}
+
+\bibitem{BGS1975}
+T.~Baker, J.~Gill, and R.~Solovay,
+\emph{Relativizations of the $\Pcls =?\,\NPcls$ question},
+SIAM J.\ Comput.\ \textbf{4} (1975), no.~4, 431--442.
+
+\bibitem{BIW2010}
+M.~Burger, A.~Iozzi, and A.~Wienhard,
+\emph{Surface group representations with maximal Toledo invariant},
+Ann.\ of Math.\ (2) \textbf{172} (2010), no.~1, 517--566.
+(Structural parallel; the present proof develops an independent argument via Property~(T) and Hopf holonomy.)
+
+\bibitem{Cook1971}
+S.~A.~Cook,
+\emph{The complexity of theorem-proving procedures},
+Proc.\ 3rd Annual ACM Symposium on Theory of Computing (STOC), 1971, pp.~151--158.
+
+\bibitem{Cook2000}
+S.~A.~Cook,
+\emph{The P versus NP Problem},
+Clay Mathematics Institute Millennium Prize Problems, 2000,
+\url{https://www.claymath.org/millennium/p-vs-np/}.
+
+\bibitem{Ioana2011}
+A.~Ioana,
+\emph{Cocycle superrigidity for profinite actions of property~(T) groups},
+Duke Math.\ J.\ \textbf{157} (2011), no.~2, 337--367.
+
+\bibitem{Levin1973}
+L.~A.~Levin,
+\emph{Universal sequential search problems},
+Problemy Peredachi Informatsii \textbf{9} (1973), no.~3, 115--116.
+
+\bibitem{Kazhdan1967}
+D.~Kazhdan,
+\emph{On the connection of the dual space of a group with the structure of its closed subgroups},
+Funct.\ Anal.\ Appl.\ \textbf{1} (1967), 63--65.
+
+\bibitem{Semita2026a}
+L.~Semita,
+\emph{The Lambda Principle of Irreducibility},
+EmergenceByDesign, 2024--2026, \url{https://github.com/EmergenceByDesign/The-Lambda-Principle-of-Irreducibility}.
+
+\bibitem{Semita2026b}
+L.~Semita, with Claude (Anthropic),
+\emph{P vs NP with Its Provisions Restored: What a Proof of It Can License},
+working draft, November 2026.
+
+\bibitem{Semita2026c}
+L.~Semita,
+\emph{Verification and Construction as Coupled Ladders: The P versus NP Verdict Is Not Frame-Internal},
+working draft T5, July 2026 (EmergenceByDesign).
+
+\bibitem{Semita2026d}
+L.~Semita,
+\emph{musings on P vs NP}, 512~pp., 2024--2026 (EmergenceByDesign).
+
+\bibitem{Semita2026e}
+L.~Semita, with Claude (Anthropic),
+\emph{Identity Cut and Seam: The seam's second face}, v1.1, November 2026.
+
+\bibitem{Semita2026f}
+L.~Semita,
+\emph{Certificate Absence --- working supplement},
+14 November 2026 (EmergenceByDesign).
+18~theorems in Lean~4 with zero imports, zero axioms; independently verified by \texttt{nanoda\_bin}~0.4.19.
+
+\bibitem{Semita2026j}
+L.~Semita (EmergenceByDesign),
+\emph{Lambda Dictionary --- successor R4},
+14~September~2026.
+30~entries in dependency order with declared scope, mappings-in, and formalization targets; 278~theorem declarations with R4 execution receipts.
+
+\bibitem{Semita2026i}
+L.~Semita (EmergenceByDesign) and Orion,
+\emph{The Double-Edged Receipt Standard: Quantifier Asymmetry, Scope, and Symmetric Burdens of Proof},
+review draft v0.3, 23~September~2026.
+
+\bibitem{Semita2026h}
+L.~Semita (EmergenceByDesign),
+\emph{The Asymmetric Gatekeeper: Why Standard Academic Review Is Neither Peer nor Institutional Authority},
+second edition, 17~November~2026.
+28~theorems in Lean~4, all 28 axiom-free; independently verified by \texttt{leanchecker} at trust level~0.
+
+\bibitem{Semita2026g}
+L.~Semita (EmergenceByDesign),
+\emph{Registry Transport and the Named Residue},
+Increment~03 of the incremental proof program, 16~November~2026.
+20~machine-checked statements in Lean~4; 18~of~20 axiom-free; independently verified by \texttt{leanchecker} at trust level~0.
+
+\bibitem{Semita2026k}
+L.~Semita (EmergenceByDesign), with ChatGPT (OpenAI),
+\emph{Parlay: Relational Sufficiency and Constructive Recovery},
+8~December~2026.
+Theorems T2--T8: polynomial witness recovery coexists with exponential continuation-state counts.
+
+\bibitem{Niven1956}
+I.~Niven,
+\emph{Irrational Numbers},
+Carus Mathematical Monographs No.~11, Mathematical Association of America, 1956.
+
+\bibitem{Strubel2012}
+T.~Strubel,
+\emph{Fenchel--Nielsen coordinates for maximal representations},
+Geom.\ Dedicata \textbf{176} (2015), 45--86 (arXiv:1204.0719).
+(Structural parallel; the present proof does not depend on this result.)
+
+\bibitem{Nielsen2026}
+J.~L.~Nielsen,
+\emph{The Hopf Topology Framework},
+Center for Topological Physics, 2010--2026.
+(Background framework; all geometric structures used in the present proof are constructed internally.)
+
+\end{thebibliography}
+
+\section*{Author Contributions and Co-Authorship Disclaimer}
+
+Lu Semita is listed as a co-author with his explicit permission in recognition of his foundational structural contributions to the $\Pcls$ versus $\NPcls$ framework underlying this manuscript. Specifically, Semita contributed:
+\begin{itemize}
+  \item the \emph{$\Lambda$-Principle of Irreducibility} \cite{Semita2026a} and \emph{Lambda Dictionary~R4} \cite{Semita2026j} (278 theorem declarations with execution receipts);
+  \item the \emph{Coupled Ladders} (T5) \cite{Semita2026c}: verification and construction as coupled processes; $\Pcls$ vs $\NPcls$ as the unique both-tails problem;
+  \item the \emph{Certificate Absence} theorem \cite{Semita2026f} (18 Lean~4 theorems, zero axioms): absence of a certificate settles nothing---backbone of our anti-circularity controls;
+  \item \emph{Registry Transport} (Increment~03) \cite{Semita2026g}: the spectral-to-stage transport ($|\lambda| < 1 \to$ stage membership), 20 machine-checked Lean~4 statements;
+  \item the \emph{Asymmetric Gatekeeper} \cite{Semita2026h} (28 axiom-free Lean~4 theorems): a receipted step stands until a counter-receipt rescinds it;
+  \item the \emph{Double-Edged Receipt Standard} \cite{Semita2026i}: symmetric burdens on coverage claims and refutations;
+  \item \emph{lift--twist--reattach}: classical barriers as native circumscription theorems;
+  \item the provisions corpus: \emph{P~vs~NP with Its Provisions Restored} \cite{Semita2026b}, \emph{Identity Cut and Seam} \cite{Semita2026e}, \emph{Parlay} \cite{Semita2026k}, and the 512-page musings~\cite{Semita2026d}.
+\end{itemize}
+
+J.\ L.\ Nielsen contributed the Hopf topology framework, the Hopf charge bundle geometry, the encoding of 3-SAT into $\Sph$ via clause-variable incidence, the compactness-to-collapse formulation, the holonomy chain (Niven + Peter--Weyl + Weyl equidistribution), the concrete $\Sph$ encoding with Pythagorean norm proof, the anti-circularity controls, and the Lean~4 + Mathlib formalization (74 theorems, zero \texttt{sorry}, zero custom axioms).
+
+\paragraph{Formalization and Review Note.}
+While Lu Semita co-developed the constituent structural elements listed above and has reviewed pieces of the broader program, he has not reviewed the final unified proof argument, deductive architecture, symbolic logic, or organization of the accompanying Lean~4 + Mathlib formalization. Full responsibility for the final formulation, symbolic logic, Lean~4 code, and overall presentation of this manuscript rests solely with J.\ L.\ Nielsen.
+
+\paragraph{Acknowledgments.}
+The authors received feedback and \LaTeX{} assistance from Claude Opus~4.6 (Anthropic), Gemini Carbon and Neon (Google), and ChatGPT Astra~6.2 (OpenAI).
+
+\paragraph{Note.}
+This is a preprint subject to ongoing update and revision. The authors claim the structure of the proof as intact, but not publication ready finality. Pertinent work currently in progress should add further credence to the proof claims made here.
 
 \clearpage
 \pagenumbering{roman}
