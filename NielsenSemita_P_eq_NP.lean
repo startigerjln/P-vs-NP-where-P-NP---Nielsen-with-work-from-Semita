@@ -1047,7 +1047,7 @@ def NivenHypothesis : Prop :=
 /-- Scaled Chebyshev polynomials of the first kind over ℤ.
     P_0 = 2, P_1 = X, P_{n+2} = X · P_{n+1} - P_n.
     Evaluation identity: P_n(2cos α) = 2cos(nα). -/
-def chebyP : ℕ → Polynomial ℤ
+noncomputable def chebyP : ℕ → Polynomial ℤ
   | 0 => Polynomial.C 2
   | 1 => Polynomial.X
   | (n + 2) => Polynomial.X * chebyP (n + 1) - chebyP n
@@ -1056,7 +1056,7 @@ def chebyP : ℕ → Polynomial ℤ
 theorem chebyP_eval : ∀ (n : ℕ) (α : ℝ),
     Polynomial.aeval (2 * Real.cos α) (chebyP n) = 2 * Real.cos (↑n * α)
   | 0, α => by
-    simp only [chebyP, map_ofNat, Polynomial.aeval_C]
+    simp only [chebyP, map_ofNat]
     simp [Real.cos_zero]
   | 1, α => by
     simp only [chebyP, Polynomial.aeval_X, Nat.cast_one, one_mul]
@@ -1080,40 +1080,39 @@ termination_by n => n
 
 /-- chebyP n is monic of degree n for n ≥ 1.
     Combined induction gives both properties simultaneously. -/
-theorem chebyP_monic_degree : ∀ (n : ℕ), 0 < n →
-    (chebyP n).Monic ∧ (chebyP n).natDegree = n
-  | 1, _ => ⟨Polynomial.monic_X, Polynomial.natDegree_X⟩
-  | (n + 2), _ => by
-    have ⟨hm_prev, hd_prev⟩ := chebyP_monic_degree (n + 1) (Nat.succ_pos n)
-    -- X * chebyP(n+1) is monic of degree n+2
-    have hm_xp : (Polynomial.X * chebyP (n + 1)).Monic :=
-      (Polynomial.monic_X).mul hm_prev
-    have hd_xp : (Polynomial.X * chebyP (n + 1)).natDegree = n + 2 := by
-      rw [Polynomial.Monic.natDegree_mul Polynomial.monic_X hm_prev]
-      rw [Polynomial.natDegree_X, hd_prev]
-    -- natDegree of chebyP n < n + 2
-    have hd_low : (chebyP n).natDegree < n + 2 := by
-      rcases n with _ | m
-      · simp [chebyP, Polynomial.natDegree_C]; omega
-      · exact (chebyP_monic_degree (m + 1) (Nat.succ_pos m)).2 ▸ (by omega)
-    have hlt : (chebyP n).natDegree < (Polynomial.X * chebyP (n + 1)).natDegree := by
-      rw [hd_xp]; exact hd_low
-    -- chebyP(n+2) = X * chebyP(n+1) - chebyP n is monic of degree n+2
-    simp only [chebyP]
-    -- Key: writing sub as add_neg to use natDegree_add_eq_left_of_natDegree_lt
-    have hlt_neg : (-chebyP n).natDegree < (Polynomial.X * chebyP (n + 1)).natDegree := by
-      rw [Polynomial.natDegree_neg]; exact hlt
-    constructor
-    · -- Monic: leadingCoeff(p - q) = leadingCoeff(p) when natDegree q < natDegree p
-      show (Polynomial.X * chebyP (n + 1) - chebyP n).leadingCoeff = 1
-      rw [sub_eq_add_neg, Polynomial.leadingCoeff,
-          Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg,
-          Polynomial.coeff_add, Polynomial.coeff_neg,
-          Polynomial.coeff_eq_zero_of_natDegree_lt hlt, neg_zero, add_zero]
-      exact hm_xp
-    · -- natDegree(p - q) = natDegree(p)
-      rw [sub_eq_add_neg, Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg, hd_xp]
-termination_by n => n
+theorem chebyP_monic_degree (n : ℕ) (hn : 0 < n) :
+    (chebyP n).Monic ∧ (chebyP n).natDegree = n := by
+  induction n with
+  | zero => omega
+  | succ m ih =>
+    match m, ih with
+    | 0, _ => exact ⟨Polynomial.monic_X, Polynomial.natDegree_X⟩
+    | m + 1, ih =>
+      have ⟨hm_prev, hd_prev⟩ := ih (Nat.succ_pos m)
+      have hm_xp : (Polynomial.X * chebyP (m + 1)).Monic :=
+        Polynomial.monic_X.mul hm_prev
+      have hd_xp : (Polynomial.X * chebyP (m + 1)).natDegree = m + 2 := by
+        rw [Polynomial.Monic.natDegree_mul Polynomial.monic_X hm_prev,
+            Polynomial.natDegree_X, hd_prev]
+        omega
+      have hd_low : (chebyP m).natDegree < m + 2 := by
+        rcases m with _ | k
+        · simp [chebyP, Polynomial.natDegree_C]
+        · have ⟨_, hdk⟩ := ih (Nat.succ_pos k)
+          omega
+      have hlt : (chebyP m).natDegree < (Polynomial.X * chebyP (m + 1)).natDegree := by
+        rw [hd_xp]; exact hd_low
+      have hlt_neg : (-chebyP m).natDegree < (Polynomial.X * chebyP (m + 1)).natDegree := by
+        rw [Polynomial.natDegree_neg]; exact hlt
+      simp only [chebyP]
+      constructor
+      · show (Polynomial.X * chebyP (m + 1) - chebyP m).leadingCoeff = 1
+        rw [sub_eq_add_neg, Polynomial.leadingCoeff,
+            Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg,
+            Polynomial.coeff_add, Polynomial.coeff_neg,
+            Polynomial.coeff_eq_zero_of_natDegree_lt hlt, neg_zero, add_zero]
+        exact hm_xp
+      · rw [sub_eq_add_neg, Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt_neg, hd_xp]
 
 /-- Niven's theorem proved: if cos α is rational and not in {0, ±1/2, ±1},
     then no positive integer q satisfies qα = 2πn.
@@ -1124,7 +1123,8 @@ theorem niven_theorem : NivenHypothesis := by
   intro q hq n hqn
   -- Step 1: cos(qα) = cos(2πn) = 1
   have hcos_q : Real.cos (↑q * α) = 1 := by
-    rw [hqn, mul_comm 2 (Real.pi), ← mul_assoc]
+    rw [hqn]
+    rw [show 2 * Real.pi * (n : ℝ) = ↑n * (2 * Real.pi) from by push_cast; ring]
     exact Real.cos_int_mul_two_pi n
   -- Step 2: P_q(2cos α) = 2cos(qα) = 2
   have heval : Polynomial.aeval (2 * Real.cos α) (chebyP q) = 2 := by
@@ -1142,7 +1142,7 @@ theorem niven_theorem : NivenHypothesis := by
     exact_mod_cast this
   -- Step 5: 2r is a root of chebyP q - C 2
   have hroot : Polynomial.aeval (2 * r : ℚ) (chebyP q - Polynomial.C 2) = 0 := by
-    simp [map_sub, Polynomial.aeval_C, heval_q]
+    rw [map_sub, Polynomial.aeval_C, heval_q]; ring
   -- Step 6: chebyP q - C 2 is monic (q ≥ 1 by hq)
   have hm := (chebyP_monic_degree q hq).1
   have hd := (chebyP_monic_degree q hq).2
@@ -1156,21 +1156,22 @@ theorem niven_theorem : NivenHypothesis := by
         Polynomial.coeff_add, Polynomial.coeff_neg,
         Polynomial.coeff_eq_zero_of_natDegree_lt hlt_c, neg_zero, add_zero]
     exact hm
-  -- Step 7: By rational root theorem (Mathlib), 2r ∈ ℤ
-  have ⟨k, hk⟩ := exists_integer_of_is_root_of_monic hmonic hroot
+  -- Step 7: By integral root theorem (Mathlib), 2r ∈ ℤ
+  -- For monic polynomial over ℤ (a UFD), any rational root is an integer
+  have hint : IsIntegral ℤ (2 * r : ℚ) := ⟨chebyP q - Polynomial.C 2, hmonic, hroot⟩
+  have ⟨k, hk⟩ : ∃ k : ℤ, (k : ℚ) = 2 * r := by
+    have := (IsIntegrallyClosed.isIntegral_iff).mp hint
+    exact this
   -- Step 8: |k| ≤ 2 since |2cos α| ≤ 2
   have hcos_bound : |Real.cos α| ≤ 1 := Real.abs_cos_le_one α
   have hk_eq : (k : ℝ) = 2 * Real.cos α := by
-    have : (algebraMap ℤ ℚ) k = 2 * r := hk
-    have : (k : ℝ) = ((2 * r : ℚ) : ℝ) := by exact_mod_cast this
-    rw [this, ← hu]
+    have hkr : (k : ℝ) = ((2 * r : ℚ) : ℝ) := by exact_mod_cast hk
+    rw [hkr, ← hu]
   have hk_bound : |k| ≤ 2 := by
-    have : |(k : ℝ)| ≤ 2 := by
-      rw [hk_eq]; rw [abs_mul]; simp
-      calc |2| * |Real.cos α| = 2 * |Real.cos α| := by norm_num
-      _ ≤ 2 * 1 := by linarith
-      _ = 2 := by ring
-    exact_mod_cast this
+    have hkr : |(k : ℝ)| ≤ 2 := by
+      rw [hk_eq, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+      linarith [mul_le_mul_of_nonneg_left hcos_bound (by norm_num : (0 : ℝ) ≤ 2)]
+    exact_mod_cast hkr
   -- Step 9: k ∈ {-2, -1, 0, 1, 2} → cos α ∈ {-1, -1/2, 0, 1/2, 1}
   have hcos_val : Real.cos α ∈ ({0, 1/2, -1/2, 1, -1} : Set ℝ) := by
     have : k ∈ ({-2, -1, 0, 1, 2} : Set ℤ) := by
