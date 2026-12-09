@@ -4,6 +4,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{tikz}
@@ -1788,5 +1790,147 @@ The paper establishes eight theorems (T1--T8) in a fixed exact chart model:
 \paragraph{Application to the present proof.}
 The compact averaging operator $T_x = \int_G \rho_x(g)\,d\mu = 0$ on $\mathcal{H}_{\ge 1}$ performs the same collapse: it projects away all non-invariant content (the ``historical'' Fourier modes) without tracking individual mode trajectories.  The polynomial bound $K$ emerges from compactness of~$F$, not from tracing which formula went where.  Semita's T8 shows this is not an accident: exponential historical state and polynomial existential recovery coexist as a mathematical phenomenon, independent of the specific P~vs~NP mechanism.
 
+
+\section{Symbolic-Logic Abstract}
+\label{app:symbolic}
+
+\renewcommand{\thesubsection}{\roman{subsection}}
+
+The complete argument expressed in first-order symbolic logic with set theory.
+
+\subsection{Labeled Symbol Key}
+
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{$}l<{$} p{11.5cm}@{}}
+\toprule
+\multicolumn{1}{@{}l}{\textbf{Symbol}} & \textbf{Definition / Interpretation} \\
+\midrule
+\endfirsthead
+\toprule
+\multicolumn{1}{@{}l}{\textbf{Symbol}} & \textbf{Definition / Interpretation} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\multicolumn{2}{@{}l}{\textit{Complexity Theory \& Levin Cover}} \\
+\Pcls,\,\NPcls & Complexity classes of polynomial-time decidable and verifiable languages. \\
+\SAT & Language of satisfiable Boolean 3-CNF formulas (\texttt{SAT3Language}). \\
+X_{\SAT} & Countable index set of satisfiable 3-CNF formulas. \\
+\mathcal{L}=\{U_k\}_{k\in\N} & Levin budget cover on $X_{\SAT}$. \\
+r(\varphi) & Levin time-rank: $r(\varphi) := \min\{k : \varphi \in U_k\}$. \\
+\mathrm{UC}(\mathcal{L}) & Uniform collapse: $\exists K\,\forall\varphi,\, \varphi\in U_K$. \\[3pt]
+
+\multicolumn{2}{@{}l}{\textit{Hopf Fibration \& Encoding}} \\
+\Sph,\, S^2 & Unit 3-sphere and base 2-sphere $S^2\cong\CP^1$. \\
+\pi: \Sph\to S^2 & Hopf fibration with $c_1=1$. \\
+\theta(\varphi) & Fiber phase: $\theta(\varphi) := (\pi/2)\cdot 2^{-r(\varphi)}$. \\
+\iota: X_{\SAT}\to \Sph & Hopf encoding: $\iota(\varphi) := (e^{i\theta(\varphi)}w_1,\, e^{i\theta(\varphi)}w_2)$. \\
+F & Compact closure: $F := \overline{\iota(X_{\SAT})}\subseteq \Sph$. \\
+\partial_{\mathrm{ext}} F & Non-image boundary: $F\setminus\mathrm{range}(\iota)$. \\
+\tilde{U}_k & Lifted open stage on $\Sph$. \\
+\mathrm{NBE} & \texttt{NoBoundaryEscape}: $\forall x\in\partial_{\mathrm{ext}} F\,\exists k,\, x\in\tilde{U}_k$. \\[3pt]
+
+\multicolumn{2}{@{}l}{\textit{Holonomy \& Spectral Contraction}} \\
+G_x & Compact stabilizer $\mathrm{Stab}_{U(2)}(\pi(x))\cong U(1)\times U(1)$. \\
+\mathcal{H}_{\ge 1} & Positive Fourier modes of $L^2(S^1)$. \\
+\alpha(x) & Holonomy angle from clause loops. \\
+\mathcal{N} & Niven set: $\{0, \pm\tfrac{1}{2}, \pm 1\}$. \\
+|\lambda(x)| & Spectral contraction modulus (\texttt{eigMod}). \\
+\end{longtable}
+
+\subsection{Complete Argument}
+
+\noindent\textbf{I. Complexity-Theoretic Premises}
+\begin{align}
+\tag{A1} &\forall\varphi\in X_{\SAT}\,\exists k,\; \varphi\in U_k
+&&\text{[Levin Exhaustiveness]} \\
+\tag{A2} &\forall k,\; U_k \subseteq U_{k+1}
+&&\text{[Nesting]} \\
+\tag{A3} &\mathrm{UC}(\mathcal{L}) \iff \exists K\,\forall\varphi,\; r(\varphi)\le K
+&&\text{[Time-Rank Equivalence]} \\
+\tag{A4} &\mathrm{UC}(\mathcal{L}) \implies \SAT\in\Pcls
+&&\text{[Levin Bridge]} \\
+\tag{A5} &\SAT\in\Pcls \implies \Pcls=\NPcls
+&&\text{[Cook--Levin]}
+\end{align}
+
+\noindent\textbf{II. Hopf-Bundle Encoding \& Compactness}
+\begin{align}
+\tag{A6} &\forall k,\; \mathrm{Open}(\tilde{U}_k) \wedge \tilde{U}_k\subseteq\tilde{U}_{k+1}
+&&\text{[Open Nested Stages]} \\
+\tag{A7} &\forall k\,\forall\varphi,\; (\varphi\in U_k \iff \iota(\varphi)\in\tilde{U}_k)
+&&\text{[Encoding Compatibility]} \\
+\tag{A8} &\mathrm{Comp}(\Sph) \wedge (F\subseteq \Sph \implies \mathrm{Comp}(F))
+&&\text{[Heine--Borel]}
+\end{align}
+
+\noindent\textbf{III. Holonomy, Niven \& Spectral Contraction}
+\begin{align}
+\tag{A9} &\langle\hat{c}_i,\hat{c}_j\rangle = s/3,\; s\in\{0,1,2,3\}
+&&\text{[3-CNF Incidence]} \\
+\tag{A10} &(\alpha/\pi\in\Q \wedge \cos\alpha\in\Q) \implies \cos\alpha\in\mathcal{N};\; \tfrac{1}{3},\tfrac{2}{3}\notin\mathcal{N}
+&&\text{[Niven]} \\
+\tag{A11} &\cos\alpha(x)\in\{\tfrac{1}{3},\tfrac{2}{3}\} \implies \alpha(x)/\pi\notin\Q
+&&\text{[Irrational Holonomy]} \\
+\tag{A12} &\alpha(x)/\pi\notin\Q \implies \mathrm{NoInv}(x)
+&&\text{[Mode Killing]} \\
+\tag{A13} &\mathrm{NoInv}(x) \wedge \mathrm{PropT}(G_x) \implies T_x|_{\mathcal{H}_{\ge 1}} = 0 \implies |\lambda(x)| = 0 < 1
+&&\text{[Peter--Weyl]} \\
+\tag{A14} &|\lambda(x)| < 1-\tfrac{1}{q+1} \implies x\in\tilde{U}_q
+&&\text{[Archimedean Bridge]} \\
+\tag{A15} &\cos\alpha(x)\in\mathcal{N} \implies \exists g_0\in U(2)\,\exists K,\; g_0\cdot x\in\tilde{U}_K
+&&\text{[$U(2)$-Homogeneity]}
+\end{align}
+
+\noindent\textbf{IV. Quantifier Reversal \& $\Pcls=\NPcls$}
+\begin{align}
+\tag{A16} &\text{(A11--A15)} \implies \mathrm{NBE}
+&&\text{[Boundary Discharge]} \\
+\tag{A17} &\text{(A1)+(A7)+(A16)} \implies F\subseteq\textstyle\bigcup_k\tilde{U}_k
+&&\text{[Full Cover]} \\
+\tag{A18} &\text{(A6)+(A8)+(A17)} \implies \exists K,\;\forall\varphi,\;\varphi\in U_K
+&&\text{[Finite Subcover $\to$ $\mathrm{UC}$]} \\
+\tag{A19} &\text{(A4)+(A5)+(A18)} \implies \Pcls=\NPcls
+&&\text{[Resolution]}
+\end{align}
+
+\noindent\textbf{V. Anti-Circularity \& Metatheoretic Closure}
+\begin{align}
+\tag{C1} &\neg\mathrm{UC}(\mathcal{I}) \wedge \neg\exists(E,C,H),\;\mathrm{ABC}(E,C,H,\mathcal{I})
+&&\text{[Control Failure on $\N$]} \\
+\tag{C2} &(\mathrm{EXPTIME}\text{ / }B\text{-oracle}) \implies \neg\text{(A9)} \implies \neg\text{(A11--A13)}
+&&\text{[Barrier Respect]} \\
+\tag{C3} &\neg\mathrm{Cert}(P) \not\implies \neg P
+&&\text{[Certificate Absence]}
+\end{align}
+
+\subsection{Master Deductive Chain}
+
+\[
+\begin{aligned}
+\underbrace{[\forall\varphi\exists k,\,\varphi\in U_k]}_{\text{Levin (A1)}}
+&\;\wedge\;
+\underbrace{[\langle\hat{c}_i,\hat{c}_j\rangle\in\{\tfrac{1}{3},\tfrac{2}{3}\}\not\subset\mathcal{N}]}_{\text{3-SAT + Niven (A9--A10)}}
+\;\vdash\;
+\underbrace{[\alpha(x)/\pi\notin\Q \Rightarrow \mathrm{NoInv}(x)]}_{\text{Holonomy (A11--A12)}} \\[5pt]
+&\;\vdash\;
+\underbrace{[T_x|_{\mathcal{H}_{\ge 1}}=0 \Rightarrow |\lambda|=0<1]}_{\text{Peter--Weyl (A13)}}
+\;\xrightarrow[\text{+$U(2)$ (A15)}]{\text{Arch.\ (A14)}}\;
+\underbrace{\mathrm{NBE}}_{\text{(A16)}}
+\;\xrightarrow{\text{(A1)+(A7)}}\;
+\underbrace{F\subseteq\textstyle\bigcup_k\tilde{U}_k}_{\text{(A17)}} \\[5pt]
+&\;\xrightarrow{\mathrm{Comp}(F)\,\text{(A8)}}\;
+\underbrace{\exists K,\;\forall\varphi,\;\varphi\in U_K}_{\mathrm{UC}\text{ (A18)}}
+\;\xrightarrow{\text{(A4)+(A5)}}\;
+\boxed{\Pcls=\NPcls}.
+\end{aligned}
+\]
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{alice_maze_full.png}
+\caption*{\emph{From the frame just outside, all mazes are instantaneously solvable.} ---JN+LS}
+\end{figure}
 
 \end{document}
