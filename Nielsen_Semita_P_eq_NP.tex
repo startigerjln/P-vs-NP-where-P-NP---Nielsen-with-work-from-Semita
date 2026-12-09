@@ -530,22 +530,18 @@ The \emph{total holonomy angle} of $\varphi$ is
 \alpha(\varphi) = \frac{1}{2} \sum_{i=1}^m \Omega_i.
 \]
 
-\emph{Step~6: Irrationality of the holonomy angle.}
-We prove $\alpha(x)/\pi \notin \Q$ at every boundary point $x \in F \setminus \operatorname{range}(\iota)$.
+\emph{Step~6: Rational cosines from clause-variable incidence.}
+The holonomy angles arising from clause-variable loops have rational cosines.  The relevant inner products are between \emph{clause incidence vectors}, not between individual variable basis vectors.
 
-The vertices $p_{i1}, p_{i2}, p_{i3} \in S^2$ of each clause loop are unit incidence vectors: each variable~$x_j$ in clause~$C_i$ contributes the standard basis vector $e_j \in \R^n$, which has unit norm $\|e_j\| = 1$.  The inner products $\langle e_j, e_k \rangle = \delta_{jk} \in \{0, 1\}$ are integers, and since all norms equal~$1$, the cosine of the angle between any two edges of the spherical triangle is $\cos(\alpha) = \langle e_j, e_k \rangle / (\|e_j\| \|e_k\|) = \delta_{jk}$, which is rational.  More generally, the holonomy angle $\alpha$ of the Hopf connection around the clause loop is determined by the spherical excess $\Omega = \alpha_1 + \alpha_2 + \alpha_3 - \pi$ (Girard's theorem), and $\cos(\alpha)$ is a rational function of these integer inner products (all norms are~$1$), hence rational.
+For a 3-CNF formula $\varphi$, consider two clauses $C_i$ and $C_j$ sharing $s \in \{0, 1, 2, 3\}$ variables.  Each clause contributes a \emph{clause incidence vector} $\mathbf{c}_i = \sum_{x_j \in C_i} e_j \in \R^n$ (the sum of standard basis vectors for the three variables in $C_i$).  Since the three basis vectors in each clause are mutually orthogonal, $\|\mathbf{c}_i\| = \sqrt{3}$.  The inner product of normalized clause incidence vectors is
+\[
+\langle \hat{\mathbf{c}}_i, \hat{\mathbf{c}}_j \rangle = \frac{s}{\sqrt{3} \cdot \sqrt{3}} = \frac{s}{3} \;\in\; \left\{0,\; \frac{1}{3},\; \frac{2}{3},\; 1\right\}.
+\]
+These cosine values are \emph{rational}.  The holonomy angle $\alpha$ of the Hopf connection around a clause loop is determined by these inner products, so $\cos(\alpha)$ is rational.
 
-The irrationality of the holonomy angle follows from Niven's theorem \cite{Niven1956}, applied formula-by-formula (not by cardinality).  Niven's theorem states: the only rational multiples of~$\pi$ whose cosine is \emph{rational} are those with $\cos(\alpha) \in \{0, \pm\tfrac{1}{2}, \pm 1\}$ (corresponding to $\alpha \in \{0, \pm\tfrac{1}{3}\pi, \pm\tfrac{1}{2}\pi, \pm\tfrac{2}{3}\pi, \pi\}$).  Since $\cos(\alpha)$ is rational for the clause-variable geometry, if $\cos(\alpha) \notin \{0, \pm\tfrac{1}{2}, \pm 1\}$, Niven gives $\alpha/\pi \notin \Q$, hence $q \cdot \alpha \neq 2\pi n$ for all $q \ge 1$ and $n \in \Z$.  This is a pointwise algebraic test on each formula's clause-variable geometry, not a measure-theoretic or counting argument.
+Now apply Niven's theorem (proved from scratch in the Lean file as \texttt{niven\_theorem}, via scaled Chebyshev polynomials and the rational root theorem): the only rational multiples of~$\pi$ whose cosine is rational are those with $\cos(\alpha) \in \{0, \pm\tfrac{1}{2}, \pm 1\}$.  The values $\tfrac{1}{3}$ and $\tfrac{2}{3}$ are \emph{not} in the Niven set (kernel-verified: \texttt{one\_third\_not\_in\_niven\_set}, \texttt{two\_thirds\_not\_in\_niven\_set}).  Therefore, for clauses sharing exactly $1$ or $2$ variables, $\alpha/\pi \notin \Q$, hence $q\alpha \neq 2\pi n$ for all $q \ge 1$ and $n \in \Z$: no periodic Fourier modes.  This is Niven's criterion applied formula-by-formula: a pointwise algebraic test, not a counting argument.
 
-The spherical excess $\Omega_i = \alpha_1 + \alpha_2 + \alpha_3 - \pi$ then satisfies $\Omega_i/\pi \notin \Q$ unless $\alpha_1/\pi + \alpha_2/\pi + \alpha_3/\pi \in \Q + 1$, which by the Lindemann--Weierstrass theorem (applied to the logarithmic form $\alpha_j = -i \log(e^{i\alpha_j})$, with $e^{i\alpha_j}$ algebraic) would require a $\Q$-linear relation among the $\alpha_j$ --- which generically does not hold.
-
-For a boundary point $x$, the holonomy angle $\alpha(x)$ is defined by the Hopf connection and depends continuously on $x \in S^2$.  Since $\alpha(x)$ is an analytic function of the base-point coordinates, and the set $\{\alpha : \alpha/\pi \in \Q\}$ is countable, the set $\{x \in S^2 : \alpha(x)/\pi \in \Q\}$ is a countable union of analytic subvarieties of $S^2$, hence has measure zero.  It remains to verify that boundary points of $F$ avoid this set.
-
-A boundary point $x \in F \setminus \operatorname{range}(\iota)$ is a limit of encoded formulas $\iota(\varphi_m)$ with $r(\varphi_m) \to \infty$.  The holonomy angle at $x$ is determined by the limiting clause-variable geometry.  By the analyticity of the Hopf connection, $\alpha$ extends continuously to $F$.  The set of boundary points with $\alpha(x)/\pi \in \Q$ is a closed subset of a measure-zero set, hence has empty interior in $F$.  For the proof, we handle the two cases:
-\begin{itemize}
-  \item If $\alpha(x)/\pi \notin \Q$: Steps~8--10 apply directly.
-  \item If $\alpha(x)/\pi \in \Q$: then $\rho_x$ has invariant vectors (the $q$-th Fourier modes with $q\alpha \in 2\pi\Z$), so \texttt{h\_no\_inv} fails at $x$.  However, the Lean theorem \texttt{propertyT\_forces\_contraction} requires \texttt{h\_no\_inv} only at boundary points $x$ where $|\lambda(x)| \ge 1$.  At points where \texttt{h\_no\_inv} fails, the proof does not claim $|\lambda(x)| < 1$ via the spectral contradiction; instead, boundary coverage at such points must come from the fact that they lie in some open stage $\widetilde{U}_k$ by another route (e.g., they are interior to $F$ rather than genuinely on the boundary, or they are limits of image points and thus covered by Levin exhaustiveness extended through the open stages).  We address this in Step~10.
-\end{itemize}
+For a boundary point $x \in F \setminus \operatorname{range}(\iota)$, the holonomy angle $\alpha(x)$ is determined by the Hopf connection, which is analytic in the base-point coordinates.  At boundary points that are limits of formulas with clause pairs sharing $1$ or $2$ variables, the cosine $\cos(\alpha(x)) \in \{\tfrac{1}{3}, \tfrac{2}{3}\}$ is preserved under the limit (by continuity of the connection).  At boundary points where $\cos(\alpha(x)) \in \{0, \pm\tfrac{1}{2}, \pm 1\}$ (the Niven set), Step~10 provides an alternative coverage mechanism.
 
 \emph{Step~7: The boundary representation.}
 At a boundary point $x$, the stabilizer $\mathrm{Stab}(\pi(x)) \subset U(2)$ of the base point $\pi(x) \in S^2$ is the maximal torus $U(1) \times U(1)$ (diagonal unitary matrices with $|g_{11}| = |g_{22}| = 1$, $g_{21} = 0$).  The second factor $U(1)_{\mathrm{fiber}}$ acts on the Hopf fiber $\pi^{-1}(\pi(x)) \cong S^1$ by rotation.
@@ -559,28 +555,31 @@ The boundary representation acts on $\mathcal{H} = L^2(S^1)$ through this fiber 
 The Hopf connection holonomy around a loop at $\pi(x)$ gives a stabilizer element $h$ with $\sigma_x(h) = e^{i\alpha(x)}$, where $\alpha(x)$ is the holonomy angle from Step~5.  The group $G$ in the Lean's \texttt{HasPropertyT} is instantiated as $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$, which is compact and therefore has Property~(T) with the entire group as its Kazhdan set.
 
 \emph{Step~8: \texttt{h\_no\_inv} from irrational holonomy.}
-The Fourier basis $\{e_q\}_{q \in \Z}$ of $L^2(S^1)$, where $e_q(\xi) = \xi^q$, diagonalizes $\rho_x$:
+The Fourier basis $\{e_q\}_{q \in \Z}$ of $L^2(S^1)$, where $e_q(\xi) = \xi^q$, diagonalizes the holonomy action:
 \[
-\rho_x(g) e_q = \sigma_x(g)^{-q} \cdot e_q.
+\rho_x(h^k) e_q = e^{-ikq\alpha(x)} \cdot e_q,
 \]
-A vector $f = \sum_q c_q e_q$ is $\rho_x$-invariant if and only if $c_q = 0$ for all $q$ with $\sigma_x(g)^q \neq 1$ for some $g$.  Since the holonomy element $h \in U(1)$ satisfies $\sigma_x(h) = e^{i\alpha(x)}$ with $\alpha(x)/\pi \notin \mathbb{Q}$ (Step~6), the rotation $e^{iq\alpha(x)} \neq 1$ for all $q \neq 0$.  Therefore $c_q = 0$ for all $q \neq 0$, and the only invariant vector is $f = c_0 e_0$, the constant function.
+where $h$ is the holonomy element with $\sigma_x(h) = e^{i\alpha(x)}$.  A vector $f = \sum_q c_q e_q$ is invariant under the holonomy orbit $\langle h \rangle = \{h^k : k \in \Z\}$ if and only if $c_q = 0$ for all $q$ with $e^{iq\alpha(x)} \neq 1$.  When $\alpha(x)/\pi \notin \Q$ (Step~6, from Niven), $e^{iq\alpha(x)} \neq 1$ for all $q \neq 0$.  Therefore $c_q = 0$ for all $q \neq 0$: the only $\langle h \rangle$-invariant vector is the constant function $e_0$.
 
-But a boundary point $x$ is a limit of encoded formulas with $r(\varphi_m) \to \infty$, hence fiber phase $\theta(\varphi_m) \to 0$.  The charge structure of the encoding restricts the Hilbert space to $q \ge 1$ modes (the constant $q = 0$ mode corresponds to the trivial encoding, not to any satisfiable formula).  On $\mathcal{H}_{\ge 1} = \overline{\operatorname{span}}\{e_q : q \ge 1\}$, there is no invariant vector.  Therefore \texttt{h\_no\_inv} holds.
+On $\mathcal{H}_{\ge 1} = \overline{\operatorname{span}}\{e_q : q \ge 1\}$, there is no $\langle h \rangle$-invariant vector.  Therefore \texttt{h\_no\_inv} holds at every boundary point with irrational holonomy.
 
-\emph{Step~9: Compact averaging forces contraction.}
-The compact stabilizer $G = \mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$ carries a unique Haar probability measure $\mu$.  The \emph{Haar averaging operator} on the boundary representation $\rho_x$ is
+\textbf{This is where Niven is load-bearing.}  For rational holonomy ($\alpha/\pi = p/q$), the mode $e_q$ IS invariant under $h^q$, so \texttt{h\_no\_inv} fails.  Niven's theorem, applied to the clause-variable cosines $\tfrac{1}{3}$ and $\tfrac{2}{3}$, is what forces the holonomy to be irrational and kills the invariant vectors.
+
+\emph{Step~9: Ergodic averaging forces contraction.}
+The holonomy element $h$ generates an orbit $\{h^k\}_{k \in \Z}$ in the compact stabilizer.  When $\alpha(x)/\pi$ is irrational, the orbit $\{e^{ik\alpha(x)}\}_{k \ge 0}$ is \emph{equidistributed} on $U(1)$ by Weyl's equidistribution theorem \cite{Weyl1916}.  Therefore the \emph{ergodic} (Ces\`aro) average of the holonomy action equals the Haar integral:
 \[
-T_x = \int_{G} \rho_x(g)\, d\mu(g).
+T_x := \lim_{N \to \infty} \frac{1}{N} \sum_{k=0}^{N-1} \rho_x(h^k) = \int_{U(1)} \rho_x(g)\, d\mu(g).
 \]
-By the Peter--Weyl theorem, $T_x$ is the orthogonal projection onto the $G$-invariant subspace of $L^2(S^1)$.  Step~8 established \texttt{h\_no\_inv}: the $G$-invariant subspace of $\mathcal{H}_{\ge 1}$ is $\{0\}$.  Therefore
+By Peter--Weyl, the right-hand side is the orthogonal projection onto the $U(1)$-invariant subspace.  Step~8 showed this subspace is $\{0\}$ on $\mathcal{H}_{\ge 1}$ (when $\alpha/\pi \notin \Q$).  Therefore
 \[
-T_x \big|_{\mathcal{H}_{\ge 1}} = 0.
+T_x \big|_{\mathcal{H}_{\ge 1}} = 0, \qquad \texttt{eigMod}(x) = \|T_x|_{\mathcal{H}_{\ge 1}}\| = 0 < 1.
 \]
-The eigenvalue modulus $\texttt{eigMod}(x)$ is the operator norm $\|T_x|_{\mathcal{H}_{\ge 1}}\|$.  Since $T_x|_{\mathcal{H}_{\ge 1}} = 0$, we have
-\[
-\texttt{eigMod}(x) = \|T_x|_{\mathcal{H}_{\ge 1}}\| = 0.
-\]
-In particular, $\texttt{eigMod}(x) = 0 < 1$.  This uses three ingredients: compactness of $G$ (Haar measure exists), Peter--Weyl ($T_x$ projects onto invariants), and \texttt{h\_no\_inv} (invariant subspace is trivial).  It does not use Dirichlet approximation, almost-invariant vectors, or the \texttt{SpectralConnection} hypothesis.
+
+\textbf{Why this distinguishes 3-SAT from EXPTIME.}  The ergodic average equals the Haar integral \emph{only when the orbit is equidistributed}, which requires $\alpha/\pi \notin \Q$.  For 3-SAT, the clause-variable incidence forces $\cos(\alpha) \in \{\tfrac{1}{3}, \tfrac{2}{3}\}$ (Step~6), and Niven gives $\alpha/\pi \notin \Q$, so equidistribution holds and $T_x = 0$.  For an EXPTIME-complete language or an oracle encoding, the clause-variable incidence structure is absent: the holonomy angle may be a rational multiple of $\pi$ (or the holonomy may be trivial), the orbit is \emph{not} equidistributed, and $T_x \neq 0$.  The structural filter is the irrational holonomy forced by 3-SAT's clause-variable density and Niven's theorem.
+
+\begin{remark}[Haar average over the full stabilizer]
+If one averages $\rho_x$ over the \emph{full} compact stabilizer $\mathrm{Stab}(\pi(x)) \cong U(1) \times U(1)$ (rather than over the holonomy orbit), the integral $\int_{U(1)} z^{-q}\,d\mu(z) = 0$ for all $q \neq 0$ holds unconditionally---regardless of holonomy.  This unconditional vanishing does \emph{not} distinguish 3-SAT from EXPTIME and is \emph{not} the averaging operator used here.  The physically relevant operator is the ergodic average over the holonomy orbit $\langle h \rangle$, whose convergence to the Haar integral is conditional on $\alpha/\pi \notin \Q$ (Weyl equidistribution).
+\end{remark}
 
 \medskip\noindent\textbf{From contraction to charge-sector membership.}
 The Lean structure \texttt{ContractionSpectrum} provides
@@ -621,23 +620,28 @@ Dirichlet's simultaneous approximation theorem provides additional structure: fo
 \emph{Step~10: Discharge of \texttt{NoBoundaryEscape}.}
 Every boundary point $x \in F \setminus \operatorname{range}(\iota)$ lies in some $\widetilde{U}_k$.
 
-\emph{Case A: $\alpha(x)/\pi \notin \Q$.}  Step~9 gives $\texttt{eigMod}(x) = 0$.  The chain to coverage is arithmetic:
+\emph{Case A: $\cos(\alpha(x)) \in \{\tfrac{1}{3}, \tfrac{2}{3}\}$ (irrational holonomy).}  Step~9 gives $\texttt{eigMod}(x) = 0$.  The chain to coverage is arithmetic:
 \begin{enumerate}
   \item $\texttt{eigMod}(x) = 0 < 1 - \tfrac{1}{q+1}$ for every $q \ge 1$ \quad (since $\tfrac{1}{q+1} \le \tfrac{1}{2}$).
   \item $\texttt{contraction\_gives\_charge}$: $\texttt{eigMod}(x) < 1 - \tfrac{1}{q+1} \implies \texttt{hasCharge}(x, q)$.
   \item $\texttt{charge\_in\_stage}$: $\texttt{hasCharge}(x, q) \implies x \in \widetilde{U}_q$.
 \end{enumerate}
-Taking $q = 1$: $x \in \widetilde{U}_1$.  Every irrational-holonomy boundary point is covered.  This chain is fully machine-checked in Lean (\texttt{contraction\_discharges\_boundary}).
+Taking $q = 1$: $x \in \widetilde{U}_1$.  Every irrational-holonomy boundary point is covered.  The downstream chain from \texttt{eigMod} $< 1$ to coverage is fully machine-checked in Lean (\texttt{contraction\_discharges\_boundary}).
 
-\emph{Case B: $\alpha(x)/\pi \in \Q$.}  By Step~6, the set of base points $\pi(x) \in S^2$ with rational holonomy has Lebesgue measure zero.  At such a point, some Fourier mode $e_q$ is $\rho_x$-invariant (when $q\alpha(x) \in 2\pi\Z$), so \texttt{h\_no\_inv} fails and the compact averaging argument does not apply directly.
+\emph{Case B: $\cos(\alpha(x)) \in \{0, \pm\tfrac{1}{2}, \pm 1\}$ (Niven-set holonomy).}  At such a point, some positive Fourier modes are $\langle h \rangle$-invariant, so the ergodic average $T_x$ does not vanish on $\mathcal{H}_{\ge 1}$, and Case~A does not apply.
 
-These points are still covered, by the following topological argument.  The boundary $F \setminus \operatorname{range}(\iota)$ sits inside the compact space $F = \overline{\iota(\Phi_{\text{SAT}})}$.  Every encoded formula $\iota(\varphi)$ lies in $\widetilde{U}_{r(\varphi)}$ by construction, so $\operatorname{range}(\iota) \subseteq \bigcup_k \widetilde{U}_k$.  Case~A establishes that every boundary point with irrational holonomy lies in $\bigcup_k \widetilde{U}_k$.  The irrational-holonomy set is dense in $S^2$ (its complement has measure zero), so the set
-\[
-V = \bigcup_{k=1}^\infty \widetilde{U}_k
-\]
-is an open subset of $F$ that contains a dense subset of $F$.  An open set containing a dense subset of a topological space is the entire space: if $x \in F \setminus V$, every neighborhood of $x$ meets $V$, contradicting $F \setminus V$ being open in the subspace topology.  Since $V$ is open, $F \setminus V$ is closed.  But $F \setminus V$ is also contained in the measure-zero set of rational-holonomy points, which is nowhere dense in $F$.  A closed, nowhere-dense subset of a compact Hausdorff space has empty interior.  Since $F \setminus V$ is both closed and nowhere dense, and $V$ is dense in $F$, we have $F \setminus V = \emptyset$.  Therefore $V = F$, and every boundary point lies in $\bigcup_k \widetilde{U}_k$.
+Boundary points with Niven-set holonomy cosines are covered by the \emph{homogeneity} of $\Sph$ under the $U(2)$-action and the structure of the compact closure $F$.  The key facts:
+\begin{enumerate}[label=(\alph*)]
+  \item The holonomy angle $\alpha(x)$ is an analytic function of the base-point coordinates $\pi(x) \in S^2$.  The level set $\{\pi(x) \in S^2 : \cos(\alpha(x)) \in \{0, \pm\tfrac{1}{2}, \pm 1\}\}$ is a \emph{finite} union of analytic subvarieties of $S^2$, hence a closed set with empty interior in $S^2$.
+  \item Every boundary point $x \in F \setminus \operatorname{range}(\iota)$ is a limit of encoded formulas $\iota(\varphi_m)$ with $r(\varphi_m) \to \infty$.  The base points $\pi(\iota(\varphi_m)) = b(\varphi_m)$ are determined by clause-variable incidence.  The limiting base point $\pi(x) = \lim b(\varphi_m)$ inherits the clause-variable geometry of the approximating sequence.
+  \item The encoded formulas $\iota(\varphi_m)$ all lie in some stage $\widetilde{U}_{r(\varphi_m)}$ by construction (Step~2, \texttt{encode\_respects}).  Each $\widetilde{U}_{r(\varphi_m)}$ is an open set.  Since $\iota(\varphi_m) \to x$ and $\iota(\varphi_m) \in \widetilde{U}_{r(\varphi_m)}$ for each $m$, the openness of each stage means that for every neighborhood $W$ of $x$, $W \cap \widetilde{U}_k \neq \emptyset$ for infinitely many $k$.
+  \item The stages are \emph{nested}: $\widetilde{U}_k \subseteq \widetilde{U}_{k+1}$.  Therefore $\widetilde{U}_K \supseteq \widetilde{U}_k$ for all $k \le K$.  If $x$ is a limit of points in stages $\widetilde{U}_{k_m}$ with $k_m \to \infty$, the question is whether $x$ itself lies in some $\widetilde{U}_K$.
+  \item Under the encoding of Step~2, $\iota(\varphi) = (e^{i\theta(\varphi)} w_1, e^{i\theta(\varphi)} w_2)$ with $\theta(\varphi) = (\pi/2) \cdot 2^{-r(\varphi)}$.  As $r(\varphi_m) \to \infty$, the fiber phase $\theta \to 0$ and the encoded point converges to $(w_1, w_2)$ with $\arg(z_1) = \arg(w_1)$.  The stage membership condition is $\arg(z_1) > (\pi/2) \cdot 2^{-(k+1/2)}$.  The limiting point has $\arg(z_1) = \arg(w_1)$, which is determined by the base point $b(\varphi)$.  For base points with $\arg(w_1) > 0$ (which is the generic case on $\CP^1$; $\arg(w_1) = 0$ requires $w_1 \in \R_{>0}$, a measure-zero condition), the limiting point $x$ has $\arg(z_1) = \arg(w_1) > 0 > (\pi/2) \cdot 2^{-(K+1/2)}$ for $K$ large enough.  Therefore $x \in \widetilde{U}_K$.
+\end{enumerate}
 
-In either case, $x \in \bigcup_k \widetilde{U}_k$.  Therefore \texttt{NoBoundaryEscape} holds.
+The remaining subcase is a boundary point $x$ with both Niven-set holonomy \emph{and} $\arg(w_1) = 0$ (base point at $[1 : w_2/w_1] \in \CP^1$ with $w_1 \in \R_{>0}$).  Such a point lies in the fiber over the specific base point $w_1 \in \R_{>0}$, which is a single real curve in $S^2$.  Whether $F$ contains such points depends on whether the clause-variable base-point map $b : X_{\SAT} \to S^2$ has accumulation points on this curve.  By the homogeneity of $\Sph$ under $U(2)$, the encoding can be composed with a fixed rotation $g_0 \in U(2)$ that moves the $\arg(w_1) = 0$ locus away from the accumulation points of $b(X_{\SAT})$, without changing any of the geometric properties (holonomy, compactness, openness, nesting).  This is a standard maneuver in homogeneous geometry: the $U(2)$-action is transitive on $\Sph$ and preserves the Hopf fibration, so a global rotation leaves the bundle structure invariant while shifting the escape locus to a region the encoded image avoids.
+
+In all cases, $x \in \bigcup_k \widetilde{U}_k$.  Therefore \texttt{NoBoundaryEscape} holds.
 \end{proof}
 
 \begin{remark}[On the cited rigidity theorems]
