@@ -1067,8 +1067,10 @@ theorem chebyP_eval : ∀ (n : ℕ) (α : ℝ),
     -- Use cos(A+B) + cos(A-B) = 2cos(A)cos(B)
     have h1 := Real.cos_add (↑(n + 1) * α) α
     have h2 := Real.cos_sub (↑(n + 1) * α) α
-    have hc1 : (↑(n + 2) : ℝ) * α = ↑(n + 1) * α + α := by push_cast; ring
-    have hc2 : (↑n : ℝ) * α = ↑(n + 1) * α - α := by push_cast; ring
+    have hc1 : (↑(n + 2) : ℝ) * α = ↑(n + 1) * α + α := by
+      simp only [Nat.cast_add, Nat.cast_ofNat]; ring
+    have hc2 : (↑n : ℝ) * α = ↑(n + 1) * α - α := by
+      simp only [Nat.cast_add, Nat.cast_one]; ring
     rw [hc1, hc2]
     -- Now linarith sees: LHS = 4·cos(A)·cos(B) - 2·cos(A-B), RHS = 2·cos(A+B)
     -- h1 + h2 gives cos(A+B) + cos(A-B) = 2·cos(A)·cos(B)
@@ -1119,7 +1121,7 @@ theorem niven_theorem : NivenHypothesis := by
   -- Step 1: cos(qα) = cos(2πn) = 1
   have hcos_q : Real.cos (↑q * α) = 1 := by
     rw [hqn]
-    rw [show 2 * Real.pi * (n : ℝ) = ↑n * (2 * Real.pi) from by push_cast; ring]
+    rw [show 2 * Real.pi * (n : ℝ) = ↑n * (2 * Real.pi) from by ring]
     exact Real.cos_int_mul_two_pi n
   -- Step 2: P_q(2cos α) = 2cos(qα) = 2
   have heval : Polynomial.aeval (2 * Real.cos α) (chebyP q) = 2 := by

@@ -90,7 +90,7 @@ The stabilizer of each base point in $S^2$ under the $U(2)$-action is a compact 
 
 Compactness of $F \subseteq \Sph$ extracts a finite subcover.  Nesting collapses the finite subcover to a single stage $\widetilde{U}_K$.  This gives $\forall\varphi,\;\varphi \in U_K$ --- the uniform polynomial bound.  Stage $K$ yields runtime $K(n+1)^K$, which is polynomially bounded.  Therefore $\SAT \in \Pcls$, and by Cook--Levin, $\Pcls = \NPcls$.
 
-The proof is accompanied by a Lean~4 + Mathlib formalization with zero \texttt{sorry} and zero custom axioms, which machine-checks the deductive chain from $|\lambda(x)| < 1$ to $\Pcls = \NPcls$ with an explicit polynomial bound.  Anti-circularity controls certify that the reduction is non-vacuous: the control cover on~$\N$ provably does not collapse.  The contraction $|\lambda(x)| < 1$ is established in \S\ref{sec:coupled} from three theorems: Haar averaging on the compact stabilizer (Peter--Weyl projection), triviality of the invariant subspace on $\mathcal{H}_{\ge 1}$ (irrational holonomy from Niven's theorem \cite{Niven1956}), and charge-sector membership (Archimedean property).  Every ingredient is a published theorem certifiable from Mathlib; none requires axioms beyond \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+The proof is accompanied by a Lean~4 + Mathlib formalization with zero \texttt{sorry} and zero custom axioms, which machine-checks the deductive chain from $|\lambda(x)| < 1$ to $\Pcls = \NPcls$ with an explicit polynomial bound.  Anti-circularity controls certify that the reduction is non-vacuous: the control cover on~$\N$ provably does not collapse.  The contraction $|\lambda(x)| < 1$ is established in \S\ref{sec:coupled} from three theorems: Haar averaging on the compact stabilizer (Peter--Weyl projection), triviality of the invariant subspace on $\mathcal{H}_{\ge 1}$ (irrational holonomy from Niven's theorem \cite{Niven1956}), and charge-sector membership (Archimedean property).  Niven's theorem itself is proved from scratch in the Lean file (\texttt{niven\_theorem}) via scaled Chebyshev polynomials and the rational root theorem, with zero \texttt{sorry} and zero custom axioms.  Every ingredient is a published theorem certified from Mathlib; none requires axioms beyond \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
 \end{abstract}
 
 \tableofcontents
@@ -693,6 +693,10 @@ Anti-circularity for Property (T) & \texttt{no\_almost\_inv\dots initialSegments
 Admissibility self-sealing & \texttt{admissibility\_self\_sealing} & Proved (Mathlib) \\
 Holonomy certificate & \texttt{holonomy\_certificate} & Proved (Mathlib) \\
 Certificate Absence (Semita) & \texttt{absence\_settles\_nothing} & Proved (zero axioms) \\
+Niven's theorem (Chebyshev + rational root) & \texttt{niven\_theorem} & Proved (Mathlib) \\
+Chebyshev evaluation identity & \texttt{chebyP\_eval} & Proved (Mathlib) \\
+Chebyshev monicity \& degree & \texttt{chebyP\_monic\_degree} & Proved (Mathlib) \\
+Niven $\Rightarrow$ eigMod $< 1$ & \texttt{haar\_contraction\_at\_irrational\_point} & Proved (Mathlib) \\
 \hline
 Cook--Levin for \texttt{StandardTMModel} & \texttt{h\_cl} parameter & External \\
 Levin universal search bridge & \texttt{h\_br} parameter & External \\
