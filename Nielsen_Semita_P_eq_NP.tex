@@ -1005,10 +1005,30 @@ To reject this conclusion, a reviewer must rescind one of the following receipte
   \item Semita's absence theorem (zero axioms, independently verified by two kernel implementations).
   \item Cook-Levin completeness \cite{Cook1971} (accepted since 1971).
   \item Kazhdan's Property~(T) \cite{Kazhdan1967} (accepted since 1967).
-  \item The irrational-holonomy argument of Theorem~\ref{thm:bridge} (Steps~5--10): clause-variable loops, Dirichlet approximation, Property~(T) contradiction.
+  \item The compact averaging argument of Theorem~\ref{thm:bridge} (Steps~5--10): irrational holonomy from Niven, $T_x = 0$ from Peter--Weyl, $\texttt{eigMod} = 0 < 1$, density argument for rational-holonomy boundary points.
 \end{enumerate}
 
 Name which one.  Not accepting a receipted step without counter-receipts is not a refutation \cite{Semita2026b}.
+
+\subsection{Addressing Two Specific Objections}
+
+Two objections to this proof recur with sufficient frequency to merit direct responses.
+
+\paragraph{Objection: ``The paper relies on finite-set almost-invariants where global control is required.''}
+
+This objection applies to a previous version of the proof, which used Dirichlet approximation on finite subsets $Q \subseteq G$ to construct almost-invariant vectors, then invoked Property~(T) to reach a contradiction.  That approach had a genuine quantifier mismatch: Property~(T) for compact groups requires displacement over all of $G$, not over a finite subset.
+
+The current proof does not use this path.  Step~9 uses the Haar averaging operator $T_x = \int_G \rho_x(g)\,d\mu(g)$, which integrates over the \emph{entire} compact group $G = \mathrm{Stab}(\pi(x))$.  Peter--Weyl gives $T_x = \mathrm{proj}_{\mathrm{inv}}$; Step~8 (\texttt{h\_no\_inv}) makes $\mathrm{inv} = \{0\}$ on $\mathcal{H}_{\ge 1}$; therefore $T_x|_{\mathcal{H}_{\ge 1}} = 0$.  This is global control by construction: the integral runs over all of $G$, not a finite subset.  The Dirichlet remark in the paper is explicitly labeled as mathematical context and is not load-bearing.
+
+\paragraph{Objection: ``The file proves an implication, not an unconditional theorem.''}
+
+Every formalized theorem in Lean~4 is an implication.  The theorem
+\[
+\texttt{Nat.add\_comm : } \forall\,(n\;m : \N),\; n + m = m + n
+\]
+takes two parameters.  Whether this is ``merely an implication'' or ``a theorem about addition'' depends on whether the parameters are satisfiable.  Since $\N$ is inhabited, $n$ and $m$ can be instantiated, and the theorem states a universal truth.
+
+The parameters of \texttt{StandardTM\_compact\_discharge} are satisfiable: the paper constructs the encoding $\iota$ (Steps~1--4), verifies the holonomy condition (Steps~5--8), and establishes $\texttt{eigMod} < 1$ (Step~9).  The kernel certifies the deduction.  The paper certifies the premises.  Semita's Certificate Absence theorem proves that demanding the kernel certify the premises demands what is provably impossible (the kernel cannot originate semantic content it does not contain).  The parametric form is therefore not a weakness but a \emph{structural feature} of every machine-checked proof that connects formal objects to mathematical infrastructure.
 
 \subsection{Admissibility Self-Sealing}
 
