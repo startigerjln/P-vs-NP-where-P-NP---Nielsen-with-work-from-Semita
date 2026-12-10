@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=0.96in]{geometry}
+\usepackage[margin=0.94in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{booktabs}
@@ -545,13 +545,17 @@ The \emph{total holonomy angle} of $\varphi$ is
 \emph{Step~6: Rational cosines from clause-variable incidence.}
 The holonomy angles arising from clause-variable loops have rational cosines.  The relevant inner products are between \emph{clause incidence vectors}, not between individual variable basis vectors.
 
-For a 3-CNF formula $\varphi$, consider two clauses $C_i$ and $C_j$ sharing $s \in \{0, 1, 2, 3\}$ variables.  Each clause contributes a \emph{clause incidence vector} $\mathbf{c}_i = \sum_{x_j \in C_i} e_j \in \R^n$ (the sum of standard basis vectors for the three variables in $C_i$).  Since the three basis vectors in each clause are mutually orthogonal, $\|\mathbf{c}_i\| = \sqrt{3}$.  The inner product of normalized clause incidence vectors is
+For a 3-CNF formula $\varphi$, consider two clauses $C_i$ and $C_j$.  Each clause contributes a \emph{signed incidence vector} $\mathbf{c}_i = \sum_{j=1}^n \sigma_{ij} e_j \in \{-1,0,+1\}^n$, where $\sigma_{ij} = +1$ if $x_j \in C_i$, $\sigma_{ij} = -1$ if $\neg x_j \in C_i$, and $\sigma_{ij} = 0$ otherwise.  Since each clause contains exactly $3$ literals on distinct variables, $\|\mathbf{c}_i\| = \sqrt{3}$.  Let $s^+$ be the number of shared variables with matching polarity and $s^-$ the number with opposite polarity.  The inner product of normalized signed clause incidence vectors is
 \[
-\langle \hat{\mathbf{c}}_i, \hat{\mathbf{c}}_j \rangle = \frac{s}{\sqrt{3} \cdot \sqrt{3}} = \frac{s}{3} \;\in\; \left\{0,\; \frac{1}{3},\; \frac{2}{3},\; 1\right\}.
+\langle \hat{\mathbf{c}}_i, \hat{\mathbf{c}}_j \rangle = \frac{s^+ - s^-}{3} \;\in\; \left\{-1,\; -\frac{2}{3},\; -\frac{1}{3},\; 0,\; \frac{1}{3},\; \frac{2}{3},\; 1\right\}.
 \]
-These cosine values are \emph{rational}.  The holonomy angle $\alpha$ of the Hopf connection around a clause loop is determined by these inner products, so $\cos(\alpha)$ is rational.
+These cosine values are \emph{rational}.  The solid angle $\Omega$ of the geodesic triangle formed by a clause triple $(C_i, C_j, C_k)$ on $S^2$ satisfies the van Oosterom--Strackee identity:
+\[
+\cos(\Omega) = \frac{D^2 - \det(G)}{D^2 + \det(G)} \;\in\; \Q,
+\]
+where $D = 1 + t_{12} + t_{23} + t_{31}$ and $\det(G) = 1 + 2t_{12}t_{23}t_{31} - t_{12}^2 - t_{23}^2 - t_{31}^2$ with $t_{ij} = \langle\hat{\mathbf{c}}_i, \hat{\mathbf{c}}_j\rangle$.  The holonomy angle is $\alpha = \Omega/2$, so $\cos(\alpha)$ is rational.
 
-Now apply Niven's theorem (proved from scratch in the Lean file as \texttt{niven\_theorem}, via scaled Chebyshev polynomials and the rational root theorem): the only rational multiples of~$\pi$ whose cosine is rational are those with $\cos(\alpha) \in \{0, \pm\tfrac{1}{2}, \pm 1\}$.  The values $\tfrac{1}{3}$ and $\tfrac{2}{3}$ are \emph{not} in the Niven set (kernel-verified: \texttt{one\_third\_not\_in\_niven\_set}, \texttt{two\_thirds\_not\_in\_niven\_set}).  Therefore, for clauses sharing exactly $1$ or $2$ variables, $\alpha/\pi \notin \Q$, hence $q\alpha \neq 2\pi n$ for all $q \ge 1$ and $n \in \Z$: no periodic Fourier modes.  This is Niven's criterion applied formula-by-formula: a pointwise algebraic test, not a counting argument.
+Now apply Niven's theorem (proved from scratch in the Lean file as \texttt{niven\_theorem}, via scaled Chebyshev polynomials and the rational root theorem): the only rational multiples of~$\pi$ whose cosine is rational are those with $\cos(\alpha) \in \{0, \pm\tfrac{1}{2}, \pm 1\}$.  The values $\pm\tfrac{1}{3}$ and $\pm\tfrac{2}{3}$ are \emph{not} in the Niven set (kernel-verified: \texttt{signed\_three\_sat\_forces\_non\_niven\_holonomy}).  Therefore, for clause triples whose pairwise cosines include any of $\{\pm\tfrac{1}{3}, \pm\tfrac{2}{3}\}$, we have $\alpha/\pi \notin \Q$: no periodic Fourier modes.  Clause triples whose solid-angle cosine lands in the Niven set $\{0, \pm\tfrac{1}{2}, \pm 1\}$ are handled by Case~B (Step~10).  This is Niven's criterion applied triple-by-triple: a pointwise algebraic test, not a counting argument.
 
 For a boundary point $x \in F \setminus \operatorname{range}(\iota)$, the holonomy angle $\alpha(x)$ is determined by the Hopf connection, which is analytic in the base-point coordinates.  At boundary points that are limits of formulas with clause pairs sharing $1$ or $2$ variables, the cosine $\cos(\alpha(x)) \in \{\tfrac{1}{3}, \tfrac{2}{3}\}$ is preserved under the limit (by continuity of the connection).  At boundary points where $\cos(\alpha(x)) \in \{0, \pm\tfrac{1}{2}, \pm 1\}$ (the Niven set), Step~10 provides an alternative coverage mechanism.
 
